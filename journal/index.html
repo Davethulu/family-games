@@ -169,10 +169,12 @@ textarea { min-height: 70px; resize: vertical; }
   function $(id) { return document.getElementById(id); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // Demo mode keeps its own copy of everything, so unlocking the demo never unlocks the real journal.
+  var PREFIX = DEMO ? 'journal-demo-' : 'journal-';
   function store(key, val) {
     try {
-      if (val === undefined) return localStorage.getItem('journal-' + key);
-      if (val === null) localStorage.removeItem('journal-' + key); else localStorage.setItem('journal-' + key, val);
+      if (val === undefined) return localStorage.getItem(PREFIX + key);
+      if (val === null) localStorage.removeItem(PREFIX + key); else localStorage.setItem(PREFIX + key, val);
     } catch (e) {}
     return null;
   }
