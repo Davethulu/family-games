@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Pie Shop</title>
+<style>
+  :root {
+    --ink:#4a2a17; --muted:#8a6a52; --cream:#fff6e6; --paper:#fffaf1;
+    --crust:#e3a24a; --crustDark:#b8762c; --fill:#d8404f; --tin:#e9e2d6; --tinLine:#c7bba8;
+    --good:#2f9e5b; --bad:#d6453b; --gold:#f2b632;
+  }
+  body[data-fill="blue"]  { --fill:#4a5fd0; }
+  body[data-fill="lime"]  { --fill:#7cc242; }
+  body[data-fill="pump"]  { --fill:#e9792c; }
+  body[data-fill="choc"]  { --fill:#7a4a2a; }
+  body[data-fill="plum"]  { --fill:#8b3fa8; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html, body {
+    height:100%; overflow:hidden; color:var(--ink);
+    font-family: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+    -webkit-user-select:none; user-select:none; touch-action:manipulation;
+    background:#f7d9a8;
+  }
+  button { font:inherit; color:inherit; border:0; cursor:pointer; touch-action:manipulation; }
+  #app {
+    position:fixed; inset:0; display:flex; flex-direction:column;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.0) 0 34px, rgba(255,255,255,.18) 34px 68px),
+      linear-gradient(#f9e2b8, #f3c98a);
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  /* Striped shop awning across the top. */
+  #awning { flex:none; height:22px; background:repeating-linear-gradient(90deg,#d8404f 0 30px,#fff3e0 30px 60px);
+    border-bottom:4px solid #b8323f; }
+
+  /* Left padding leaves room for the arcade's Menu button. */
+  #hud { flex:none; display:flex; align-items:center; gap:8px; padding:8px 10px 4px 96px; min-height:52px; }
+  #dayName { flex:1; min-width:0; line-height:1.15; }
+  #dayName b { display:block; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #dayName small { display:block; color:var(--muted); font-size:12.5px; font-weight:700; }
+  #dots { display:flex; gap:4px; margin-top:3px; }
+  #dots i { width:9px; height:9px; border-radius:50%; background:rgba(74,42,23,.18); }
+  #dots i.done { background:var(--good); }
+  #dots i.miss { background:var(--gold); }
+  #dots i.now { background:var(--ink); }
+  #coins { flex:none; font-weight:800; font-size:17px; background:rgba(255,255,255,.6); padding:6px 12px; border-radius:99px; }
+  .icon { flex:none; width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,.6); font-size:19px; font-weight:800; }
+  .icon:active { transform:scale(.9); }
+
+  /* ---------- Play screen ---------- */
+  #play { flex:1; min-height:0; display:none; flex-direction:column; padding:4px 12px 12px; gap:8px; }
+  #play.on { display:flex; }
+  #customer { flex:none; display:flex; align-items:flex-end; gap:10px; }
+  #critter { flex:none; font-size:58px; line-height:1; filter:drop-shadow(0 4px 0 rgba(0,0,0,.15)); }
+  #critter.hop { animation:hop .5s; }
+  #critter.sad { animation:shake .45s; }
+  @keyframes hop { 30% { transform:translateY(-18px) rotate(-8deg); } 60% { transform:translateY(0) rotate(6deg); } }
+  @keyframes shake { 20%,60% { transform:translateX(-8px); } 40%,80% { transform:translateX(8px); } }
+  #bubble { flex:1; min-width:0; background:var(--paper); border-radius:20px 20px 20px 6px; padding:10px 14px;
+    font-size:18px; font-weight:700; line-height:1.35; box-shadow:0 4px 0 rgba(120,70,30,.25); position:relative; }
+  #bubble .who { display:block; font-size:12.5px; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:.5px; }
+  #task { flex:none; text-align:center; font-weight:800; color:var(--muted); font-size:15px; min-height:20px; }
+
+  #counter { position:relative; flex:1; min-height:0; border-radius:22px; background:rgba(255,250,241,.72);
+    box-shadow:inset 0 -6px 0 rgba(184,118,44,.25); display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; padding:8px; }
+  #pies { flex:1; min-height:0; width:100%; display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:10px; }
+  .pie { flex:none; position:relative; display:flex; flex-direction:column; align-items:center; }
+  .pie svg { display:block; overflow:visible; }
+  .pie.pop { animation:pop .35s cubic-bezier(.2,1.6,.4,1); }
+  .pie.tap { cursor:pointer; }
+  .pie.tap:active svg { transform:scale(.95); }
+  .pie label { font-size:13px; font-weight:800; color:var(--muted); margin-top:2px; }
+  .pie.whole label { color:var(--good); }
+  @keyframes pop { from { transform:scale(.6); opacity:.2; } }
+  #live { flex:none; font-size:20px; font-weight:800; min-height:30px; display:flex; align-items:center; gap:8px; }
+  #mystery { font-size:84px; opacity:.85; }
+
+  #explain { flex:none; display:none; background:var(--paper); border-radius:18px; padding:10px 14px; font-size:16.5px; font-weight:700; line-height:1.45;
+    box-shadow:0 4px 0 rgba(120,70,30,.2); text-align:center; }
+  #explain.on { display:block; animation:pop .3s ease-out; }
+  #explain.hint { border:3px dashed var(--gold); }
+  #explain.win { border:3px solid var(--good); }
+  #explain .big { display:block; font-size:24px; margin-top:4px; }
+
+  #answers { flex:none; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  #answers.two { grid-template-columns:repeat(2,1fr); }
+  .choice { min-height:74px; border-radius:18px; background:#fff; font-size:26px; font-weight:800;
+    box-shadow:0 6px 0 var(--crustDark); display:flex; align-items:center; justify-content:center; padding:6px; }
+  .choice.word { font-size:17px; line-height:1.2; }
+  .choice:active { transform:translateY(4px); box-shadow:0 2px 0 var(--crustDark); }
+  .choice.wrong { background:#f6d3cf; color:#a5463e; box-shadow:0 6px 0 #c58f88; opacity:.6; pointer-events:none; animation:shake .4s; }
+  .choice.right { background:#c9efd5; box-shadow:0 6px 0 var(--good); }
+  .choice.go { background:var(--good); color:#fff; box-shadow:0 6px 0 #1f6b3d; font-size:22px; }
+  .choice.soft { background:#fff3dd; font-size:19px; }
+  .choice[disabled] { opacity:.45; pointer-events:none; }
+
+  /* Fractions are stacked like they are written on paper. */
+  .fr { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1; margin:0 2px; }
+  .fr b { padding:0 4px 2px; border-bottom:.09em solid currentColor; }
+  .fr i { font-style:normal; padding:2px 4px 0; }
+  .mx { display:inline-flex; align-items:center; gap:2px; vertical-align:middle; }
+  .mx > .w { font-size:1.25em; }
+  #bubble .fr, #bubble .mx { font-size:1.15em; color:var(--fill); }
+  #explain .fr { font-size:.95em; }
+
+  /* ---------- Overlay screens ---------- */
+  .screen { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px 16px;
+    padding-top:calc(24px + env(safe-area-inset-top)); overflow-y:auto; text-align:center; z-index:5;
+    background:linear-gradient(#f9e2b8, #f3c98a); }
+  .screen.on { display:flex; }
+  .card { background:var(--paper); border-radius:26px; padding:20px 18px; max-width:520px; width:100%; box-shadow:0 8px 0 rgba(120,70,30,.3); }
+  h1 { font-size:clamp(40px,11vw,64px); color:var(--fill); text-shadow:0 4px 0 #fff, 0 7px 0 rgba(120,70,30,.25); letter-spacing:1px; }
+  h2 { font-size:26px; margin-bottom:6px; }
+  .sub { color:var(--muted); font-weight:700; margin:4px 0 16px; font-size:16px; }
+  #days { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:6px; }
+  .day { background:#fff; border-radius:18px; padding:12px 8px; box-shadow:0 5px 0 var(--crustDark); text-align:center; }
+  .day b { display:block; font-size:18px; }
+  .day small { display:block; color:var(--muted); font-weight:700; font-size:13px; margin-top:2px; }
+  .day .st { font-size:17px; margin-top:4px; letter-spacing:1px; }
+  .day.locked { background:#eee3d3; box-shadow:0 5px 0 #c8b69f; opacity:.7; pointer-events:none; }
+  .day:active { transform:translateY(3px); box-shadow:0 2px 0 var(--crustDark); }
+  .btn { display:inline-block; margin:8px 5px 0; padding:14px 22px; border-radius:16px; font-size:20px; font-weight:800; background:var(--good); color:#fff; box-shadow:0 5px 0 #1f6b3d; }
+  .btn.alt { background:#fff; color:var(--ink); box-shadow:0 5px 0 var(--crustDark); }
+  .btn:active { transform:translateY(3px); box-shadow:0 2px 0 #1f6b3d; }
+  .learn { text-align:left; font-size:17px; line-height:1.5; font-weight:600; }
+  .learn p { margin:10px 0; }
+  .learn .demo { display:flex; justify-content:center; align-items:center; gap:10px; margin:10px 0; flex-wrap:wrap; font-size:28px; font-weight:800; }
+  .bigstars { font-size:52px; letter-spacing:6px; margin:8px 0; }
+  .bigstars .off { filter:grayscale(1); opacity:.3; }
+  #confetti { position:fixed; inset:0; pointer-events:none; z-index:20; overflow:hidden; }
+  #confetti i { position:absolute; top:-30px; font-size:26px; font-style:normal; animation:fall linear forwards; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(540deg); } }
+
+  @media (min-width:700px) and (min-height:600px) {
+    #bubble { font-size:22px; }
+    .choice { min-height:90px; font-size:32px; }
+    .choice.word { font-size:20px; }
+    #critter { font-size:76px; }
+  }
+  @media (max-height:600px) {
+    #critter { font-size:44px; } #bubble { font-size:16px; padding:8px 12px; }
+    .choice { min-height:58px; font-size:22px; } #explain { font-size:15px; padding:8px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; } }
+</style>
+</head>
+<body data-fill="cherry">
+<div id="app">
+  <div id="awning"></div>
+  <div id="hud">
+    <div id="dayName"><b>Pie Shop</b><small id="dayTip"></small><div id="dots"></div></div>
+    <div id="coins">💰 0</div>
+    <button class="icon" id="helpBtn" aria-label="How fractions work">?</button>
+  </div>
+
+  <div id="play">
+    <div id="customer">
+      <div id="critter">🦊</div>
+      <div id="bubble"><span class="who" id="who"></span><span id="say"></span></div>
+    </div>
+    <div id="task"></div>
+    <div id="counter">
+      <div id="pies"></div>
+      <div id="live"></div>
+    </div>
+    <div id="explain"></div>
+    <div id="answers"></div>
+  </div>
+
+  <!-- Title / day picker -->
+  <div class="screen on" id="title">
+    <h1>Pie Shop</h1>
+    <p class="sub">Bake, slice and serve improper fractions!</p>
+    <div class="card">
+      <div id="days"></div>
+      <button class="btn alt" id="learnBtn" style="margin-top:16px">🥧 How do pie fractions work?</button>
+    </div>
+  </div>
+
+  <!-- Lesson -->
+  <div class="screen" id="lesson">
+    <div class="card learn">
+      <h2 style="text-align:center">Pie fractions</h2>
+      <div class="demo" id="demo1"></div>
+      <p>The <b>bottom number</b> tells how many slices make <b>one whole pie</b>. In <span class="fr"><b>5</b><i>4</i></span> each pie has <b>4</b> slices.</p>
+      <p>The <b>top number</b> tells how many slices you <b>have</b>. Here you have <b>5</b> slices.</p>
+      <p>5 slices is more than one pie holds! When the top number is <b>bigger</b> than the bottom, it's called an <b>improper fraction</b>.</p>
+      <div class="demo" id="demo2"></div>
+      <p>4 slices fill one whole pie, and 1 slice is left. So <span class="fr"><b>5</b><i>4</i></span> = <span class="mx"><span class="w">1</span><span class="fr"><b>1</b><i>4</i></span></span>. That's a <b>mixed number</b>: whole pies plus extra slices.</p>
+      <div style="text-align:center"><button class="btn" id="lessonGo">Let's bake! 🥧</button></div>
+    </div>
+  </div>
+
+  <!-- End of day -->
+  <div class="screen" id="done">
+    <div class="card">
+      <h2 id="doneTitle">Shop closed!</h2>
+      <div class="bigstars" id="doneStars"></div>
+      <p class="sub" id="doneSub"></p>
+      <div id="doneBtns"></div>
+    </div>
+  </div>
+</div>
+<div id="confetti"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('pie-shop-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('pie-shop-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+// ---------- Sound ----------
+let actx = null;
+function tone(freq, dur, type, when, vol) {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime + (when || 0);
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol || 0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur);
+  } catch (e) {}
+}
+const sfx = {
+  slice(i) { tone(420 + (i % 8) * 45, .12, 'triangle', 0, .12); },
+  whole() { tone(660, .12, 'sine'); tone(880, .18, 'sine', .1); },
+  good() { [523, 659, 784, 1046].forEach((f, i) => tone(f, .2, 'triangle', i * .08)); },
+  bad() { tone(220, .22, 'sawtooth', 0, .08); tone(180, .25, 'sawtooth', .1, .08); },
+  tap() { tone(300, .06, 'square', 0, .05); }
+};
+
+// ---------- Days ----------
+const ALL = ['build', 'name', 'mix', 'unmix', 'over'];
+const DAYS = [
+  { name: 'Halves & fourths', fill: 'cherry', dens: [2, 4],             modes: ['build', 'over', 'name'],  maxW: 2, pies: true },
+  { name: 'Thirds join in',   fill: 'blue',   dens: [2, 3, 4],          modes: ['build', 'name', 'mix'],   maxW: 2, pies: true },
+  { name: 'Mixed numbers',    fill: 'lime',   dens: [2, 3, 4],          modes: ['mix', 'unmix', 'over'],   maxW: 3, pies: false },
+  { name: 'Sixths & eighths', fill: 'pump',   dens: [3, 4, 6, 8],       modes: ['name', 'mix', 'unmix', 'build'], maxW: 2, pies: false },
+  { name: 'Fifths & more',    fill: 'plum',   dens: [2, 3, 4, 5, 6, 8], modes: ALL,                        maxW: 3, pies: false },
+  { name: 'Master Baker',     fill: 'choc',   dens: [3, 4, 5, 6, 7, 8], modes: ['mix', 'unmix', 'name', 'over'], maxW: 4, pies: false },
+];
+const ORDERS = 8;
+const CRITTERS = [['🦊','Fox'],['🐻','Bear'],['🐼','Panda'],['🐸','Frog'],['🐷','Pig'],['🦁','Lion'],['🐨','Koala'],['🐯','Tiger'],['🐰','Bunny'],['🐮','Cow'],['🐵','Monkey'],['🦉','Owl'],['🐧','Penguin'],['🦝','Raccoon']];
+const ONE = ['', 'whole', 'half', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
+const MANY = ['', 'wholes', 'halves', 'thirds', 'fourths', 'fifths', 'sixths', 'sevenths', 'eighths'];
+const dWord = (d, n) => n === 1 ? ONE[d] : MANY[d];
+
+const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// ---------- Drawing ----------
+const fr = (n, d) => `<span class="fr"><b>${n}</b><i>${d}</i></span>`;
+const mx = (w, r, d) => r === 0 ? `<span class="mx"><span class="w">${w}</span></span>`
+  : w === 0 ? fr(r, d) : `<span class="mx"><span class="w">${w}</span>${fr(r, d)}</span>`;
+const pies = (w, s) => w === 1 ? '1 whole pie' : w + ' whole pies';
+const slices = n => n === 1 ? '1 slice' : n + ' slices';
+
+function pieSVG(d, filled, size) {
+  const r = 46, c = 50;
+  let parts = `<circle cx="50" cy="50" r="49" fill="var(--tin)" stroke="var(--tinLine)" stroke-width="2"/>`;
+  for (let i = 0; i < d; i++) {
+    const a0 = -Math.PI / 2 + i * 2 * Math.PI / d, a1 = a0 + 2 * Math.PI / d;
+    const x0 = c + r * Math.cos(a0), y0 = c + r * Math.sin(a0), x1 = c + r * Math.cos(a1), y1 = c + r * Math.sin(a1);
+    const path = `M50 50 L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+    if (i < filled) {
+      parts += `<path d="${path}" fill="var(--crust)" stroke="var(--crustDark)" stroke-width="1.5" stroke-linejoin="round"/>`;
+      // Filling peeks through the lattice in the middle of each slice.
+      const am = (a0 + a1) / 2, rr = r * 0.52;
+      const fx0 = c + (r - 8) * Math.cos(a0 + .12), fy0 = c + (r - 8) * Math.sin(a0 + .12);
+      const fx1 = c + (r - 8) * Math.cos(a1 - .12), fy1 = c + (r - 8) * Math.sin(a1 - .12);
+      const ix = c + 6 * Math.cos(am), iy = c + 6 * Math.sin(am);
+      parts += `<path d="M${ix.toFixed(2)} ${iy.toFixed(2)} L${fx0.toFixed(2)} ${fy0.toFixed(2)} A${r - 8} ${r - 8} 0 0 1 ${fx1.toFixed(2)} ${fy1.toFixed(2)} Z" fill="var(--fill)" opacity=".9"/>`;
+      parts += `<circle cx="${(c + rr * Math.cos(am)).toFixed(2)}" cy="${(c + rr * Math.sin(am)).toFixed(2)}" r="3" fill="#fff" opacity=".35"/>`;
+    } else {
+      parts += `<path d="${path}" fill="none" stroke="var(--tinLine)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+    }
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100">${parts}</svg>`;
+}
+
+// Fits k pies in the counter as large as possible.
+function pieSize(k, extra) {
+  const box = $('pies').getBoundingClientRect();
+  const W = Math.max(120, box.width), H = Math.max(100, box.height - (extra || 0));
+  let best = 40;
+  for (let cols = 1; cols <= k; cols++) {
+    const rows = Math.ceil(k / cols);
+    const s = Math.min((W - (cols - 1) * 10) / cols, (H - (rows - 1) * 10) / rows - 20);
+    if (s > best) best = s;
+  }
+  return Math.floor(Math.min(best, 260));
+}
+
+// Draws n slices of d-slice pies, every whole pie first, labelled.
+function drawPies(n, d, opts) {
+  opts = opts || {};
+  const w = Math.floor(n / d), r = n % d;
+  const list = [];
+  for (let i = 0; i < w; i++) list.push(d);
+  if (r || !w) list.push(r);
+  if (opts.emptyTin) list.push(0);
+  const size = pieSize(list.length);
+  $('pies').innerHTML = list.map((f, i) =>
+    `<div class="pie${f === d ? ' whole' : ''}${opts.tapLast && i === list.length - 1 ? ' tap' : ''}${opts.popLast && i === list.length - 1 ? ' pop' : ''}" data-i="${i}">
+      ${pieSVG(d, f, size)}<label>${f === d ? '1 whole' : f ? fr(f, d) : 'empty'}</label></div>`).join('');
+}
+
+// ---------- State ----------
+let dayIdx = 0, orderNum = 0, mistakes = 0, coins = store.get('coins', 0), order = null, missedThis = false, dayResults = [];
+let progress = store.get('progress', {}); // { "0": bestStars, ... }
+const unlocked = () => { let u = 0; while (u < DAYS.length - 1 && progress[u]) u++; return u; };
+
+function setCoins() { $('coins').textContent = '💰 ' + coins; }
+
+function showScreen(id) {
+  ['title', 'lesson', 'done'].forEach(s => $(s).classList.toggle('on', s === id));
+  $('play').classList.toggle('on', !id);
+}
+
+function buildTitle() {
+  const u = unlocked();
+  $('days').innerHTML = DAYS.map((d, i) => {
+    const st = progress[i] || 0;
+    return `<button class="day${i > u ? ' locked' : ''}" data-day="${i}">
+      <b>${i > u ? '🔒 ' : ''}Day ${i + 1}</b><small>${d.name}</small>
+      <div class="st">${i > u ? '&nbsp;' : '⭐'.repeat(st) + '<span style="opacity:.25">' + '⭐'.repeat(3 - st) + '</span>'}</div></button>`;
+  }).join('');
+  $('days').querySelectorAll('.day').forEach(b => b.onclick = () => { sfx.tap(); startDay(+b.dataset.day); });
+}
+
+// ---------- Orders ----------
+function makeOrder(cfg, mode, prev) {
+  for (let tries = 0; tries < 40; tries++) {
+    const d = pick(cfg.dens);
+    let n;
+    if (mode === 'over') {
+      const roll = Math.random();
+      n = roll < .4 ? rand(1, d - 1) : roll < .6 ? d : rand(d + 1, 2 * d + (cfg.maxW > 2 ? d : 0));
+    } else {
+      let maxW = cfg.maxW;
+      if (mode === 'name' || mode === 'build') maxW = Math.min(maxW, d >= 6 ? 1 : 2);
+      n = rand(d + 1, maxW * d + d - 1);
+      const multiplesOk = mode === 'name' || mode === 'build';
+      if (n % d === 0 && (!multiplesOk || Math.random() < .7)) continue;
+    }
+    if (prev && prev.n === n && prev.d === d) continue;
+    return { mode, n, d, w: Math.floor(n / d), r: n % d };
+  }
+  return { mode, n: 5, d: 4, w: 1, r: 1 };
+}
+
+function choicesFor(o) {
+  const { n, d, w, r } = o;
+  const key = c => c.join('/');
+  let ans, cands;
+  if (o.mode === 'name' || o.mode === 'unmix') {
+    ans = [n, d];
+    cands = o.mode === 'name'
+      ? [[d, n], [n, d * Math.ceil(n / d)], [n + 1, d], [n - 1, d], [r || d, d], [n, d + 1]]
+      : [[w + r, d], [r * d + w, d], [n + d, d], [n - 1, d], [n + 1, d], [w * r + d, d]];
+    cands = cands.filter(c => c[0] > 0 && c[1] >= 2);
+  } else { // mix
+    ans = [w, r, d];
+    cands = [[r, w, d], [w + 1, r, d], [w - 1, r + d, d], [w, r + 1, d], [w, r - 1, d], [w, r, n], [w - 1, r, d]];
+    cands = cands.filter(c => c[0] >= 1 && c[1] >= 1 && c[1] < c[2] + d && c[2] >= 2);
+  }
+  const seen = new Set([key(ans)]), out = [];
+  shuffle(cands).forEach(c => {
+    // Two distractors that look different from each other and from the answer.
+    if (out.length < 2 && !seen.has(key(c))) { seen.add(key(c)); out.push(c); }
+  });
+  while (out.length < 2) { const c = ans.slice(); c[0] += out.length + 2; if (!seen.has(key(c))) { seen.add(key(c)); out.push(c); } }
+  return shuffle([{ v: ans, ok: true }, ...out.map(v => ({ v, ok: false }))]);
+}
+
+function startDay(i) {
+  dayIdx = i; orderNum = 0; mistakes = 0; dayResults = [];
+  const cfg = DAYS[i];
+  document.body.dataset.fill = cfg.fill;
+  // Every mode in the day shows up, in a mixed order.
+  const modes = [];
+  while (modes.length < ORDERS) modes.push(...shuffle(cfg.modes.slice()));
+  cfg.queue = modes.slice(0, ORDERS);
+  order = null;
+  if (i === 0 && !store.get('learned', false)) { showLesson(true); return; }
+  showScreen(null);
+  nextOrder();
+}
+
+function renderHud() {
+  $('dayName').querySelector('b').textContent = 'Day ' + (dayIdx + 1) + ' · ' + DAYS[dayIdx].name;
+  $('dayTip').textContent = 'Order ' + Math.min(orderNum + 1, ORDERS) + ' of ' + ORDERS;
+  $('dots').innerHTML = Array.from({ length: ORDERS }, (_, i) =>
+    `<i class="${i < dayResults.length ? (dayResults[i] ? 'done' : 'miss') : i === orderNum ? 'now' : ''}"></i>`).join('');
+  setCoins();
+}
+
+let critter = CRITTERS[0];
+function nextOrder() {
+  if (orderNum >= ORDERS) return endDay();
+  const cfg = DAYS[dayIdx];
+  order = makeOrder(cfg, cfg.queue[orderNum], order);
+  missedThis = false;
+  let c; do { c = pick(CRITTERS); } while (c === critter); critter = c;
+  $('critter').textContent = c[0]; $('critter').className = ''; void $('critter').offsetWidth; $('critter').className = 'hop';
+  $('who').textContent = c[1];
+  $('explain').className = ''; $('explain').innerHTML = '';
+  $('live').innerHTML = '';
+  renderHud();
+  ({ build: setupBuild, name: setupName, mix: setupMix, unmix: setupUnmix, over: setupOver })[order.mode]();
+}
+
+function answerButtons(list, render, onPick, two) {
+  const a = $('answers');
+  a.className = two ? 'two' : '';
+  a.innerHTML = '';
+  list.forEach(item => {
+    const b = document.createElement('button');
+    b.className = 'choice' + (item.word ? ' word' : '');
+    b.innerHTML = render(item);
+    b.onclick = () => onPick(item, b);
+    a.appendChild(b);
+  });
+}
+
+function mysteryBox() {
+  $('pies').innerHTML = '<div id="mystery">🥧</div>';
+}
+
+// ----- Mode: build (tap slices into tins) -----
+let built = 0;
+function setupBuild() {
+  const { n, d } = order;
+  $('say').innerHTML = `I'd like ${fr(n, d)} pie, please!`;
+  $('task').textContent = `Tap the tin to add slices. Each pie has ${d} slices.`;
+  built = 0;
+  drawBuild(false);
+  const a = $('answers'); a.className = ''; a.innerHTML = '';
+  const minus = document.createElement('button');
+  minus.className = 'choice soft'; minus.textContent = '− Take out';
+  minus.onclick = () => { if (built > 0) { built--; sfx.tap(); drawBuild(false); } };
+  const plus = document.createElement('button');
+  plus.className = 'choice soft'; plus.textContent = '+ Add slice';
+  plus.onclick = addSlice;
+  const serve = document.createElement('button');
+  serve.className = 'choice go'; serve.textContent = 'Serve! 🛎️';
+  serve.onclick = serveBuild;
+  a.append(minus, plus, serve);
+}
+function addSlice() {
+  const cap = (order.w + 2) * order.d;
+  if (built >= cap) return;
+  built++;
+  sfx.slice(built);
+  if (built % order.d === 0) setTimeout(sfx.whole, 90);
+  drawBuild(true);
+}
+function drawBuild(pop) {
+  const { d } = order;
+  const w = Math.floor(built / d), r = built % d;
+  // Always show the tin being filled, even when it is still empty.
+  const list = [];
+  for (let i = 0; i < w; i++) list.push(d);
+  list.push(r);
+  const size = pieSize(list.length, 30);
+  $('pies').innerHTML = list.map((f, i) => {
+    const last = i === list.length - 1;
+    return `<div class="pie${f === d ? ' whole' : ''}${last ? ' tap' : ''}${pop && (last || (f === d && i === w - 1 && r === 0)) ? ' pop' : ''}">
+      ${pieSVG(d, f, size)}<label>${f === d ? '1 whole' : last ? 'tap to fill' : ''}</label></div>`;
+  }).join('');
+  const tap = $('pies').querySelector('.pie.tap');
+  if (tap) tap.onclick = addSlice;
+  $('live').innerHTML = built ? `You have ${fr(built, d)} <span style="font-size:15px;color:var(--muted)">(${built} ${dWord(d, built)})</span>` : '';
+}
+function serveBuild() {
+  const { n, d } = order;
+  if (built === n) return win();
+  miss();
+  const diff = n - built;
+  hint(built === 0 ? `Tap the tin to add slices. You need ${slices(n)} in all.`
+    : `You have ${slices(built)}, but the order is ${fr(n, d)}, which means <b>${n}</b> slices. ${diff > 0 ? 'Add ' + slices(diff) + ' more.' : 'Take out ' + slices(-diff) + '.'}`);
+}
+
+// ----- Mode: name (pies shown, pick the fraction) -----
+function setupName() {
+  const { n, d } = order;
+  $('say').innerHTML = `I found these pies. What fraction of pie is it all together?`;
+  $('task').textContent = 'Count the slices. Pick the fraction.';
+  drawPies(n, d);
+  answerButtons(choicesFor(order), c => fr(c.v[0], c.v[1]), (c, b) => {
+    if (c.ok) return win(b);
+    wrong(b, `Each pie is cut into <b>${d}</b> slices, so the bottom number is <b>${d}</b>. Count <b>every</b> slice that has pie in it. That's the top number.`);
+  });
+}
+
+// ----- Mode: mix (improper → mixed) -----
+function setupMix() {
+  const { n, d } = order;
+  $('say').innerHTML = `My recipe needs ${fr(n, d)} pie. How many whole pies is that?`;
+  $('task').textContent = 'Pick the mixed number: whole pies + extra slices.';
+  if (DAYS[dayIdx].pies) drawPies(n, d); else mysteryBox();
+  answerButtons(choicesFor(order), c => mx(c.v[0], c.v[1], c.v[2]), (c, b) => {
+    if (c.ok) return win(b);
+    drawPies(n, d);
+    wrong(b, `Every <b>${d}</b> slices make <b>1 whole pie</b>. How many whole pies can you fill with ${slices(n)}? How many slices are left over?`);
+  });
+}
+
+// ----- Mode: unmix (mixed → improper) -----
+function setupUnmix() {
+  const { n, d, w, r } = order;
+  $('say').innerHTML = `I want ${mx(w, r, d)} pies. Can you ring that up in ${MANY[d]}?`;
+  $('task').textContent = `How many ${MANY[d]} is that? Pick the fraction.`;
+  if (DAYS[dayIdx].pies) drawPies(n, d); else mysteryBox();
+  answerButtons(choicesFor(order), c => fr(c.v[0], c.v[1]), (c, b) => {
+    if (c.ok) return win(b);
+    drawPies(n, d);
+    wrong(b, `Each whole pie has <b>${d}</b> slices. Count the slices in the ${w === 1 ? 'whole pie' : w + ' whole pies'} (${w} × ${d}), then add the <b>${r}</b> extra.`);
+  });
+}
+
+// ----- Mode: over (less than / exactly / more than 1 pie) -----
+function setupOver() {
+  const { n, d } = order;
+  $('say').innerHTML = `Is ${fr(n, d)} more than one whole pie?`;
+  $('task').textContent = 'Compare the top number to the bottom number.';
+  mysteryBox();
+  const opts = [{ k: 'less', t: 'Less than<br>1 pie', word: true }, { k: 'one', t: 'Exactly<br>1 pie', word: true }, { k: 'more', t: 'More than<br>1 pie', word: true }];
+  const right = n < d ? 'less' : n === d ? 'one' : 'more';
+  answerButtons(opts, o => o.t, (o, b) => {
+    if (o.k === right) return win(b);
+    wrong(b, `<b>${d}</b> slices fill one whole pie. Is <b>${n}</b> less than, the same as, or more than <b>${d}</b>?`);
+  });
+}
+
+// ---------- Feedback ----------
+function miss() {
+  if (!missedThis) { missedThis = true; mistakes++; }
+  sfx.bad();
+  $('critter').className = ''; void $('critter').offsetWidth; $('critter').className = 'sad';
+}
+function hint(html) {
+  const e = $('explain'); e.className = ''; void e.offsetWidth;
+  e.className = 'on hint'; e.innerHTML = '🤔 ' + html;
+  refit();
+}
+function wrong(btn, html) { btn.classList.add('wrong'); miss(); hint(html); }
+
+function lesson(o) {
+  const { n, d, w, r } = o;
+  if (n < d) return `${fr(n, d)} is only ${slices(n)}, and it takes ${d} to make a whole pie. It's <b>less than 1</b> pie.`;
+  if (n === d) return `${d} ${MANY[d]} fill exactly one pie, so ${fr(n, d)} = <b>1 whole pie</b>.`;
+  const head = `${d} ${MANY[d]} make 1 whole pie. `;
+  if (r === 0) return head + `${slices(n)} fill ${pies(w)}.<span class="big">${fr(n, d)} = ${w}</span>`;
+  return head + `${slices(n)} = ${pies(w)} (${w * d} slices) + ${slices(r)} left over.<span class="big">${fr(n, d)} = ${mx(w, r, d)}</span>`;
+}
+
+function win(btn) {
+  if (btn) btn.classList.add('right');
+  $('answers').querySelectorAll('.choice').forEach(b => { if (b !== btn) b.disabled = true; });
+  sfx.good();
+  const earned = missedThis ? 5 : 10;
+  coins += earned; store.set('coins', coins);
+  dayResults.push(!missedThis);
+  $('critter').className = ''; void $('critter').offsetWidth; $('critter').className = 'hop';
+  $('say').innerHTML = pick(['Yum! Thank you!', 'Perfect pie!', 'Smells amazing!', 'Exactly right!', 'Delicious!']) + ` <span style="color:var(--gold)">+${earned} 💰</span>`;
+  $('task').textContent = '';
+  if (order.mode !== 'build') drawPies(order.n, order.d);
+  $('live').innerHTML = '';
+  const e = $('explain'); e.className = ''; void e.offsetWidth;
+  e.className = 'on win'; e.innerHTML = '✅ ' + lesson(order);
+  refit();
+  if (!missedThis) burst(6);
+  orderNum++;
+  renderHud();
+  const a = $('answers'); a.className = 'two';
+  a.innerHTML = '';
+  const nx = document.createElement('button');
+  nx.className = 'choice go'; nx.style.gridColumn = '1 / -1';
+  nx.textContent = orderNum >= ORDERS ? 'Close the shop 🏁' : 'Next customer ▶';
+  nx.onclick = () => { sfx.tap(); nextOrder(); };
+  a.appendChild(nx);
+}
+
+function burst(k) {
+  const box = $('confetti');
+  for (let i = 0; i < k; i++) {
+    const p = document.createElement('i');
+    p.textContent = pick(['🥧', '⭐', '🍒', '✨', '💰']);
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
+    p.style.animationDelay = (Math.random() * .3) + 's';
+    box.appendChild(p);
+    setTimeout(() => p.remove(), 3000);
+  }
+}
+
+function endDay() {
+  const stars = mistakes <= 1 ? 3 : mistakes <= 3 ? 2 : 1;
+  const was = unlocked();
+  progress[dayIdx] = Math.max(progress[dayIdx] || 0, stars);
+  store.set('progress', progress);
+  $('doneTitle').textContent = `Day ${dayIdx + 1} done! Shop closed.`;
+  $('doneStars').innerHTML = [0, 1, 2].map(i => `<span class="${i < stars ? '' : 'off'}">⭐</span>`).join('');
+  const firstTry = dayResults.filter(Boolean).length;
+  let sub = `${firstTry} of ${ORDERS} orders right on the first try. You have ${coins} 💰.`;
+  if (unlocked() > was) sub += ` Day ${unlocked() + 1} is open!`;
+  else if (stars < 3) sub += ' Get 3 stars by making 1 mistake or fewer.';
+  $('doneSub').textContent = sub;
+  const btns = $('doneBtns'); btns.innerHTML = '';
+  const add = (label, cls, fn) => { const b = document.createElement('button'); b.className = 'btn' + (cls ? ' ' + cls : ''); b.textContent = label; b.onclick = () => { sfx.tap(); fn(); }; btns.appendChild(b); };
+  if (dayIdx < DAYS.length - 1) add(`Day ${dayIdx + 2} ▶`, '', () => startDay(dayIdx + 1));
+  add('Play again', 'alt', () => startDay(dayIdx));
+  add('All days', 'alt', goTitle);
+  showScreen('done');
+  burst(stars * 8);
+  sfx.good();
+}
+
+function goTitle() { buildTitle(); document.body.dataset.fill = 'cherry'; $('dayName').querySelector('b').textContent = 'Pie Shop'; $('dayTip').textContent = ''; $('dots').innerHTML = ''; setCoins(); showScreen('title'); }
+
+// ---------- Lesson ----------
+let lessonThenPlay = false;
+function showLesson(thenPlay) {
+  lessonThenPlay = thenPlay;
+  $('demo1').innerHTML = `<div class="pie whole">${pieSVG(4, 4, 90)}</div><span>+</span><div class="pie">${pieSVG(4, 1, 90)}</div><span>=</span>${fr(5, 4)}`;
+  $('demo2').innerHTML = `${fr(5, 4)}<span>=</span><span class="mx"><span class="w">1</span>${fr(1, 4)}</span>`;
+  showScreen('lesson');
+}
+$('lessonGo').onclick = () => {
+  sfx.tap(); store.set('learned', true);
+  if (lessonThenPlay) { showScreen(null); nextOrder(); } else goTitle();
+};
+$('learnBtn').onclick = () => { sfx.tap(); showLesson(false); };
+$('helpBtn').onclick = () => {
+  sfx.tap();
+  if ($('play').classList.contains('on')) {
+    // In a game, open the lesson as a peek and come back to the same order.
+    $('demo1').innerHTML = `<div class="pie whole">${pieSVG(4, 4, 90)}</div><span>+</span><div class="pie">${pieSVG(4, 1, 90)}</div><span>=</span>${fr(5, 4)}`;
+    $('demo2').innerHTML = `${fr(5, 4)}<span>=</span><span class="mx"><span class="w">1</span>${fr(1, 4)}</span>`;
+    $('lesson').classList.add('on');
+    $('lessonGo').textContent = 'Back to the shop 🥧';
+    $('lessonGo').onclick = () => { sfx.tap(); $('lesson').classList.remove('on'); $('lessonGo').textContent = "Let's bake! 🥧"; $('lessonGo').onclick = lessonGoDefault; };
+  } else showLesson(false);
+};
+const lessonGoDefault = $('lessonGo').onclick;
+
+// Pies are sized to the space left, so redraw them when a message appears or the screen turns.
+function refit() {
+  if (!order || !$('play').classList.contains('on')) return;
+  if (order.mode === 'build' && !$('explain').classList.contains('win')) drawBuild(false);
+  else if ($('pies').querySelector('.pie')) drawPies(order.n, order.d);
+}
+let rz;
+window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(refit, 150); });
+
+buildTitle();
+setCoins();
+</script>
+</body>
+</html>
