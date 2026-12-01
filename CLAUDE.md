@@ -37,3 +37,11 @@ The family's TV dashboard: countdowns, calendar, screen-time minutes, music. Not
 5. Wrap `localStorage` in try/catch and prefix keys with the game id, since all games share one origin.
 6. Test locally with the `family-games` preview server (`.claude/launch.json` in the parent folder), both from the menu and with simulated touch input.
 7. Commit and push to `main` — Dave has asked for games to go live this way.
+
+## Behavior Journal (`journal/`)
+A private phone log of a kid's behavior incidents for the family's psychologist: what happened, what came before, how big, how the parents were (calm / raised voice / dysregulated), and the consequence (grounding with a done-by date). Not a game, so it stays off the `GAMES` menu.
+- Uses the board's database and family code (`board/config.js`), stored under `boards/<code>/journal`. A phone that already opened the board on this site picks up the code by itself.
+- Has its own 4-digit PIN at `journal/pin`, separate from the TV PIN so the kids don't learn it. It locks after 30 idle minutes.
+- Kid names come from the board's `settings/kids`; parents are just Dad and Mom. Never put names or incident details in this file.
+- Summary gives counts and patterns for a date range, Print / PDF, and Copy as text for emailing the psychologist.
+- `journal/?demo` runs on local test data (PIN set on first open).

@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Journal">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<title>Behavior Journal</title>
+<style>
+:root {
+  --bg: #f6f3ee; --card: #ffffff; --ink: #1f2328; --muted: #6a6f76; --line: #e3ddd3;
+  --accent: #2f6f8f; --accent-ink: #ffffff; --soft: #e8f1f5;
+  --warn: #b5541c; --warn-soft: #fbeee4; --bad: #a83226; --bad-soft: #f8e5e2; --good: #2e7d4f; --good-soft: #e3f3e9;
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181b; --card: #1f2328; --ink: #e9e6e1; --muted: #9aa0a6; --line: #343a40;
+    --accent: #6fb3d2; --accent-ink: #0e1a20; --soft: #1d2e37;
+    --warn: #e8a06b; --warn-soft: #3a2a1f; --bad: #f08b7e; --bad-soft: #3a2220; --good: #7dcf9c; --good-soft: #1d3326;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.wrap { max-width: 640px; margin: 0 auto; padding: 12px 16px 120px; }
+.hide { display: none !important; }
+h1 { font-size: 1.35rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.top { display: flex; align-items: center; gap: 8px; padding: 6px 0 12px; }
+.top h1 { flex: 1; }
+.iconbtn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: .9rem; }
+.card { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.big { display: block; width: 100%; border: 0; border-radius: 14px; padding: 18px; font: inherit; font-size: 1.15rem; font-weight: 700; background: var(--accent); color: var(--accent-ink); margin-bottom: 12px; }
+.btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 10px 14px; font: inherit; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.btn.danger { color: var(--bad); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 9px 14px; font: inherit; font-size: .95rem; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.chip.warn.on { background: var(--warn); border-color: var(--warn); color: #fff; }
+.chip.bad.on { background: var(--bad); border-color: var(--bad); color: #fff; }
+.chip.good.on { background: var(--good); border-color: var(--good); color: #fff; }
+.chip.add { border-style: dashed; color: var(--muted); }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.seg button { flex: 1; border: 0; border-right: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 11px 4px; font: inherit; font-size: .9rem; }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.seg.reg button.on.calm { background: var(--good); color: #fff; }
+.seg.reg button.on.raised { background: var(--warn); color: #fff; }
+.seg.reg button.on.dysreg { background: var(--bad); color: #fff; }
+.seg.reg button.on.away { background: var(--muted); color: #fff; }
+label.lab { display: block; font-weight: 700; margin: 0 0 8px; }
+.sec { margin-bottom: 4px; }
+.sec + .sec { margin-top: 18px; }
+.step { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+textarea, input[type=text], input[type=date], input[type=datetime-local], input[type=password] {
+  width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 11px 12px; font: inherit; font-size: 16px;
+}
+textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
+.who { font-weight: 600; min-width: 48px; }
+.reggrid .who { margin: 10px 0 6px; }
+.seg.reg button { font-size: .82rem; padding: 10px 2px; }
+.sticky { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+.sticky .inner { max-width: 640px; margin: 0 auto; display: flex; gap: 8px; }
+.sticky .btn { flex: 1; padding: 14px; font-size: 1.05rem; }
+.ground { border-left: 4px solid var(--warn); }
+.ground .until { font-size: 1.1rem; font-weight: 700; }
+.pill { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: .78rem; font-weight: 600; background: var(--soft); color: var(--ink); margin: 2px 4px 2px 0; }
+.pill.raised { background: var(--warn-soft); color: var(--warn); }
+.pill.dysreg { background: var(--bad-soft); color: var(--bad); }
+.pill.calm { background: var(--good-soft); color: var(--good); }
+.pill.ground { background: var(--warn-soft); color: var(--warn); border-left: 0; }
+.entry { padding: 12px 0; border-top: 1px solid var(--line); }
+.entry:first-child { border-top: 0; padding-top: 0; }
+.entry .head { display: flex; justify-content: space-between; gap: 8px; }
+.entry .when { font-weight: 700; }
+.lvl { font-weight: 700; color: var(--warn); white-space: nowrap; }
+.day { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 6px; font-weight: 700; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.stat { background: var(--bg); border-radius: 10px; padding: 10px; }
+.stat b { display: block; font-size: 1.5rem; font-variant-numeric: lining-nums tabular-nums; }
+.bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: .9rem; }
+.bar .lbl { width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .track { flex: 1; height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--accent); border-radius: 5px; }
+.bar .n { width: 2.2em; text-align: right; font-variant-numeric: tabular-nums; }
+#toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; display: flex; gap: 14px; align-items: center; z-index: 20; max-width: calc(100% - 32px); }
+#toast button { background: none; border: 0; color: var(--accent); font: inherit; font-weight: 700; padding: 0; }
+@media (prefers-color-scheme: dark) { #toast button { color: #0b5a7f; } }
+.gate { max-width: 360px; margin: 12vh auto 0; padding: 0 16px; text-align: center; }
+.dots { font-size: 2rem; letter-spacing: .4em; min-height: 1.4em; margin: 10px 0; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.keypad button { font: inherit; font-size: 1.5rem; padding: 16px 0; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.keypad button.blank { visibility: hidden; }
+.print-only { display: none; }
+@media print {
+  :root { --bg: #fff; --card: #fff; --ink: #000; --muted: #444; --line: #bbb; }
+  body { font-size: 11pt; }
+  .noprint, .top, .sticky, #toast { display: none !important; }
+  .print-only { display: block; }
+  .card { box-shadow: none; break-inside: avoid; border: 1px solid #bbb; }
+  .entry { break-inside: avoid; }
+  .wrap { padding: 0; max-width: none; }
+}
+</style>
+</head>
+<body>
+<div id="gate" class="gate hide"></div>
+<div id="lock" class="gate hide"></div>
+<div id="app" class="wrap hide"></div>
+<div id="toast" class="hide"></div>
+<script src="../board/config.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* This repo is public: no names or family details live in this file. The child's name comes from the board's
+     settings (Kids' names) in the database, and every entry is stored under the secret family code. */
+  var params = location.search;
+  var DEMO = params.indexOf('demo') >= 0;
+  var DB = (window.BOARD_CONFIG && window.BOARD_CONFIG.databaseURL || '').replace(/\/+$/, '');
+  var POLL_MS = 20000;
+  var LOCK_AFTER_MS = 30 * 60 * 1000;
+  var PARENTS = [{ id: 'dad', name: 'Dad' }, { id: 'mom', name: 'Mom' }];
+  var REG = [{ id: 'calm', name: 'Calm' }, { id: 'raised', name: 'Raised voice' }, { id: 'dysreg', name: 'Dysregulated' }, { id: 'away', name: 'Not there' }];
+  var BEHAVIORS = ['Yelling / screaming', 'Hitting / kicking', 'Throwing things', 'Refused / defiant', 'Talking back', 'Mean words', 'Lying', 'Broke a rule', 'Sibling fight', 'Meltdown', 'Ran off', 'Broke something'];
+  var TRIGGERS = ['Told no', 'Screens ending', 'Transition', 'Homework', 'Bedtime', 'Morning rush', 'Asked to do a chore', 'With sibling', 'Tired', 'Hungry', 'Out in public', 'Not sure'];
+  var TAKEN = ['All screens', 'Video games', 'Tablet', 'TV', 'Friends over', 'Going out', 'Dessert'];
+  var LEVELS = ['', 'Mild', 'Moderate', 'Big', 'Intense', 'Severe'];
+  var LENGTHS = ['Under 5 min', '5–15 min', '15–30 min', '30–60 min', 'Over an hour'];
+  var GROUND_DAYS = [1, 2, 3, 5, 7, 14];
+  var DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  var code = '';
+  var journal = {};   // { pin, entries: { id: entry } }
+  var kids = ['Kid 1'];
+  var pending = 0;
+  var view = 'home';  // home | form | report
+  var f = null;       // the entry being written
+  var openId = '';
+  var rep = { days: 30, kid: -1 };
+  var pinEntry = '', pinNew = '';
+  var lastJson = '';
+  var undoStash = null;
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function store(key, val) {
+    try {
+      if (val === undefined) return localStorage.getItem('journal-' + key);
+      if (val === null) localStorage.removeItem('journal-' + key); else localStorage.setItem('journal-' + key, val);
+    } catch (e) {}
+    return null;
+  }
+  function newId() { return Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
+  function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseKey(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function today() { return dateKey(new Date()); }
+  function niceDate(d) { return DAY_SHORT[d.getDay()] + ' ' + MON_SHORT[d.getMonth()] + ' ' + d.getDate(); }
+  function niceTime(d) { var h = d.getHours(); return (h % 12 || 12) + ':' + pad(d.getMinutes()) + (h < 12 ? ' am' : ' pm'); }
+  function localInput(ms) { var d = new Date(ms); return dateKey(d) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function fromInput(v) { var m = /^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : Date.now(); }
+  function daysBetween(a, b) { return Math.round((parseKey(b) - parseKey(a)) / 86400000); }
+  function kidName(e) { return e.kidName || kids[e.kid] || 'Kid'; }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+  /* ---------- Data: Firebase REST under boards/<family code>/journal, written one entry at a time so two phones don't collide ---------- */
+  function request(method, path, body, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open(method, DB + '/boards/' + encodeURIComponent(code) + '/' + path + '.json', true);
+    xhr.timeout = 12000;
+    xhr.onload = function () {
+      var parsed = null;
+      if (xhr.status >= 200 && xhr.status < 300) { try { parsed = JSON.parse(xhr.responseText); } catch (e) { cb(false, null, xhr.status); return; } cb(true, parsed, xhr.status); }
+      else cb(false, null, xhr.status);
+    };
+    xhr.onerror = xhr.ontimeout = function () { cb(false, null, 0); };
+    if (body !== undefined) { xhr.setRequestHeader('Content-Type', 'application/json'); xhr.send(JSON.stringify(body)); } else xhr.send();
+  }
+  function setLocal(path, val) {
+    var parts = path.split('/'), node = journal, i;
+    for (i = 0; i < parts.length - 1; i++) { if (!node[parts[i]] || typeof node[parts[i]] !== 'object') node[parts[i]] = {}; node = node[parts[i]]; }
+    if (val === null) delete node[parts[i]]; else node[parts[i]] = val;
+  }
+  function put(path, val, done) {
+    setLocal(path, val);
+    lastJson = JSON.stringify(journal);
+    if (DEMO) { store('demo', lastJson); if (done) done(); render(); return; }
+    store('cache', lastJson);
+    pending++;
+    request('PUT', 'journal/' + path, val, function (ok) {
+      pending--;
+      if (!ok) toast("Couldn't save. Check the connection and try again.", true);
+      else if (done) done();
+      poll();
+    });
+    render();
+  }
+  function poll() {
+    if (DEMO) { try { journal = JSON.parse(store('demo') || '{}') || {}; } catch (e) { journal = {}; } afterData(); return; }
+    if (pending) return;
+    request('GET', 'journal', undefined, function (ok, val, status) {
+      if (pending) return;
+      if (ok) { journal = val || {}; store('cache', JSON.stringify(journal)); afterData(); }
+      else if (status === 401 || status === 403) badCode();
+    });
+  }
+  function loadKids() {
+    if (DEMO) { kids = ['Big Kid', 'Little Kid']; return; }
+    request('GET', 'settings/kids', undefined, function (ok, val) {
+      if (ok && val && val.length) { kids = val; store('kids', JSON.stringify(val)); render(); }
+    });
+  }
+  function afterData() {
+    var json = JSON.stringify(journal);
+    if (json === lastJson) return;
+    lastJson = json;
+    if (view === 'form' && f && unlocked()) return; // don't redraw a form someone is typing in; the new data shows after Save
+    if (!journal.pin) showLock(); else if (!unlocked()) showLock(); else render();
+  }
+
+  /* ---------- Family code and PIN ---------- */
+  function showGate(msg) {
+    $('app').className = 'wrap hide'; $('lock').className = 'gate hide';
+    var g = $('gate'); g.className = 'gate';
+    g.innerHTML = '<h1>Behavior Journal</h1><p class="muted">' + esc(msg) + '</p>' +
+      '<input type="text" id="codeBox" placeholder="Family code" autocapitalize="off" autocomplete="off" spellcheck="false">' +
+      '<button class="big" style="margin-top:12px" data-act="code">Open journal</button>';
+  }
+  function badCode() { store('code', null); code = ''; showGate("That family code didn't work. Check it and try again."); }
+  function unlocked() { var t = +(store('unlock') || 0); return t && Date.now() - t < LOCK_AFTER_MS; }
+  function touch() { if (unlocked()) store('unlock', String(Date.now())); }
+  function showLock() {
+    $('app').className = 'wrap hide'; $('gate').className = 'gate hide';
+    var l = $('lock'); l.className = 'gate';
+    var setting = !journal.pin, title = setting ? (pinNew ? 'Type it again' : 'Make a journal PIN') : 'Journal PIN';
+    var html = '<h1>' + title + '</h1>';
+    if (setting && !pinNew) html += '<p class="muted small">4 digits. Share it with your partner. Keep it different from the TV PIN so the kids don\'t know it.</p>';
+    html += '<div class="dots">' + (new Array(pinEntry.length + 1).join('•') || '&nbsp;') + '</div><div class="keypad">';
+    var k = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'], i;
+    for (i = 0; i < k.length; i++) html += '<button class="' + (k[i] ? '' : 'blank') + '" data-act="key" data-arg="' + k[i] + '">' + k[i] + '</button>';
+    l.innerHTML = html + '</div>';
+  }
+  function keyPress(k) {
+    if (k === '⌫') { pinEntry = pinEntry.slice(0, -1); showLock(); return; }
+    pinEntry += k;
+    if (pinEntry.length < 4) { showLock(); return; }
+    if (!journal.pin) {
+      if (!pinNew) { pinNew = pinEntry; pinEntry = ''; showLock(); return; }
+      if (pinEntry === pinNew) { put('pin', pinNew); pinNew = ''; pinEntry = ''; store('unlock', String(Date.now())); render(); return; }
+      pinNew = ''; pinEntry = ''; toast("Those didn't match. Start again.", true); showLock(); return;
+    }
+    if (pinEntry === String(journal.pin)) { pinEntry = ''; store('unlock', String(Date.now())); render(); }
+    else { pinEntry = ''; toast('Try again', true); showLock(); }
+  }
+  function lockNow() { store('unlock', null); f = null; view = 'home'; showLock(); }
+
+  /* ---------- Entries ---------- */
+  function entries() {
+    var out = [], all = journal.entries || {}, id;
+    for (id in all) if (all[id] && all[id].at) { all[id].id = id; out.push(all[id]); }
+    out.sort(function (a, b) { return b.at - a.at; });
+    return out;
+  }
+  function groundState(e) {
+    var g = e.grounded;
+    if (!g || !g.until) return null;
+    var t = today();
+    if (g.endedEarly) return { active: false, label: 'ended early ' + niceDate(parseKey(g.endedEarly)) };
+    if (g.until < t) return { active: false, label: 'done ' + niceDate(parseKey(g.until)) };
+    var left = daysBetween(t, g.until);
+    return { active: true, left: left, label: left === 0 ? 'last day today' : plural(left, 'day') + ' left' };
+  }
+  function usedTags(field, defaults) {
+    var seen = {}, out = defaults.slice(), list = entries(), i, j, tags;
+    for (i = 0; i < defaults.length; i++) seen[defaults[i]] = 1;
+    for (i = 0; i < list.length; i++) {
+      tags = field === 'taken' ? (list[i].grounded && list[i].grounded.what) : list[i][field];
+      for (j = 0; tags && j < tags.length; j++) if (!seen[tags[j]]) { seen[tags[j]] = 1; out.push(tags[j]); }
+    }
+    return out;
+  }
+  function blankEntry() {
+    var kid = +(store('kid') || 0);
+    return { id: '', at: Date.now(), kid: kid < kids.length ? kid : 0, by: store('by') || '', did: [], didNote: '', ctx: [], ctxNote: '', level: 0, length: '',
+      parents: {}, parentNote: '', ended: '', cons: '', grounded: { what: [], days: 0, until: '', note: '' }, other: '', adding: '' };
+  }
+  function editEntry(e) {
+    var c = JSON.parse(JSON.stringify(e));
+    c.did = c.did || []; c.ctx = c.ctx || []; c.parents = c.parents || {};
+    c.grounded = c.grounded || { what: [], days: 0, until: '', note: '' }; c.grounded.what = c.grounded.what || [];
+    c.cons = e.grounded && e.grounded.until ? 'ground' : (e.other ? 'other' : 'none');
+    c.adding = '';
+    return c;
+  }
+  function saveEntry() {
+    readForm();
+    if (!f.did.length && !f.didNote) { toast('Add what happened first', true); return; }
+    var id = f.id || newId(), e = {
+      at: f.at, kid: f.kid, kidName: kids[f.kid] || '', by: f.by, did: f.did, didNote: f.didNote, ctx: f.ctx, ctxNote: f.ctxNote,
+      level: f.level, length: f.length, parents: f.parents, parentNote: f.parentNote, ended: f.ended,
+      other: f.cons === 'other' ? f.other : '', updated: Date.now(), created: f.created || Date.now()
+    };
+    if (f.cons === 'ground' && f.grounded.until) e.grounded = { what: f.grounded.what, until: f.grounded.until, note: f.grounded.note, from: f.grounded.from || dateKey(new Date(f.at)) };
+    if (f.grounded && f.grounded.endedEarly && e.grounded) e.grounded.endedEarly = f.grounded.endedEarly;
+    if (f.by) store('by', f.by);
+    store('kid', String(f.kid));
+    var editing = !!f.id;
+    f = null; view = 'home'; window.scrollTo(0, 0);
+    put('entries/' + id, e, function () { toast(editing ? 'Updated' : 'Saved'); });
+  }
+  function readForm() {
+    if (!f) return;
+    var v = function (id) { var el = $(id); return el ? el.value : undefined; }, x;
+    if ((x = v('fAt')) !== undefined) f.at = fromInput(x);
+    if ((x = v('fDidNote')) !== undefined) f.didNote = x;
+    if ((x = v('fCtxNote')) !== undefined) f.ctxNote = x;
+    if ((x = v('fParentNote')) !== undefined) f.parentNote = x;
+    if ((x = v('fEnded')) !== undefined) f.ended = x;
+    if ((x = v('fOther')) !== undefined) f.other = x;
+    if ((x = v('fGNote')) !== undefined) f.grounded.note = x;
+    if ((x = v('fUntil')) !== undefined && x) f.grounded.until = x;
+    if ((x = v('fAdd')) !== undefined) f.addText = x;
+  }
+
+  /* ---------- Views ---------- */
+  function render() {
+    if (!code && !DEMO) return;
+    if (!journal.pin || !unlocked()) { showLock(); return; }
+    $('gate').className = 'gate hide'; $('lock').className = 'gate hide';
+    var app = $('app'); app.className = 'wrap';
+    if (view === 'form' && f) app.innerHTML = formHtml();
+    else if (view === 'report') app.innerHTML = reportHtml();
+    else app.innerHTML = homeHtml();
+  }
+  function homeHtml() {
+    var list = entries(), html = '<div class="top"><h1>Behavior Journal</h1><button class="iconbtn" data-act="report">Summary</button><button class="iconbtn" data-act="lock">Lock</button></div>';
+    html += '<button class="big" data-act="new">+ Log what happened</button>';
+    var active = [], i, g;
+    for (i = 0; i < list.length; i++) { g = groundState(list[i]); if (g && g.active) active.push(list[i]); }
+    if (active.length) {
+      html += '<div class="card ground"><h2>Grounded now</h2>';
+      for (i = 0; i < active.length; i++) {
+        var e = active[i], gs = groundState(e);
+        html += '<div style="' + (i ? 'margin-top:12px;padding-top:12px;border-top:1px solid var(--line)' : '') + '"><div class="until">' + esc(kidName(e)) + ' · done by ' + niceDate(parseKey(e.grounded.until)) + '</div>' +
+          '<div class="muted">' + esc(gs.label) + (e.grounded.what && e.grounded.what.length ? ' · no ' + esc(e.grounded.what.join(', ').toLowerCase()) : '') + '</div>' +
+          (e.grounded.note ? '<div class="small">' + esc(e.grounded.note) + '</div>' : '') +
+          '<div class="row" style="margin-top:8px"><button class="btn" data-act="extend" data-arg="' + e.id + '">+1 day</button><button class="btn" data-act="endEarly" data-arg="' + e.id + '">End now</button><button class="btn" data-act="open" data-arg="' + e.id + '">See entry</button></div></div>';
+      }
+      html += '</div>';
+    }
+    html += '<div class="card"><h2>Recent</h2>';
+    if (!list.length) html += '<p class="muted">Nothing logged yet. Tap the big button right after something happens. Quick taps are enough; you can add detail later.</p>';
+    html += entriesHtml(list.slice(0, 40), true);
+    if (list.length > 40) html += '<p class="muted small">Older entries are in Summary.</p>';
+    return html + '</div>';
+  }
+  function entriesHtml(list, tappable) {
+    var html = '', lastDay = '', i;
+    for (i = 0; i < list.length; i++) {
+      var e = list[i], d = new Date(e.at), dk = dateKey(d);
+      if (dk !== lastDay) { html += '<div class="day">' + (dk === today() ? 'Today' : dk === dateKey(addDays(new Date(), -1)) ? 'Yesterday' : niceDate(d)) + '</div>'; lastDay = dk; }
+      html += entryHtml(e, tappable && openId !== e.id, openId === e.id || !tappable);
+    }
+    return html;
+  }
+  function entryHtml(e, tap, full) {
+    var d = new Date(e.at), did = (e.did || []).join(', '), g = groundState(e), p, html = '';
+    html += '<div class="entry"' + (tap ? ' data-act="open" data-arg="' + e.id + '"' : '') + '>';
+    html += '<div class="head"><div><span class="when">' + niceTime(d) + '</span> · ' + esc(kidName(e)) + (e.by ? ' <span class="muted small">(logged by ' + esc(e.by) + ')</span>' : '') + '</div>' +
+      (e.level ? '<span class="lvl">' + e.level + '/5 ' + LEVELS[e.level] + '</span>' : '') + '</div>';
+    html += '<div>' + esc(did) + (did && e.didNote ? ' — ' : '') + esc(e.didNote || '') + '</div>';
+    html += '<div>';
+    if (e.ctx && e.ctx.length) html += '<span class="pill">' + esc(e.ctx.join(' · ')) + '</span>';
+    for (p = 0; p < PARENTS.length; p++) {
+      var r = e.parents && e.parents[PARENTS[p].id];
+      if (r && r !== 'away') html += '<span class="pill ' + r + '">' + PARENTS[p].name + ': ' + regName(r).toLowerCase() + '</span>';
+    }
+    if (g) html += '<span class="pill ground">Grounded to ' + niceDate(parseKey(e.grounded.until)) + (g.active ? '' : ' (' + esc(g.label) + ')') + '</span>';
+    else if (e.other) html += '<span class="pill">Consequence: ' + esc(e.other) + '</span>';
+    html += '</div>';
+    if (full) {
+      var rows = [];
+      if (e.ctxNote) rows.push(['Before', e.ctxNote]);
+      if (e.length) rows.push(['How long', e.length]);
+      if (e.parentNote) rows.push(['Us', e.parentNote]);
+      if (e.ended) rows.push(['How it ended', e.ended]);
+      if (e.grounded && e.grounded.until) rows.push(['Grounding', (e.grounded.what && e.grounded.what.length ? 'No ' + e.grounded.what.join(', ').toLowerCase() + '. ' : '') + 'From ' + niceDate(parseKey(e.grounded.from || dateKey(d))) + ', done by ' + niceDate(parseKey(e.grounded.until)) + '. ' + (e.grounded.note || '')]);
+      for (p = 0; p < rows.length; p++) html += '<div class="small" style="margin-top:4px"><b>' + rows[p][0] + ':</b> ' + esc(rows[p][1]) + '</div>';
+      if (tap === false && openId === e.id) html += '<div class="row noprint" style="margin-top:10px"><button class="btn" data-act="edit" data-arg="' + e.id + '">Edit</button><button class="btn danger" data-act="del" data-arg="' + e.id + '">Delete</button><button class="btn" data-act="close">Close</button></div>';
+    }
+    return html + '</div>';
+  }
+  function regName(id) { for (var i = 0; i < REG.length; i++) if (REG[i].id === id) return REG[i].name; return ''; }
+  function chipsHtml(field, options, chosen, cls) {
+    var html = '<div class="chips">', i;
+    for (i = 0; i < options.length; i++) html += '<button class="chip ' + (cls || '') + (chosen.indexOf(options[i]) >= 0 ? ' on' : '') + '" data-act="tag" data-field="' + field + '" data-arg="' + esc(options[i]) + '">' + esc(options[i]) + '</button>';
+    if (f.adding === field) html += '</div><div class="row" style="margin-top:8px"><input type="text" id="fAdd" placeholder="Type it" style="flex:1" value="' + esc(f.addText || '') + '"><button class="btn primary" data-act="addTag" data-field="' + field + '">Add</button></div>';
+    else html += '<button class="chip add" data-act="adding" data-field="' + field + '">+ Other</button></div>';
+    return html;
+  }
+  function formHtml() {
+    var name = kids[f.kid] || 'they', html = '', i;
+    html += '<div class="top"><h1>' + (f.id ? 'Edit entry' : 'What happened?') + '</h1></div>';
+    html += '<div class="card"><div class="row">';
+    if (kids.length > 1) { html += '<div class="seg" style="flex:1 1 100%">'; for (i = 0; i < kids.length; i++) html += '<button class="' + (f.kid === i ? 'on' : '') + '" data-act="kid" data-arg="' + i + '">' + esc(kids[i]) + '</button>'; html += '</div>'; }
+    html += '<input type="datetime-local" id="fAt" value="' + localInput(f.at) + '" style="flex:1 1 100%">';
+    html += '<div class="muted small" style="flex:1 1 100%">Logged by</div><div class="seg" style="flex:1 1 100%">';
+    for (i = 0; i < PARENTS.length; i++) html += '<button class="' + (f.by === PARENTS[i].name ? 'on' : '') + '" data-act="by" data-arg="' + PARENTS[i].name + '">' + PARENTS[i].name + '</button>';
+    html += '</div></div></div>';
+
+    html += '<div class="card"><div class="sec"><div class="step">Behavior</div><label class="lab">What did ' + esc(name) + ' do?</label>' + chipsHtml('did', usedTags('did', BEHAVIORS), f.did) +
+      '<textarea id="fDidNote" placeholder="In your words (optional)">' + esc(f.didNote) + '</textarea></div>';
+    html += '<div class="sec"><label class="lab">How big?</label><div class="seg">';
+    for (i = 1; i <= 5; i++) html += '<button class="' + (f.level === i ? 'on' : '') + '" data-act="level" data-arg="' + i + '">' + i + '<br><span class="small">' + LEVELS[i] + '</span></button>';
+    html += '</div></div><div class="sec"><label class="lab">How long did it last?</label><div class="chips">';
+    for (i = 0; i < LENGTHS.length; i++) html += '<button class="chip' + (f.length === LENGTHS[i] ? ' on' : '') + '" data-act="length" data-arg="' + LENGTHS[i] + '">' + LENGTHS[i] + '</button>';
+    html += '</div></div></div>';
+
+    html += '<div class="card"><div class="sec"><div class="step">Context</div><label class="lab">What was going on right before?</label>' + chipsHtml('ctx', usedTags('ctx', TRIGGERS), f.ctx) +
+      '<textarea id="fCtxNote" placeholder="Where, who was there, what was asked of him (optional)">' + esc(f.ctxNote) + '</textarea></div></div>';
+
+    html += '<div class="card"><div class="sec"><div class="step">Us</div><label class="lab">How were we?</label><div class="muted small" style="margin:-4px 0 10px">Honest answers help the most. This is about patterns, not blame.</div><div class="reggrid">';
+    for (i = 0; i < PARENTS.length; i++) {
+      var p = PARENTS[i], cur = f.parents[p.id] || '', j;
+      html += '<div class="who">' + p.name + '</div><div class="seg reg">';
+      for (j = 0; j < REG.length; j++) html += '<button class="' + REG[j].id + (cur === REG[j].id ? ' on' : '') + '" data-act="reg" data-field="' + p.id + '" data-arg="' + REG[j].id + '">' + REG[j].name + '</button>';
+      html += '</div>';
+    }
+    html += '</div><textarea id="fParentNote" placeholder="What we said or did (optional)">' + esc(f.parentNote) + '</textarea></div>';
+    html += '<div class="sec"><label class="lab">How did it end? What helped?</label><textarea id="fEnded" placeholder="Calmed down on his own, needed space, apologized… (optional)">' + esc(f.ended) + '</textarea></div></div>';
+
+    html += '<div class="card"><div class="sec"><div class="step">Corrective action</div><label class="lab">Consequence</label><div class="seg">' +
+      '<button class="' + (f.cons === 'none' ? 'on' : '') + '" data-act="cons" data-arg="none">None</button>' +
+      '<button class="' + (f.cons === 'ground' ? 'on' : '') + '" data-act="cons" data-arg="ground">Grounded</button>' +
+      '<button class="' + (f.cons === 'other' ? 'on' : '') + '" data-act="cons" data-arg="other">Other</button></div></div>';
+    if (f.cons === 'ground') {
+      var from = dateKey(new Date(f.at));
+      html += '<div class="sec"><label class="lab">Grounded from</label>' + chipsHtml('taken', usedTags('taken', TAKEN), f.grounded.what, 'warn') + '</div>';
+      html += '<div class="sec"><label class="lab">For how long?</label><div class="chips">';
+      for (i = 0; i < GROUND_DAYS.length; i++) {
+        var until = dateKey(addDays(parseKey(from), GROUND_DAYS[i]));
+        html += '<button class="chip warn' + (f.grounded.until === until ? ' on' : '') + '" data-act="days" data-arg="' + GROUND_DAYS[i] + '">' + (GROUND_DAYS[i] === 7 ? '1 week' : GROUND_DAYS[i] === 14 ? '2 weeks' : plural(GROUND_DAYS[i], 'day')) + '</button>';
+      }
+      html += '</div><label class="lab" style="margin-top:12px">Done by</label><input type="date" id="fUntil" value="' + esc(f.grounded.until) + '">' +
+        (f.grounded.until ? '<div class="muted small" style="margin-top:4px">Ends ' + niceDate(parseKey(f.grounded.until)) + ' (' + plural(Math.max(0, daysBetween(from, f.grounded.until)), 'day') + ')</div>' : '') +
+        '<textarea id="fGNote" placeholder="Anything else about the grounding (optional)">' + esc(f.grounded.note) + '</textarea></div>';
+    } else if (f.cons === 'other') {
+      html += '<div class="sec"><textarea id="fOther" placeholder="What was the consequence?">' + esc(f.other) + '</textarea></div>';
+    }
+    html += '</div>';
+    if (f.id) html += '<button class="btn danger" style="width:100%" data-act="del" data-arg="' + f.id + '">Delete this entry</button>';
+    html += '<div class="sticky"><div class="inner"><button class="btn" data-act="cancel">Cancel</button><button class="btn primary" data-act="save">Save</button></div></div>';
+    return html;
+  }
+  function count(list, fn) {
+    var c = {}, out = [], i, j, k;
+    for (i = 0; i < list.length; i++) { var v = fn(list[i]) || []; if (typeof v === 'string') v = [v]; for (j = 0; j < v.length; j++) c[v[j]] = (c[v[j]] || 0) + 1; }
+    for (k in c) out.push([k, c[k]]);
+    out.sort(function (a, b) { return b[1] - a[1]; });
+    return out;
+  }
+  function barsHtml(title, rows, total) {
+    if (!rows.length) return '';
+    var html = '<h2 style="margin-top:16px">' + title + '</h2>', max = rows[0][1], i;
+    for (i = 0; i < rows.length && i < 8; i++) html += '<div class="bar"><span class="lbl">' + esc(rows[i][0]) + '</span><span class="track"><span class="fill" style="display:block;width:' + Math.round(rows[i][1] / max * 100) + '%"></span></span><span class="n">' + rows[i][1] + '</span></div>';
+    return html;
+  }
+  function inRange() {
+    var list = entries(), cut = rep.days ? addDays(new Date(), -rep.days + 1).getTime() : 0, out = [], i;
+    for (i = 0; i < list.length; i++) if (list[i].at >= cut && (rep.kid < 0 || list[i].kid === rep.kid)) out.push(list[i]);
+    return out;
+  }
+  function partOfDay(e) { var h = new Date(e.at).getHours(); return h < 11 ? 'Morning' : h < 16 ? 'Afternoon' : h < 20 ? 'Evening' : 'Night'; }
+  function reportHtml() {
+    var list = inRange(), html = '<div class="top"><button class="iconbtn" data-act="home">‹ Back</button><h1>Summary</h1><button class="iconbtn" data-act="print">Print / PDF</button></div>', i;
+    html += '<div class="card noprint"><div class="seg">';
+    var ranges = [[7, '7 days'], [14, '2 weeks'], [30, '30 days'], [90, '90 days'], [0, 'All']];
+    for (i = 0; i < ranges.length; i++) html += '<button class="' + (rep.days === ranges[i][0] ? 'on' : '') + '" data-act="range" data-arg="' + ranges[i][0] + '">' + ranges[i][1] + '</button>';
+    html += '</div>';
+    if (kids.length > 1) {
+      html += '<div class="seg" style="margin-top:8px"><button class="' + (rep.kid < 0 ? 'on' : '') + '" data-act="repKid" data-arg="-1">Everyone</button>';
+      for (i = 0; i < kids.length; i++) html += '<button class="' + (rep.kid === i ? 'on' : '') + '" data-act="repKid" data-arg="' + i + '">' + esc(kids[i]) + '</button>';
+      html += '</div>';
+    }
+    html += '<button class="btn" style="width:100%;margin-top:8px" data-act="copy">Copy as text (for email)</button></div>';
+    // Per-week rate counts only the days since logging began, so a new journal doesn't look calmer than it is.
+    var all = entries(), first = all.length ? all[all.length - 1].at : Date.now(), since = Math.max(1, Math.ceil((Date.now() - first) / 86400000));
+    var span = Math.max(7, rep.days ? Math.min(rep.days, since) : since);
+    html += '<div class="print-only"><h1>Behavior log' + (rep.kid >= 0 ? ': ' + esc(kids[rep.kid]) : '') + '</h1><p>' + rangeLabel(list) + '</p></div>';
+    html += '<div class="card"><div class="stats">';
+    var lvl = 0, nl = 0, raised = 0, dys = 0, grounded = 0, gdays = 0;
+    for (i = 0; i < list.length; i++) {
+      var e = list[i], ps = e.parents || {}, k, any = false, worst = false;
+      if (e.level) { lvl += e.level; nl++; }
+      for (k in ps) { if (ps[k] === 'raised' || ps[k] === 'dysreg') any = true; if (ps[k] === 'dysreg') worst = true; }
+      if (any) raised++; if (worst) dys++;
+      if (e.grounded && e.grounded.until) { grounded++; gdays += Math.max(0, daysBetween(e.grounded.from || dateKey(new Date(e.at)), e.grounded.until)); }
+    }
+    html += '<div class="stat"><b>' + list.length + '</b>incidents</div>';
+    html += '<div class="stat"><b>' + (list.length / span * 7).toFixed(1) + '</b>per week</div>';
+    html += '<div class="stat"><b>' + (nl ? (lvl / nl).toFixed(1) : '–') + '</b>average size (1–5)</div>';
+    html += '<div class="stat"><b>' + (list.length ? Math.round(raised / list.length * 100) : 0) + '%</b>a parent raised voice or was dysregulated</div>';
+    html += '<div class="stat"><b>' + grounded + '</b>groundings</div>';
+    html += '<div class="stat"><b>' + gdays + '</b>total days grounded</div>';
+    html += '</div>';
+    html += barsHtml('What happened', count(list, function (e) { return e.did; }));
+    html += barsHtml('What came right before', count(list, function (e) { return e.ctx; }));
+    html += barsHtml('Time of day', count(list, partOfDay));
+    html += barsHtml('Day of week', count(list, function (e) { return DAY_SHORT[new Date(e.at).getDay()]; }));
+    var regRows = [];
+    for (i = 0; i < PARENTS.length; i++) {
+      var p = PARENTS[i], c = count(list, function (e) { return e.parents && e.parents[p.id]; }), j;
+      for (j = 0; j < c.length; j++) if (c[j][0] !== 'away') regRows.push([p.name + ': ' + regName(c[j][0]).toLowerCase(), c[j][1]]);
+    }
+    regRows.sort(function (a, b) { return b[1] - a[1]; });
+    html += barsHtml('How we were', regRows);
+    html += barsHtml('Grounded from', count(list, function (e) { return e.grounded && e.grounded.what; }));
+    html += '</div>';
+    html += '<div class="card"><h2>Every entry</h2>' + (list.length ? entriesHtml(list, false) : '<p class="muted">Nothing in this range.</p>') + '</div>';
+    return html;
+  }
+  function rangeLabel(list) {
+    if (!list.length) return 'No entries';
+    var a = new Date(list[list.length - 1].at), b = new Date(list[0].at);
+    return niceDate(a) + ', ' + a.getFullYear() + ' to ' + niceDate(b) + ', ' + b.getFullYear() + ' · ' + plural(list.length, 'entry').replace('entrys', 'entries');
+  }
+  function reportText() {
+    var list = inRange().slice().reverse(), out = ['Behavior log' + (rep.kid >= 0 ? ': ' + kids[rep.kid] : ''), rangeLabel(list.slice().reverse()), ''], i, p;
+    for (i = 0; i < list.length; i++) {
+      var e = list[i], d = new Date(e.at), lines = [];
+      lines.push(niceDate(d) + ' ' + niceTime(d) + ' · ' + kidName(e) + (e.level ? ' · size ' + e.level + '/5' : '') + (e.length ? ' · ' + e.length : ''));
+      lines.push('  What happened: ' + [(e.did || []).join(', '), e.didNote].filter(Boolean).join(' — '));
+      if ((e.ctx && e.ctx.length) || e.ctxNote) lines.push('  Before: ' + [(e.ctx || []).join(', '), e.ctxNote].filter(Boolean).join(' — '));
+      var us = [];
+      for (p = 0; p < PARENTS.length; p++) if (e.parents && e.parents[PARENTS[p].id]) us.push(PARENTS[p].name + ' ' + regName(e.parents[PARENTS[p].id]).toLowerCase());
+      if (us.length || e.parentNote) lines.push('  Parents: ' + [us.join(', '), e.parentNote].filter(Boolean).join(' — '));
+      if (e.ended) lines.push('  How it ended: ' + e.ended);
+      if (e.grounded && e.grounded.until) lines.push('  Consequence: grounded' + (e.grounded.what && e.grounded.what.length ? ' from ' + e.grounded.what.join(', ').toLowerCase() : '') + ' until ' + niceDate(parseKey(e.grounded.until)) + (e.grounded.endedEarly ? ' (ended early ' + niceDate(parseKey(e.grounded.endedEarly)) + ')' : '') + (e.grounded.note ? ' — ' + e.grounded.note : ''));
+      else if (e.other) lines.push('  Consequence: ' + e.other);
+      out.push(lines.join('\n'), '');
+    }
+    return out.join('\n');
+  }
+
+  /* ---------- Taps ---------- */
+  function toggle(arr, v) { var i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
+  function rerenderForm() { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  var toastTimer = null;
+  function toast(text, bad, undo) {
+    var t = $('toast');
+    t.innerHTML = '<span>' + esc(text) + '</span>' + (undo ? '<button data-act="undo">Undo</button>' : '');
+    t.className = ''; t.style.background = bad ? 'var(--bad)' : '';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = 'hide'; }, undo ? 6000 : 2600);
+  }
+  function act(a, arg, field) {
+    touch();
+    var e = arg && journal.entries && journal.entries[arg];
+    switch (a) {
+      case 'code': var v = ($('codeBox').value || '').replace(/\s/g, '').toLowerCase(); if (v) { code = v; store('code', v); begin(); } return;
+      case 'key': if (arg) keyPress(arg); return;
+      case 'lock': lockNow(); return;
+      case 'new': f = blankEntry(); view = 'form'; render(); window.scrollTo(0, 0); return;
+      case 'open': openId = arg; render(); return;
+      case 'close': openId = ''; render(); return;
+      case 'edit': if (e) { f = editEntry(e); view = 'form'; render(); window.scrollTo(0, 0); } return;
+      case 'cancel': f = null; view = 'home'; render(); window.scrollTo(0, 0); return;
+      case 'save': saveEntry(); return;
+      case 'del':
+        if (!e) return;
+        undoStash = { id: arg, entry: JSON.parse(JSON.stringify(e)) }; delete undoStash.entry.id;
+        f = null; view = view === 'report' ? 'report' : 'home'; openId = '';
+        put('entries/' + arg, null, function () { toast('Entry deleted', false, true); });
+        return;
+      case 'undo': if (undoStash) { put('entries/' + undoStash.id, undoStash.entry, function () { toast('Restored'); }); undoStash = null; } return;
+      case 'extend': if (e) { var nu = dateKey(addDays(parseKey(e.grounded.until), 1)); put('entries/' + arg + '/grounded/until', nu, function () { toast('Now done by ' + niceDate(parseKey(nu))); }); } return;
+      case 'endEarly': if (e) { undoStash = null; put('entries/' + arg + '/grounded/endedEarly', today(), function () { toast('Grounding ended'); }); } return;
+      case 'report': view = 'report'; openId = ''; render(); window.scrollTo(0, 0); return;
+      case 'home': view = 'home'; render(); window.scrollTo(0, 0); return;
+      case 'range': rep.days = +arg; render(); return;
+      case 'repKid': rep.kid = +arg; render(); return;
+      case 'print': window.print(); return;
+      case 'copy':
+        var txt = reportText();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast('Copied. Paste it into an email.'); }, function () { toast("Couldn't copy", true); });
+        else toast("This browser can't copy. Use Print instead.", true);
+        return;
+    }
+    if (!f) return;
+    readForm();
+    switch (a) {
+      case 'kid': f.kid = +arg; break;
+      case 'by': f.by = f.by === arg ? '' : arg; break;
+      case 'tag': toggle(field === 'taken' ? f.grounded.what : f[field], arg); break;
+      case 'adding': f.adding = field; f.addText = ''; rerenderForm(); if ($('fAdd')) $('fAdd').focus(); return;
+      case 'addTag':
+        var t = (f.addText || '').replace(/^\s+|\s+$/g, '');
+        if (t) { var list = field === 'taken' ? f.grounded.what : f[field]; if (list.indexOf(t) < 0) list.push(t); }
+        f.adding = ''; f.addText = ''; break;
+      case 'level': f.level = f.level === +arg ? 0 : +arg; break;
+      case 'length': f.length = f.length === arg ? '' : arg; break;
+      case 'reg': f.parents[field] = f.parents[field] === arg ? '' : arg; break;
+      case 'cons': f.cons = arg; if (arg === 'ground' && !f.grounded.until) f.grounded.until = ''; break;
+      case 'days': f.grounded.until = dateKey(addDays(parseKey(dateKey(new Date(f.at))), +arg)); break;
+    }
+    rerenderForm();
+  }
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    while (el && el !== document && !el.getAttribute('data-act')) el = el.parentNode;
+    if (!el || el === document) return;
+    act(el.getAttribute('data-act'), el.getAttribute('data-arg'), el.getAttribute('data-field'));
+  });
+  document.addEventListener('change', function (ev) {
+    if (!f) return;
+    if (ev.target.id === 'fUntil' || ev.target.id === 'fAt') { readForm(); rerenderForm(); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.keyCode !== 13) return;
+    if (ev.target.id === 'codeBox') act('code');
+    else if (ev.target.id === 'fAdd' && f) { ev.preventDefault(); act('addTag', '', f.adding); }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    if (!unlocked() && journal.pin && !(view === 'form' && f)) showLock();
+    poll();
+  });
+
+  /* ---------- Start ---------- */
+  function begin() {
+    $('gate').className = 'gate hide';
+    try { kids = JSON.parse(store('kids') || 'null') || kids; } catch (e) {}
+    if (!DEMO) { try { journal = JSON.parse(store('cache') || '{}') || {}; } catch (e) { journal = {}; } }
+    lastJson = '';
+    loadKids();
+    if (journal.pin !== undefined || DEMO) afterData();
+    else { $('app').className = 'wrap'; $('app').innerHTML = '<p class="muted" style="text-align:center;margin-top:30vh">Loading…</p>'; }
+    poll();
+    setInterval(function () { if (!document.hidden) poll(); }, POLL_MS);
+  }
+  if (DEMO) { code = 'demo'; begin(); return; }
+  if (!DB) { showGate('The shared database is not connected yet.'); return; }
+  var hash = location.hash.replace(/^#/, '').replace(/\s/g, '').toLowerCase();
+  var boardCode = null; try { boardCode = localStorage.getItem('board-code'); } catch (e) {}
+  code = hash || store('code') || boardCode || '';
+  if (code) { store('code', code); begin(); } else showGate('Enter your family code (the same one the board uses). You only need to do this once on each phone.');
+})();
+</script>
+</body>
+</html>
