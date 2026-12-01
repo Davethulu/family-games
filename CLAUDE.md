@@ -39,7 +39,8 @@ The family's TV dashboard: countdowns, calendar, screen-time minutes, music. Not
 7. Commit and push to `main` — Dave has asked for games to go live this way.
 
 ## Behavior Journal (`journal/`)
-A private phone log of a kid's behavior incidents for the family's psychologist: what happened, what came before, how big, how the parents were (calm / raised voice / dysregulated), and the consequence (grounding with a done-by date). Not a game, so it stays off the `GAMES` menu.
+A private phone log of a kid's behavior incidents for the family's psychologist. The home screen is the whole workflow without scrolling: the grounding countdown, then quick behavior buttons (plus Other), "we stayed regulated / we weren't", a context box, when it happened, and grounding in hours. "More detail" opens the full form (size, triggers, each parent, how it ended, exact times).
+- Groundings stack: a new one starts when the time already owed runs out (`consequence()`), stored as `grounded.fromAt` and `untilAt` in ms. End now sets `endedAt`.
 - Uses the board's database and family code (`board/config.js`), stored under `boards/<code>/journal`. A phone that already opened the board on this site picks up the code by itself.
 - Has its own 4-digit PIN at `journal/pin`, separate from the TV PIN so the kids don't learn it. It locks after 30 idle minutes.
 - Kid names come from the board's `settings/kids`; parents are just Dad and Mom. Never put names or incident details in this file.

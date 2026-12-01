@@ -28,74 +28,85 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
-body { font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
-.wrap { max-width: 640px; margin: 0 auto; padding: 12px 16px 120px; }
+body { font: 16px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.wrap { max-width: 640px; margin: 0 auto; padding: 8px 14px 110px; }
 .hide { display: none !important; }
-h1 { font-size: 1.35rem; margin: 0; }
+h1 { font-size: 1.25rem; margin: 0; }
 h2 { font-size: 1.05rem; margin: 0 0 8px; }
-.top { display: flex; align-items: center; gap: 8px; padding: 6px 0 12px; }
+.top { display: flex; align-items: center; gap: 6px; padding: 4px 0 8px; }
 .top h1 { flex: 1; }
-.iconbtn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: .9rem; }
-.card { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.iconbtn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 7px 10px; font: inherit; font-size: .85rem; }
+.iconbtn.me { font-weight: 700; color: var(--accent); }
+.card { background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 10px; box-shadow: var(--shadow); border: 1px solid var(--line); }
 .muted { color: var(--muted); }
 .small { font-size: .85rem; }
-.big { display: block; width: 100%; border: 0; border-radius: 14px; padding: 18px; font: inherit; font-size: 1.15rem; font-weight: 700; background: var(--accent); color: var(--accent-ink); margin-bottom: 12px; }
 .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 10px 14px; font: inherit; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
 .btn.danger { color: var(--bad); }
+.btn.sm { padding: 6px 10px; font-size: .85rem; }
+.save { display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px; font: inherit; font-size: 1.1rem; font-weight: 700; background: var(--accent); color: var(--accent-ink); margin-top: 10px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 9px 14px; font: inherit; font-size: .95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 13px; font: inherit; font-size: .95rem; }
 .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
 .chip.warn.on { background: var(--warn); border-color: var(--warn); color: #fff; }
-.chip.bad.on { background: var(--bad); border-color: var(--bad); color: #fff; }
-.chip.good.on { background: var(--good); border-color: var(--good); color: #fff; }
 .chip.add { border-style: dashed; color: var(--muted); }
+.chips.big .chip { flex: 1 1 40%; padding: 9px 8px; font-size: 1rem; border-radius: 12px; }
+.chips.big .chip.add { flex: 0 1 auto; padding: 6px 12px; font-size: .85rem; }
+.quick textarea { min-height: 58px; }
+.quick .save { padding: 12px; }
 .seg { display: flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.seg button { flex: 1; border: 0; border-right: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 11px 4px; font: inherit; font-size: .9rem; }
+.seg button { flex: 1; border: 0; border-right: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 10px 4px; font: inherit; font-size: .9rem; }
 .seg button:last-child { border-right: 0; }
 .seg button.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
-.seg.reg button.on.calm { background: var(--good); color: #fff; }
-.seg.reg button.on.raised { background: var(--warn); color: #fff; }
-.seg.reg button.on.dysreg { background: var(--bad); color: #fff; }
-.seg.reg button.on.away { background: var(--muted); color: #fff; }
-label.lab { display: block; font-weight: 700; margin: 0 0 8px; }
-.sec { margin-bottom: 4px; }
-.sec + .sec { margin-top: 18px; }
-.step { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
-textarea, input[type=text], input[type=date], input[type=datetime-local], input[type=password] {
-  width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 11px 12px; font: inherit; font-size: 16px;
-}
-textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
-.who { font-weight: 600; min-width: 48px; }
-.reggrid .who { margin: 10px 0 6px; }
+.seg.sm button { padding: 6px 4px; font-size: .85rem; }
+.seg button.on.calm { background: var(--good); color: #fff; }
+.seg button.on.raised { background: var(--warn); color: #fff; }
+.seg button.on.dysreg { background: var(--bad); color: #fff; }
+.seg button.on.away { background: var(--muted); color: #fff; }
 .seg.reg button { font-size: .82rem; padding: 10px 2px; }
+label.lab { display: block; font-weight: 700; margin: 0 0 6px; font-size: .95rem; }
+.sec + .sec { margin-top: 12px; }
+.step { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+textarea, input[type=text], input[type=datetime-local] {
+  width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 16px;
+}
+textarea { min-height: 70px; resize: vertical; }
+.who { font-weight: 600; margin: 10px 0 6px; }
 .sticky { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
 .sticky .inner { max-width: 640px; margin: 0 auto; display: flex; gap: 8px; }
 .sticky .btn { flex: 1; padding: 14px; font-size: 1.05rem; }
-.ground { border-left: 4px solid var(--warn); }
-.ground .until { font-size: 1.1rem; font-weight: 700; }
+.banner { border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.banner.on { background: var(--warn); color: #fff; }
+.banner.off { background: var(--good-soft); color: var(--good); }
+.banner .main { flex: 1; min-width: 0; }
+.banner .left { font-size: 1.3rem; font-weight: 800; font-variant-numeric: lining-nums tabular-nums; line-height: 1.15; }
+.banner .sub { font-size: .85rem; opacity: .92; }
+.banner button { border: 1px solid rgba(255,255,255,.6); background: rgba(255,255,255,.15); color: #fff; border-radius: 9px; padding: 6px 9px; font: inherit; font-size: .8rem; }
+.banner .btns { display: flex; flex-direction: column; gap: 5px; }
+.others { font-size: .85rem; margin: -4px 0 10px; color: var(--warn); font-weight: 600; }
 .pill { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: .78rem; font-weight: 600; background: var(--soft); color: var(--ink); margin: 2px 4px 2px 0; }
 .pill.raised { background: var(--warn-soft); color: var(--warn); }
 .pill.dysreg { background: var(--bad-soft); color: var(--bad); }
 .pill.calm { background: var(--good-soft); color: var(--good); }
-.pill.ground { background: var(--warn-soft); color: var(--warn); border-left: 0; }
-.entry { padding: 12px 0; border-top: 1px solid var(--line); }
+.pill.ground { background: var(--warn-soft); color: var(--warn); }
+.entry { padding: 10px 0; border-top: 1px solid var(--line); }
 .entry:first-child { border-top: 0; padding-top: 0; }
 .entry .head { display: flex; justify-content: space-between; gap: 8px; }
 .entry .when { font-weight: 700; }
 .lvl { font-weight: 700; color: var(--warn); white-space: nowrap; }
-.day { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 6px; font-weight: 700; }
+.day { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 6px; font-weight: 700; }
+.linkish { background: none; border: 0; color: var(--accent); font: inherit; font-size: .9rem; padding: 8px 0 0; font-weight: 600; }
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .stat { background: var(--bg); border-radius: 10px; padding: 10px; }
 .stat b { display: block; font-size: 1.5rem; font-variant-numeric: lining-nums tabular-nums; }
 .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: .9rem; }
 .bar .lbl { width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar .track { flex: 1; height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; }
-.bar .fill { height: 100%; background: var(--accent); border-radius: 5px; }
-.bar .n { width: 2.2em; text-align: right; font-variant-numeric: tabular-nums; }
-#toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; display: flex; gap: 14px; align-items: center; z-index: 20; max-width: calc(100% - 32px); }
-#toast button { background: none; border: 0; color: var(--accent); font: inherit; font-weight: 700; padding: 0; }
+.bar .fill { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
+.bar .n { width: 2.6em; text-align: right; font-variant-numeric: tabular-nums; }
+#toast { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; display: flex; gap: 14px; align-items: center; z-index: 20; max-width: calc(100% - 32px); }
+#toast button { background: none; border: 0; color: #6fb3d2; font: inherit; font-weight: 700; padding: 0; }
 @media (prefers-color-scheme: dark) { #toast button { color: #0b5a7f; } }
 .gate { max-width: 360px; margin: 12vh auto 0; padding: 0 16px; text-align: center; }
 .dots { font-size: 2rem; letter-spacing: .4em; min-height: 1.4em; margin: 10px 0; }
@@ -130,14 +141,16 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
   var DB = (window.BOARD_CONFIG && window.BOARD_CONFIG.databaseURL || '').replace(/\/+$/, '');
   var POLL_MS = 20000;
   var LOCK_AFTER_MS = 30 * 60 * 1000;
+  var HOUR = 3600000;
   var PARENTS = [{ id: 'dad', name: 'Dad' }, { id: 'mom', name: 'Mom' }];
   var REG = [{ id: 'calm', name: 'Calm' }, { id: 'raised', name: 'Raised voice' }, { id: 'dysreg', name: 'Dysregulated' }, { id: 'away', name: 'Not there' }];
-  var BEHAVIORS = ['Yelling / screaming', 'Hitting / kicking', 'Throwing things', 'Refused / defiant', 'Talking back', 'Mean words', 'Lying', 'Broke a rule', 'Sibling fight', 'Meltdown', 'Ran off', 'Broke something'];
-  var TRIGGERS = ['Told no', 'Screens ending', 'Transition', 'Homework', 'Bedtime', 'Morning rush', 'Asked to do a chore', 'With sibling', 'Tired', 'Hungry', 'Out in public', 'Not sure'];
+  var BEHAVIORS = ['Dishonesty', 'Back talk', 'Defiance', 'Provoking others'];
+  var TRIGGERS = ['Told no', 'Screens ending', 'Transition', 'Homework', 'Bedtime', 'Morning rush', 'Asked to do a chore', 'With sibling', 'Tired', 'Hungry', 'Out in public'];
   var TAKEN = ['All screens', 'Video games', 'Tablet', 'TV', 'Friends over', 'Going out', 'Dessert'];
   var LEVELS = ['', 'Mild', 'Moderate', 'Big', 'Intense', 'Severe'];
   var LENGTHS = ['Under 5 min', '5–15 min', '15–30 min', '30–60 min', 'Over an hour'];
-  var GROUND_DAYS = [1, 2, 3, 5, 7, 14];
+  var GROUND = [[12, '12 hrs'], [24, '1 day'], [48, '2 days'], [72, '3 days'], [168, '1 week']];
+  var WHEN = [['now', 'Just now'], ['today', 'Earlier today'], ['night', 'Last night']];
   var DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -145,8 +158,8 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
   var journal = {};   // { pin, entries: { id: entry } }
   var kids = ['Kid 1'];
   var pending = 0;
-  var view = 'home';  // home | form | report
-  var f = null;       // the entry being written
+  var view = 'home';  // home (quick entry) | form (full detail) | report
+  var f = null;       // the entry being written, shared by the quick and full forms
   var openId = '';
   var rep = { days: 30, kid: -1 };
   var pinEntry = '', pinNew = '';
@@ -170,11 +183,24 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
   function today() { return dateKey(new Date()); }
   function niceDate(d) { return DAY_SHORT[d.getDay()] + ' ' + MON_SHORT[d.getMonth()] + ' ' + d.getDate(); }
   function niceTime(d) { var h = d.getHours(); return (h % 12 || 12) + ':' + pad(d.getMinutes()) + (h < 12 ? ' am' : ' pm'); }
+  function niceWhen(ms) {
+    var d = new Date(ms), k = dateKey(d), day = k === today() ? 'today' : k === dateKey(addDays(new Date(), 1)) ? 'tomorrow' : niceDate(d);
+    return day + ' ' + niceTime(d);
+  }
   function localInput(ms) { var d = new Date(ms); return dateKey(d) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-  function fromInput(v) { var m = /^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : Date.now(); }
-  function daysBetween(a, b) { return Math.round((parseKey(b) - parseKey(a)) / 86400000); }
+  function fromInput(v) { var m = /^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : 0; }
   function kidName(e) { return e.kidName || kids[e.kid] || 'Kid'; }
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function hoursLabel(h) {
+    for (var i = 0; i < GROUND.length; i++) if (GROUND[i][0] === h) return GROUND[i][1];
+    return h % 24 === 0 ? plural(h / 24, 'day') : plural(Math.round(h * 10) / 10, 'hr');
+  }
+  function leftLabel(ms) {
+    var m = Math.max(1, Math.ceil(ms / 60000)), h = Math.floor(m / 60), d = Math.floor(h / 24);
+    if (d >= 2) return d + ' days ' + (h % 24) + ' hrs';
+    if (h >= 1) return h + ' hr' + (h === 1 ? '' : 's') + ' ' + (m % 60) + ' min';
+    return m + ' min';
+  }
 
   /* ---------- Data: Firebase REST under boards/<family code>/journal, written one entry at a time so two phones don't collide ---------- */
   function request(method, path, body, cb) {
@@ -220,15 +246,21 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
   function loadKids() {
     if (DEMO) { kids = ['Big Kid', 'Little Kid']; return; }
     request('GET', 'settings/kids', undefined, function (ok, val) {
-      if (ok && val && val.length) { kids = val; store('kids', JSON.stringify(val)); render(); }
+      if (ok && val && val.length) { kids = val; store('kids', JSON.stringify(val)); if (!typing()) render(); }
     });
+  }
+  function typing() {
+    var a = document.activeElement;
+    return !!(a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT'));
   }
   function afterData() {
     var json = JSON.stringify(journal);
     if (json === lastJson) return;
     lastJson = json;
-    if (view === 'form' && f && unlocked()) return; // don't redraw a form someone is typing in; the new data shows after Save
-    if (!journal.pin) showLock(); else if (!unlocked()) showLock(); else render();
+    if (!journal.pin || !unlocked()) { showLock(); return; }
+    // Never redraw under someone's fingers: a half-written entry stays as it is and the new data shows after Save.
+    if (view === 'form' || (view === 'home' && (typing() || dirty()))) { updateBanner(); return; }
+    render();
   }
 
   /* ---------- Family code and PIN ---------- */
@@ -237,7 +269,7 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
     var g = $('gate'); g.className = 'gate';
     g.innerHTML = '<h1>Behavior Journal</h1><p class="muted">' + esc(msg) + '</p>' +
       '<input type="text" id="codeBox" placeholder="Family code" autocapitalize="off" autocomplete="off" spellcheck="false">' +
-      '<button class="big" style="margin-top:12px" data-act="code">Open journal</button>';
+      '<button class="save" data-act="code">Open journal</button>';
   }
   function badCode() { store('code', null); code = ''; showGate("That family code didn't work. Check it and try again."); }
   function unlocked() { var t = +(store('unlock') || 0); return t && Date.now() - t < LOCK_AFTER_MS; }
@@ -267,21 +299,31 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
   }
   function lockNow() { store('unlock', null); f = null; view = 'home'; showLock(); }
 
-  /* ---------- Entries ---------- */
+  /* ---------- Entries and consequences ---------- */
   function entries() {
     var out = [], all = journal.entries || {}, id;
     for (id in all) if (all[id] && all[id].at) { all[id].id = id; out.push(all[id]); }
     out.sort(function (a, b) { return b.at - a.at; });
     return out;
   }
-  function groundState(e) {
-    var g = e.grounded;
-    if (!g || !g.until) return null;
-    var t = today();
-    if (g.endedEarly) return { active: false, label: 'ended early ' + niceDate(parseKey(g.endedEarly)) };
-    if (g.until < t) return { active: false, label: 'done ' + niceDate(parseKey(g.until)) };
-    var left = daysBetween(t, g.until);
-    return { active: true, left: left, label: left === 0 ? 'last day today' : plural(left, 'day') + ' left' };
+  // When a grounding really ends: its planned end, or sooner if a parent ended it early.
+  function groundEnd(e) {
+    var g = e && e.grounded;
+    if (!g) return 0;
+    var end = g.untilAt || (g.until ? addDays(parseKey(g.until), 1).getTime() : 0);
+    if (g.endedAt && g.endedAt < end) end = g.endedAt;
+    return end;
+  }
+  // Groundings stack: a new one starts when the current one runs out, so the banner shows one finish time.
+  function consequence(kid, skipId) {
+    var list = entries(), now = Date.now(), end = 0, ids = [], i, e, x;
+    for (i = 0; i < list.length; i++) {
+      e = list[i];
+      if (e.kid !== kid || e.id === skipId) continue;
+      x = groundEnd(e);
+      if (x > now) { ids.push(e.id); if (x > end) end = x; }
+    }
+    return { active: end > now, end: end, ids: ids, left: end - now };
   }
   function usedTags(field, defaults) {
     var seen = {}, out = defaults.slice(), list = entries(), i, j, tags;
@@ -294,44 +336,60 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
   }
   function blankEntry() {
     var kid = +(store('kid') || 0);
-    return { id: '', at: Date.now(), kid: kid < kids.length ? kid : 0, by: store('by') || '', did: [], didNote: '', ctx: [], ctxNote: '', level: 0, length: '',
-      parents: {}, parentNote: '', ended: '', cons: '', grounded: { what: [], days: 0, until: '', note: '' }, other: '', adding: '' };
+    return { id: '', at: 0, when: 'now', kid: kid < kids.length ? kid : 0, by: store('by') || '', did: [], didNote: '', ctx: [], ctxNote: '', level: 0, length: '',
+      regulated: null, parents: {}, parentNote: '', ended: '', hours: 0, untilAt: 0, what: [], gNote: '', other: '', adding: '', addText: '' };
   }
+  function dirty() { return !!(f && !f.id && (f.did.length || f.didNote || f.regulated !== null || f.hours || f.ctx.length)); }
   function editEntry(e) {
-    var c = JSON.parse(JSON.stringify(e));
-    c.did = c.did || []; c.ctx = c.ctx || []; c.parents = c.parents || {};
-    c.grounded = c.grounded || { what: [], days: 0, until: '', note: '' }; c.grounded.what = c.grounded.what || [];
-    c.cons = e.grounded && e.grounded.until ? 'ground' : (e.other ? 'other' : 'none');
-    c.adding = '';
+    var g = e.grounded || {}, c = blankEntry();
+    c.id = e.id; c.at = e.at; c.when = 'set'; c.kid = e.kid || 0; c.by = e.by || '';
+    c.did = (e.did || []).slice(); c.didNote = e.didNote || ''; c.ctx = (e.ctx || []).slice(); c.ctxNote = e.ctxNote || '';
+    c.level = e.level || 0; c.length = e.length || ''; c.parents = JSON.parse(JSON.stringify(e.parents || {})); c.parentNote = e.parentNote || '';
+    c.regulated = e.regulated === undefined ? null : e.regulated; c.ended = e.ended || ''; c.other = e.other || '';
+    c.hours = g.hours || 0; c.untilAt = groundEnd(e) && g.untilAt ? g.untilAt : 0; c.fromAt = g.fromAt; c.endedAt = g.endedAt;
+    c.what = (g.what || []).slice(); c.gNote = g.note || ''; c.created = e.created;
     return c;
+  }
+  function whenToMs(w) {
+    var now = new Date();
+    if (w === 'today') return Math.max(new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), now.getTime() - 2 * HOUR);
+    if (w === 'night') { var y = addDays(now, -1); return new Date(y.getFullYear(), y.getMonth(), y.getDate(), 20, 0).getTime(); }
+    return now.getTime();
   }
   function saveEntry() {
     readForm();
-    if (!f.did.length && !f.didNote) { toast('Add what happened first', true); return; }
-    var id = f.id || newId(), e = {
-      at: f.at, kid: f.kid, kidName: kids[f.kid] || '', by: f.by, did: f.did, didNote: f.didNote, ctx: f.ctx, ctxNote: f.ctxNote,
-      level: f.level, length: f.length, parents: f.parents, parentNote: f.parentNote, ended: f.ended,
-      other: f.cons === 'other' ? f.other : '', updated: Date.now(), created: f.created || Date.now()
+    if (!f.did.length && !f.didNote) { toast('Tap what he did, or write it in', true); return; }
+    var id = f.id || newId(), at = f.when === 'set' ? (f.at || Date.now()) : whenToMs(f.when);
+    var e = {
+      at: at, kid: f.kid, kidName: kids[f.kid] || '', by: f.by, did: f.did, didNote: f.didNote, ctx: f.ctx, ctxNote: f.ctxNote,
+      level: f.level, length: f.length, regulated: f.regulated, parents: f.parents, parentNote: f.parentNote, ended: f.ended,
+      other: f.other, updated: Date.now(), created: f.created || Date.now()
     };
-    if (f.cons === 'ground' && f.grounded.until) e.grounded = { what: f.grounded.what, until: f.grounded.until, note: f.grounded.note, from: f.grounded.from || dateKey(new Date(f.at)) };
-    if (f.grounded && f.grounded.endedEarly && e.grounded) e.grounded.endedEarly = f.grounded.endedEarly;
+    if (e.regulated === null) delete e.regulated;
+    if (f.hours > 0 || f.untilAt) {
+      // A new grounding starts now, or when the time already owed runs out. Editing keeps its original start.
+      var from = f.fromAt || Math.max(Date.now(), consequence(f.kid, f.id).end);
+      var until = f.untilAt && !f.hoursTouched ? f.untilAt : from + f.hours * HOUR;
+      e.grounded = { hours: Math.round((until - from) / HOUR * 10) / 10, fromAt: from, untilAt: until, what: f.what, note: f.gNote };
+      if (f.endedAt) e.grounded.endedAt = f.endedAt;
+    }
     if (f.by) store('by', f.by);
     store('kid', String(f.kid));
-    var editing = !!f.id;
-    f = null; view = 'home'; window.scrollTo(0, 0);
-    put('entries/' + id, e, function () { toast(editing ? 'Updated' : 'Saved'); });
+    var editing = !!f.id, msg = e.grounded && !editing ? 'Saved. Grounded until ' + niceWhen(consequence(f.kid).end > e.grounded.untilAt ? consequence(f.kid).end : e.grounded.untilAt) : (editing ? 'Updated' : 'Saved');
+    f = null; view = 'home'; openId = ''; window.scrollTo(0, 0);
+    put('entries/' + id, e, function () { toast(msg); });
   }
   function readForm() {
     if (!f) return;
     var v = function (id) { var el = $(id); return el ? el.value : undefined; }, x;
-    if ((x = v('fAt')) !== undefined) f.at = fromInput(x);
+    if ((x = v('fAt')) !== undefined && fromInput(x)) { f.at = fromInput(x); f.when = 'set'; }
     if ((x = v('fDidNote')) !== undefined) f.didNote = x;
     if ((x = v('fCtxNote')) !== undefined) f.ctxNote = x;
     if ((x = v('fParentNote')) !== undefined) f.parentNote = x;
     if ((x = v('fEnded')) !== undefined) f.ended = x;
     if ((x = v('fOther')) !== undefined) f.other = x;
-    if ((x = v('fGNote')) !== undefined) f.grounded.note = x;
-    if ((x = v('fUntil')) !== undefined && x) f.grounded.until = x;
+    if ((x = v('fGNote')) !== undefined) f.gNote = x;
+    if ((x = v('fUntil')) !== undefined && fromInput(x) && fromInput(x) !== f.untilShown) { f.untilAt = fromInput(x); f.hoursTouched = false; f.hours = 0; }
     if ((x = v('fAdd')) !== undefined) f.addText = x;
   }
 
@@ -343,28 +401,52 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
     var app = $('app'); app.className = 'wrap';
     if (view === 'form' && f) app.innerHTML = formHtml();
     else if (view === 'report') app.innerHTML = reportHtml();
-    else app.innerHTML = homeHtml();
+    else { if (!f || f.id) f = blankEntry(); app.innerHTML = homeHtml(); }
   }
+  function bannerHtml() {
+    var kid = f ? f.kid : 0, c = consequence(kid), name = esc(kids[kid] || ''), html, i, o;
+    if (c.active) {
+      html = '<div class="banner on"><div class="main"><div class="sub">' + name + ' is grounded</div><div class="left">' + leftLabel(c.left) + ' left</div>' +
+        '<div class="sub">Done ' + niceWhen(c.end) + '</div></div><div class="btns"><button data-act="extend">+12 hrs</button><button data-act="endNow">End now</button></div></div>';
+    } else html = '<div class="banner off"><div class="main"><b>' + name + '</b>: no consequence right now</div></div>';
+    for (i = 0; i < kids.length; i++) {
+      if (i === kid) continue;
+      o = consequence(i);
+      if (o.active) html += '<div class="others">' + esc(kids[i]) + ' is grounded ' + leftLabel(o.left) + ' more</div>';
+    }
+    return html;
+  }
+  function updateBanner() { var b = $('banner'); if (b && view === 'home') b.innerHTML = bannerHtml(); }
   function homeHtml() {
-    var list = entries(), html = '<div class="top"><h1>Behavior Journal</h1><button class="iconbtn" data-act="report">Summary</button><button class="iconbtn" data-act="lock">Lock</button></div>';
-    html += '<button class="big" data-act="new">+ Log what happened</button>';
-    var active = [], i, g;
-    for (i = 0; i < list.length; i++) { g = groundState(list[i]); if (g && g.active) active.push(list[i]); }
-    if (active.length) {
-      html += '<div class="card ground"><h2>Grounded now</h2>';
-      for (i = 0; i < active.length; i++) {
-        var e = active[i], gs = groundState(e);
-        html += '<div style="' + (i ? 'margin-top:12px;padding-top:12px;border-top:1px solid var(--line)' : '') + '"><div class="until">' + esc(kidName(e)) + ' · done by ' + niceDate(parseKey(e.grounded.until)) + '</div>' +
-          '<div class="muted">' + esc(gs.label) + (e.grounded.what && e.grounded.what.length ? ' · no ' + esc(e.grounded.what.join(', ').toLowerCase()) : '') + '</div>' +
-          (e.grounded.note ? '<div class="small">' + esc(e.grounded.note) + '</div>' : '') +
-          '<div class="row" style="margin-top:8px"><button class="btn" data-act="extend" data-arg="' + e.id + '">+1 day</button><button class="btn" data-act="endEarly" data-arg="' + e.id + '">End now</button><button class="btn" data-act="open" data-arg="' + e.id + '">See entry</button></div></div>';
-      }
+    var html = '<div class="top"><h1>Journal</h1><button class="iconbtn me" data-act="who">' + esc(f.by || 'Who?') + '</button><button class="iconbtn" data-act="report">Summary</button><button class="iconbtn" data-act="lock">Lock</button></div>', i;
+    html += '<div id="banner">' + bannerHtml() + '</div>';
+    html += '<div class="card quick">';
+    if (kids.length > 1) {
+      html += '<div class="seg sm" style="margin-bottom:8px">';
+      for (i = 0; i < kids.length; i++) html += '<button class="' + (f.kid === i ? 'on' : '') + '" data-act="kid" data-arg="' + i + '">' + esc(kids[i]) + '</button>';
       html += '</div>';
     }
+    html += chipsHtml('did', usedTags('did', BEHAVIORS), f.did, '', true);
+    html += '<div class="seg" style="margin-top:10px"><button class="calm' + (f.regulated === true ? ' on' : '') + '" data-act="regulated" data-arg="1">We stayed regulated</button>' +
+      '<button class="dysreg' + (f.regulated === false ? ' on' : '') + '" data-act="regulated" data-arg="0">We weren\'t</button></div>';
+    html += '<textarea id="fDidNote" style="margin-top:10px" placeholder="What happened (context)">' + esc(f.didNote) + '</textarea>';
+    html += '<div class="chips" style="margin-top:8px">';
+    for (i = 0; i < WHEN.length; i++) html += '<button class="chip' + (f.when === WHEN[i][0] ? ' on' : '') + '" style="padding:5px 11px;font-size:.85rem" data-act="when" data-arg="' + WHEN[i][0] + '">' + WHEN[i][1] + '</button>';
+    html += '</div>';
+    html += '<div class="muted small" style="margin:8px 0 5px">Add grounding</div>' + groundChips();
+    html += '<button class="save" data-act="save">Save</button>';
+    html += '<button class="linkish" data-act="more">More detail (size, triggers, each parent, time) ›</button>';
+    html += '</div>';
+    var list = entries();
     html += '<div class="card"><h2>Recent</h2>';
-    if (!list.length) html += '<p class="muted">Nothing logged yet. Tap the big button right after something happens. Quick taps are enough; you can add detail later.</p>';
-    html += entriesHtml(list.slice(0, 40), true);
-    if (list.length > 40) html += '<p class="muted small">Older entries are in Summary.</p>';
+    if (!list.length) html += '<p class="muted">Nothing logged yet.</p>';
+    html += entriesHtml(list.slice(0, 30), true);
+    if (list.length > 30) html += '<p class="muted small">Older entries are in Summary.</p>';
+    return html + '</div>';
+  }
+  function groundChips() {
+    var html = '<div class="chips">', i;
+    for (i = 0; i < GROUND.length; i++) html += '<button class="chip warn' + (f.hours === GROUND[i][0] ? ' on' : '') + '" data-act="hours" data-arg="' + GROUND[i][0] + '">+' + GROUND[i][1] + '</button>';
     return html + '</div>';
   }
   function entriesHtml(list, tappable) {
@@ -376,20 +458,36 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
     }
     return html;
   }
-  function entryHtml(e, tap, full) {
-    var d = new Date(e.at), did = (e.did || []).join(', '), g = groundState(e), p, html = '';
-    html += '<div class="entry"' + (tap ? ' data-act="open" data-arg="' + e.id + '"' : '') + '>';
-    html += '<div class="head"><div><span class="when">' + niceTime(d) + '</span> · ' + esc(kidName(e)) + (e.by ? ' <span class="muted small">(logged by ' + esc(e.by) + ')</span>' : '') + '</div>' +
-      (e.level ? '<span class="lvl">' + e.level + '/5 ' + LEVELS[e.level] + '</span>' : '') + '</div>';
-    html += '<div>' + esc(did) + (did && e.didNote ? ' — ' : '') + esc(e.didNote || '') + '</div>';
-    html += '<div>';
-    if (e.ctx && e.ctx.length) html += '<span class="pill">' + esc(e.ctx.join(' · ')) + '</span>';
+  function regPills(e) {
+    var html = '', p, r;
+    if (e.regulated === true) html += '<span class="pill calm">We stayed regulated</span>';
+    if (e.regulated === false) html += '<span class="pill dysreg">We weren\'t regulated</span>';
     for (p = 0; p < PARENTS.length; p++) {
-      var r = e.parents && e.parents[PARENTS[p].id];
+      r = e.parents && e.parents[PARENTS[p].id];
       if (r && r !== 'away') html += '<span class="pill ' + r + '">' + PARENTS[p].name + ': ' + regName(r).toLowerCase() + '</span>';
     }
-    if (g) html += '<span class="pill ground">Grounded to ' + niceDate(parseKey(e.grounded.until)) + (g.active ? '' : ' (' + esc(g.label) + ')') + '</span>';
-    else if (e.other) html += '<span class="pill">Consequence: ' + esc(e.other) + '</span>';
+    return html;
+  }
+  function groundText(e) {
+    var g = e.grounded, end = groundEnd(e);
+    if (!g || !end) return '';
+    var s = 'Grounded ' + hoursLabel(g.hours || Math.round((end - (g.fromAt || e.at)) / HOUR)) + (g.what && g.what.length ? ' from ' + g.what.join(', ').toLowerCase() : '');
+    if (g.endedAt && g.endedAt <= (g.untilAt || end)) s += ', ended early ' + niceWhen(g.endedAt);
+    else s += end > Date.now() ? ', until ' + niceWhen(end) : ', done ' + niceWhen(end);
+    return s;
+  }
+  function entryHtml(e, tap, full) {
+    var d = new Date(e.at), did = (e.did || []).join(', '), html = '', p;
+    html += '<div class="entry"' + (tap ? ' data-act="open" data-arg="' + e.id + '"' : '') + '>';
+    html += '<div class="head"><div><span class="when">' + niceTime(d) + '</span> · ' + esc(kidName(e)) + (e.by ? ' <span class="muted small">(' + esc(e.by) + ')</span>' : '') + '</div>' +
+      (e.level ? '<span class="lvl">' + e.level + '/5 ' + LEVELS[e.level] + '</span>' : '') + '</div>';
+    if (did) html += '<div><b>' + esc(did) + '</b></div>';
+    if (e.didNote) html += '<div>' + esc(e.didNote) + '</div>';
+    html += '<div>';
+    if (e.ctx && e.ctx.length) html += '<span class="pill">' + esc(e.ctx.join(' · ')) + '</span>';
+    html += regPills(e);
+    if (e.grounded) html += '<span class="pill ground">' + esc(groundText(e)) + '</span>';
+    if (e.other) html += '<span class="pill">Consequence: ' + esc(e.other) + '</span>';
     html += '</div>';
     if (full) {
       var rows = [];
@@ -397,72 +495,65 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
       if (e.length) rows.push(['How long', e.length]);
       if (e.parentNote) rows.push(['Us', e.parentNote]);
       if (e.ended) rows.push(['How it ended', e.ended]);
-      if (e.grounded && e.grounded.until) rows.push(['Grounding', (e.grounded.what && e.grounded.what.length ? 'No ' + e.grounded.what.join(', ').toLowerCase() + '. ' : '') + 'From ' + niceDate(parseKey(e.grounded.from || dateKey(d))) + ', done by ' + niceDate(parseKey(e.grounded.until)) + '. ' + (e.grounded.note || '')]);
+      if (e.grounded && e.grounded.note) rows.push(['Grounding note', e.grounded.note]);
       for (p = 0; p < rows.length; p++) html += '<div class="small" style="margin-top:4px"><b>' + rows[p][0] + ':</b> ' + esc(rows[p][1]) + '</div>';
       if (tap === false && openId === e.id) html += '<div class="row noprint" style="margin-top:10px"><button class="btn" data-act="edit" data-arg="' + e.id + '">Edit</button><button class="btn danger" data-act="del" data-arg="' + e.id + '">Delete</button><button class="btn" data-act="close">Close</button></div>';
     }
     return html + '</div>';
   }
   function regName(id) { for (var i = 0; i < REG.length; i++) if (REG[i].id === id) return REG[i].name; return ''; }
-  function chipsHtml(field, options, chosen, cls) {
-    var html = '<div class="chips">', i;
+  function chipsHtml(field, options, chosen, cls, big) {
+    var html = '<div class="chips' + (big ? ' big' : '') + '">', i;
     for (i = 0; i < options.length; i++) html += '<button class="chip ' + (cls || '') + (chosen.indexOf(options[i]) >= 0 ? ' on' : '') + '" data-act="tag" data-field="' + field + '" data-arg="' + esc(options[i]) + '">' + esc(options[i]) + '</button>';
+    for (i = 0; i < chosen.length; i++) if (options.indexOf(chosen[i]) < 0) html += '<button class="chip on ' + (cls || '') + '" data-act="tag" data-field="' + field + '" data-arg="' + esc(chosen[i]) + '">' + esc(chosen[i]) + '</button>';
     if (f.adding === field) html += '</div><div class="row" style="margin-top:8px"><input type="text" id="fAdd" placeholder="Type it" style="flex:1" value="' + esc(f.addText || '') + '"><button class="btn primary" data-act="addTag" data-field="' + field + '">Add</button></div>';
     else html += '<button class="chip add" data-act="adding" data-field="' + field + '">+ Other</button></div>';
     return html;
   }
   function formHtml() {
-    var name = kids[f.kid] || 'they', html = '', i;
-    html += '<div class="top"><h1>' + (f.id ? 'Edit entry' : 'What happened?') + '</h1></div>';
+    var name = kids[f.kid] || 'they', html = '', i, at = f.when === 'set' ? f.at : whenToMs(f.when);
+    html += '<div class="top"><h1>' + (f.id ? 'Edit entry' : 'More detail') + '</h1></div>';
     html += '<div class="card"><div class="row">';
     if (kids.length > 1) { html += '<div class="seg" style="flex:1 1 100%">'; for (i = 0; i < kids.length; i++) html += '<button class="' + (f.kid === i ? 'on' : '') + '" data-act="kid" data-arg="' + i + '">' + esc(kids[i]) + '</button>'; html += '</div>'; }
-    html += '<input type="datetime-local" id="fAt" value="' + localInput(f.at) + '" style="flex:1 1 100%">';
+    html += '<div class="muted small" style="flex:1 1 100%">When it happened</div><input type="datetime-local" id="fAt" value="' + localInput(at) + '" style="flex:1 1 100%">';
     html += '<div class="muted small" style="flex:1 1 100%">Logged by</div><div class="seg" style="flex:1 1 100%">';
     for (i = 0; i < PARENTS.length; i++) html += '<button class="' + (f.by === PARENTS[i].name ? 'on' : '') + '" data-act="by" data-arg="' + PARENTS[i].name + '">' + PARENTS[i].name + '</button>';
     html += '</div></div></div>';
 
     html += '<div class="card"><div class="sec"><div class="step">Behavior</div><label class="lab">What did ' + esc(name) + ' do?</label>' + chipsHtml('did', usedTags('did', BEHAVIORS), f.did) +
-      '<textarea id="fDidNote" placeholder="In your words (optional)">' + esc(f.didNote) + '</textarea></div>';
+      '<textarea id="fDidNote" style="margin-top:8px" placeholder="What happened (context)">' + esc(f.didNote) + '</textarea></div>';
     html += '<div class="sec"><label class="lab">How big?</label><div class="seg">';
     for (i = 1; i <= 5; i++) html += '<button class="' + (f.level === i ? 'on' : '') + '" data-act="level" data-arg="' + i + '">' + i + '<br><span class="small">' + LEVELS[i] + '</span></button>';
     html += '</div></div><div class="sec"><label class="lab">How long did it last?</label><div class="chips">';
     for (i = 0; i < LENGTHS.length; i++) html += '<button class="chip' + (f.length === LENGTHS[i] ? ' on' : '') + '" data-act="length" data-arg="' + LENGTHS[i] + '">' + LENGTHS[i] + '</button>';
     html += '</div></div></div>';
 
-    html += '<div class="card"><div class="sec"><div class="step">Context</div><label class="lab">What was going on right before?</label>' + chipsHtml('ctx', usedTags('ctx', TRIGGERS), f.ctx) +
-      '<textarea id="fCtxNote" placeholder="Where, who was there, what was asked of him (optional)">' + esc(f.ctxNote) + '</textarea></div></div>';
+    html += '<div class="card"><div class="sec"><div class="step">Before</div><label class="lab">What was going on right before?</label>' + chipsHtml('ctx', usedTags('ctx', TRIGGERS), f.ctx) +
+      '<textarea id="fCtxNote" style="margin-top:8px" placeholder="Where, who was there, what was asked (optional)">' + esc(f.ctxNote) + '</textarea></div></div>';
 
-    html += '<div class="card"><div class="sec"><div class="step">Us</div><label class="lab">How were we?</label><div class="muted small" style="margin:-4px 0 10px">Honest answers help the most. This is about patterns, not blame.</div><div class="reggrid">';
+    html += '<div class="card"><div class="sec"><div class="step">Us</div><label class="lab">Were we regulated when we addressed it?</label>' +
+      '<div class="seg"><button class="calm' + (f.regulated === true ? ' on' : '') + '" data-act="regulated" data-arg="1">We stayed regulated</button><button class="dysreg' + (f.regulated === false ? ' on' : '') + '" data-act="regulated" data-arg="0">We weren\'t</button></div>' +
+      '<div class="muted small" style="margin-top:10px">Each parent (optional)</div>';
     for (i = 0; i < PARENTS.length; i++) {
       var p = PARENTS[i], cur = f.parents[p.id] || '', j;
       html += '<div class="who">' + p.name + '</div><div class="seg reg">';
       for (j = 0; j < REG.length; j++) html += '<button class="' + REG[j].id + (cur === REG[j].id ? ' on' : '') + '" data-act="reg" data-field="' + p.id + '" data-arg="' + REG[j].id + '">' + REG[j].name + '</button>';
       html += '</div>';
     }
-    html += '</div><textarea id="fParentNote" placeholder="What we said or did (optional)">' + esc(f.parentNote) + '</textarea></div>';
-    html += '<div class="sec"><label class="lab">How did it end? What helped?</label><textarea id="fEnded" placeholder="Calmed down on his own, needed space, apologized… (optional)">' + esc(f.ended) + '</textarea></div></div>';
+    html += '<textarea id="fParentNote" style="margin-top:10px" placeholder="What we said or did (optional)">' + esc(f.parentNote) + '</textarea></div>';
+    html += '<div class="sec"><label class="lab">How did it end? What helped?</label><textarea id="fEnded" placeholder="Optional">' + esc(f.ended) + '</textarea></div></div>';
 
-    html += '<div class="card"><div class="sec"><div class="step">Corrective action</div><label class="lab">Consequence</label><div class="seg">' +
-      '<button class="' + (f.cons === 'none' ? 'on' : '') + '" data-act="cons" data-arg="none">None</button>' +
-      '<button class="' + (f.cons === 'ground' ? 'on' : '') + '" data-act="cons" data-arg="ground">Grounded</button>' +
-      '<button class="' + (f.cons === 'other' ? 'on' : '') + '" data-act="cons" data-arg="other">Other</button></div></div>';
-    if (f.cons === 'ground') {
-      var from = dateKey(new Date(f.at));
-      html += '<div class="sec"><label class="lab">Grounded from</label>' + chipsHtml('taken', usedTags('taken', TAKEN), f.grounded.what, 'warn') + '</div>';
-      html += '<div class="sec"><label class="lab">For how long?</label><div class="chips">';
-      for (i = 0; i < GROUND_DAYS.length; i++) {
-        var until = dateKey(addDays(parseKey(from), GROUND_DAYS[i]));
-        html += '<button class="chip warn' + (f.grounded.until === until ? ' on' : '') + '" data-act="days" data-arg="' + GROUND_DAYS[i] + '">' + (GROUND_DAYS[i] === 7 ? '1 week' : GROUND_DAYS[i] === 14 ? '2 weeks' : plural(GROUND_DAYS[i], 'day')) + '</button>';
-      }
-      html += '</div><label class="lab" style="margin-top:12px">Done by</label><input type="date" id="fUntil" value="' + esc(f.grounded.until) + '">' +
-        (f.grounded.until ? '<div class="muted small" style="margin-top:4px">Ends ' + niceDate(parseKey(f.grounded.until)) + ' (' + plural(Math.max(0, daysBetween(from, f.grounded.until)), 'day') + ')</div>' : '') +
-        '<textarea id="fGNote" placeholder="Anything else about the grounding (optional)">' + esc(f.grounded.note) + '</textarea></div>';
-    } else if (f.cons === 'other') {
-      html += '<div class="sec"><textarea id="fOther" placeholder="What was the consequence?">' + esc(f.other) + '</textarea></div>';
-    }
+    html += '<div class="card"><div class="sec"><div class="step">Corrective action</div><label class="lab">Grounding</label>' + groundChips();
+    var shownUntil = f.untilAt && !f.hoursTouched ? f.untilAt : (f.hours ? (f.fromAt || Math.max(Date.now(), consequence(f.kid, f.id).end)) + f.hours * HOUR : 0);
+    f.untilShown = shownUntil;
+    html += '<label class="lab" style="margin-top:12px">Done by</label><input type="datetime-local" id="fUntil" value="' + (shownUntil ? localInput(shownUntil) : '') + '">';
+    if (shownUntil) html += '<button class="linkish" data-act="noGround">Remove grounding</button>';
     html += '</div>';
+    if (shownUntil) html += '<div class="sec"><label class="lab">Grounded from</label>' + chipsHtml('taken', usedTags('taken', TAKEN), f.what, 'warn') +
+      '<textarea id="fGNote" style="margin-top:8px" placeholder="Anything else about the grounding (optional)">' + esc(f.gNote) + '</textarea></div>';
+    html += '<div class="sec"><label class="lab">Other consequence</label><input type="text" id="fOther" placeholder="Optional, like early bedtime" value="' + esc(f.other) + '"></div></div>';
     if (f.id) html += '<button class="btn danger" style="width:100%" data-act="del" data-arg="' + f.id + '">Delete this entry</button>';
-    html += '<div class="sticky"><div class="inner"><button class="btn" data-act="cancel">Cancel</button><button class="btn primary" data-act="save">Save</button></div></div>';
+    html += '<div class="sticky"><div class="inner"><button class="btn" data-act="back">' + (f.id ? 'Cancel' : '‹ Back') + '</button><button class="btn primary" data-act="save">Save</button></div></div>';
     return html;
   }
   function count(list, fn) {
@@ -472,10 +563,10 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
     out.sort(function (a, b) { return b[1] - a[1]; });
     return out;
   }
-  function barsHtml(title, rows, total) {
+  function barsHtml(title, rows) {
     if (!rows.length) return '';
     var html = '<h2 style="margin-top:16px">' + title + '</h2>', max = rows[0][1], i;
-    for (i = 0; i < rows.length && i < 8; i++) html += '<div class="bar"><span class="lbl">' + esc(rows[i][0]) + '</span><span class="track"><span class="fill" style="display:block;width:' + Math.round(rows[i][1] / max * 100) + '%"></span></span><span class="n">' + rows[i][1] + '</span></div>';
+    for (i = 0; i < rows.length && i < 8; i++) html += '<div class="bar"><span class="lbl">' + esc(rows[i][0]) + '</span><span class="track"><span class="fill" style="width:' + Math.round(rows[i][1] / max * 100) + '%"></span></span><span class="n">' + rows[i][1] + '</span></div>';
     return html;
   }
   function inRange() {
@@ -484,10 +575,15 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
     return out;
   }
   function partOfDay(e) { var h = new Date(e.at).getHours(); return h < 11 ? 'Morning' : h < 16 ? 'Afternoon' : h < 20 ? 'Evening' : 'Night'; }
+  function notRegulated(e) {
+    if (e.regulated === false) return true;
+    for (var k in (e.parents || {})) if (e.parents[k] === 'raised' || e.parents[k] === 'dysreg') return true;
+    return false;
+  }
   function reportHtml() {
     var list = inRange(), html = '<div class="top"><button class="iconbtn" data-act="home">‹ Back</button><h1>Summary</h1><button class="iconbtn" data-act="print">Print / PDF</button></div>', i;
     html += '<div class="card noprint"><div class="seg">';
-    var ranges = [[7, '7 days'], [14, '2 weeks'], [30, '30 days'], [90, '90 days'], [0, 'All']];
+    var ranges = [[7, '7 days'], [14, '2 wks'], [30, '30 days'], [90, '90 days'], [0, 'All']];
     for (i = 0; i < ranges.length; i++) html += '<button class="' + (rep.days === ranges[i][0] ? 'on' : '') + '" data-act="range" data-arg="' + ranges[i][0] + '">' + ranges[i][1] + '</button>';
     html += '</div>';
     if (kids.length > 1) {
@@ -500,33 +596,26 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
     var all = entries(), first = all.length ? all[all.length - 1].at : Date.now(), since = Math.max(1, Math.ceil((Date.now() - first) / 86400000));
     var span = Math.max(7, rep.days ? Math.min(rep.days, since) : since);
     html += '<div class="print-only"><h1>Behavior log' + (rep.kid >= 0 ? ': ' + esc(kids[rep.kid]) : '') + '</h1><p>' + rangeLabel(list) + '</p></div>';
-    html += '<div class="card"><div class="stats">';
-    var lvl = 0, nl = 0, raised = 0, dys = 0, grounded = 0, gdays = 0;
+    var lvl = 0, nl = 0, notReg = 0, answered = 0, grounded = 0, ghours = 0;
     for (i = 0; i < list.length; i++) {
-      var e = list[i], ps = e.parents || {}, k, any = false, worst = false;
+      var e = list[i];
       if (e.level) { lvl += e.level; nl++; }
-      for (k in ps) { if (ps[k] === 'raised' || ps[k] === 'dysreg') any = true; if (ps[k] === 'dysreg') worst = true; }
-      if (any) raised++; if (worst) dys++;
-      if (e.grounded && e.grounded.until) { grounded++; gdays += Math.max(0, daysBetween(e.grounded.from || dateKey(new Date(e.at)), e.grounded.until)); }
+      if (e.regulated !== undefined || (e.parents && Object.keys(e.parents).length)) { answered++; if (notRegulated(e)) notReg++; }
+      if (e.grounded && groundEnd(e)) { grounded++; ghours += Math.max(0, (groundEnd(e) - (e.grounded.fromAt || e.at)) / HOUR); }
     }
+    html += '<div class="card"><div class="stats">';
     html += '<div class="stat"><b>' + list.length + '</b>incidents</div>';
     html += '<div class="stat"><b>' + (list.length / span * 7).toFixed(1) + '</b>per week</div>';
+    html += '<div class="stat"><b>' + (answered ? Math.round((answered - notReg) / answered * 100) + '%' : '–') + '</b>we stayed regulated</div>';
     html += '<div class="stat"><b>' + (nl ? (lvl / nl).toFixed(1) : '–') + '</b>average size (1–5)</div>';
-    html += '<div class="stat"><b>' + (list.length ? Math.round(raised / list.length * 100) : 0) + '%</b>a parent raised voice or was dysregulated</div>';
     html += '<div class="stat"><b>' + grounded + '</b>groundings</div>';
-    html += '<div class="stat"><b>' + gdays + '</b>total days grounded</div>';
+    html += '<div class="stat"><b>' + (ghours >= 48 ? (ghours / 24).toFixed(1) + ' days' : Math.round(ghours) + ' hrs') + '</b>total grounded</div>';
     html += '</div>';
     html += barsHtml('What happened', count(list, function (e) { return e.did; }));
     html += barsHtml('What came right before', count(list, function (e) { return e.ctx; }));
     html += barsHtml('Time of day', count(list, partOfDay));
     html += barsHtml('Day of week', count(list, function (e) { return DAY_SHORT[new Date(e.at).getDay()]; }));
-    var regRows = [];
-    for (i = 0; i < PARENTS.length; i++) {
-      var p = PARENTS[i], c = count(list, function (e) { return e.parents && e.parents[p.id]; }), j;
-      for (j = 0; j < c.length; j++) if (c[j][0] !== 'away') regRows.push([p.name + ': ' + regName(c[j][0]).toLowerCase(), c[j][1]]);
-    }
-    regRows.sort(function (a, b) { return b[1] - a[1]; });
-    html += barsHtml('How we were', regRows);
+    html += barsHtml('How we were', count(list, function (e) { return e.regulated === undefined && !(e.parents && Object.keys(e.parents).length) ? null : notRegulated(e) ? 'Not regulated' : 'Stayed regulated'; }));
     html += barsHtml('Grounded from', count(list, function (e) { return e.grounded && e.grounded.what; }));
     html += '</div>';
     html += '<div class="card"><h2>Every entry</h2>' + (list.length ? entriesHtml(list, false) : '<p class="muted">Nothing in this range.</p>') + '</div>';
@@ -535,21 +624,25 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
   function rangeLabel(list) {
     if (!list.length) return 'No entries';
     var a = new Date(list[list.length - 1].at), b = new Date(list[0].at);
-    return niceDate(a) + ', ' + a.getFullYear() + ' to ' + niceDate(b) + ', ' + b.getFullYear() + ' · ' + plural(list.length, 'entry').replace('entrys', 'entries');
+    return niceDate(a) + ', ' + a.getFullYear() + ' to ' + niceDate(b) + ', ' + b.getFullYear() + ' · ' + list.length + (list.length === 1 ? ' entry' : ' entries');
   }
   function reportText() {
-    var list = inRange().slice().reverse(), out = ['Behavior log' + (rep.kid >= 0 ? ': ' + kids[rep.kid] : ''), rangeLabel(list.slice().reverse()), ''], i, p;
+    var list = inRange(), out = ['Behavior log' + (rep.kid >= 0 ? ': ' + kids[rep.kid] : ''), rangeLabel(list), ''], i, p;
+    list = list.slice().reverse();
     for (i = 0; i < list.length; i++) {
       var e = list[i], d = new Date(e.at), lines = [];
       lines.push(niceDate(d) + ' ' + niceTime(d) + ' · ' + kidName(e) + (e.level ? ' · size ' + e.level + '/5' : '') + (e.length ? ' · ' + e.length : ''));
-      lines.push('  What happened: ' + [(e.did || []).join(', '), e.didNote].filter(Boolean).join(' — '));
+      if (e.did && e.did.length) lines.push('  Behavior: ' + e.did.join(', '));
+      if (e.didNote) lines.push('  What happened: ' + e.didNote);
       if ((e.ctx && e.ctx.length) || e.ctxNote) lines.push('  Before: ' + [(e.ctx || []).join(', '), e.ctxNote].filter(Boolean).join(' — '));
       var us = [];
+      if (e.regulated === true) us.push('we stayed regulated');
+      if (e.regulated === false) us.push('we were not regulated');
       for (p = 0; p < PARENTS.length; p++) if (e.parents && e.parents[PARENTS[p].id]) us.push(PARENTS[p].name + ' ' + regName(e.parents[PARENTS[p].id]).toLowerCase());
       if (us.length || e.parentNote) lines.push('  Parents: ' + [us.join(', '), e.parentNote].filter(Boolean).join(' — '));
       if (e.ended) lines.push('  How it ended: ' + e.ended);
-      if (e.grounded && e.grounded.until) lines.push('  Consequence: grounded' + (e.grounded.what && e.grounded.what.length ? ' from ' + e.grounded.what.join(', ').toLowerCase() : '') + ' until ' + niceDate(parseKey(e.grounded.until)) + (e.grounded.endedEarly ? ' (ended early ' + niceDate(parseKey(e.grounded.endedEarly)) + ')' : '') + (e.grounded.note ? ' — ' + e.grounded.note : ''));
-      else if (e.other) lines.push('  Consequence: ' + e.other);
+      if (e.grounded) lines.push('  Consequence: ' + groundText(e) + (e.grounded.note ? ' — ' + e.grounded.note : ''));
+      if (e.other) lines.push('  Other consequence: ' + e.other);
       out.push(lines.join('\n'), '');
     }
     return out.join('\n');
@@ -557,38 +650,47 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
 
   /* ---------- Taps ---------- */
   function toggle(arr, v) { var i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
-  function rerenderForm() { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  function rerender() { var y = window.scrollY; render(); window.scrollTo(0, y); }
   var toastTimer = null;
   function toast(text, bad, undo) {
     var t = $('toast');
     t.innerHTML = '<span>' + esc(text) + '</span>' + (undo ? '<button data-act="undo">Undo</button>' : '');
     t.className = ''; t.style.background = bad ? 'var(--bad)' : '';
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.className = 'hide'; }, undo ? 6000 : 2600);
+    toastTimer = setTimeout(function () { t.className = 'hide'; }, undo ? 6000 : 3200);
   }
   function act(a, arg, field) {
     touch();
-    var e = arg && journal.entries && journal.entries[arg];
+    var e = arg && journal.entries && journal.entries[arg], c, i;
     switch (a) {
       case 'code': var v = ($('codeBox').value || '').replace(/\s/g, '').toLowerCase(); if (v) { code = v; store('code', v); begin(); } return;
       case 'key': if (arg) keyPress(arg); return;
       case 'lock': lockNow(); return;
-      case 'new': f = blankEntry(); view = 'form'; render(); window.scrollTo(0, 0); return;
-      case 'open': openId = arg; render(); return;
-      case 'close': openId = ''; render(); return;
+      case 'open': readForm(); openId = arg; rerender(); return;
+      case 'close': readForm(); openId = ''; rerender(); return;
       case 'edit': if (e) { f = editEntry(e); view = 'form'; render(); window.scrollTo(0, 0); } return;
-      case 'cancel': f = null; view = 'home'; render(); window.scrollTo(0, 0); return;
       case 'save': saveEntry(); return;
       case 'del':
         if (!e) return;
         undoStash = { id: arg, entry: JSON.parse(JSON.stringify(e)) }; delete undoStash.entry.id;
-        f = null; view = view === 'report' ? 'report' : 'home'; openId = '';
+        if (f && f.id) f = null;
+        view = 'home'; openId = '';
         put('entries/' + arg, null, function () { toast('Entry deleted', false, true); });
         return;
       case 'undo': if (undoStash) { put('entries/' + undoStash.id, undoStash.entry, function () { toast('Restored'); }); undoStash = null; } return;
-      case 'extend': if (e) { var nu = dateKey(addDays(parseKey(e.grounded.until), 1)); put('entries/' + arg + '/grounded/until', nu, function () { toast('Now done by ' + niceDate(parseKey(nu))); }); } return;
-      case 'endEarly': if (e) { undoStash = null; put('entries/' + arg + '/grounded/endedEarly', today(), function () { toast('Grounding ended'); }); } return;
-      case 'report': view = 'report'; openId = ''; render(); window.scrollTo(0, 0); return;
+      case 'extend':
+        readForm(); c = consequence(f.kid);
+        if (!c.active) return;
+        for (i = 0; i < c.ids.length; i++) if (groundEnd(journal.entries[c.ids[i]]) === c.end) break;
+        var ent = journal.entries[c.ids[i]], nu = ent.grounded.untilAt ? ent.grounded.untilAt + 12 * HOUR : c.end + 12 * HOUR;
+        put('entries/' + c.ids[i] + '/grounded/untilAt', nu, function () { toast('Now done ' + niceWhen(nu)); });
+        return;
+      case 'endNow':
+        readForm(); c = consequence(f.kid);
+        for (i = 0; i < c.ids.length; i++) put('entries/' + c.ids[i] + '/grounded/endedAt', Date.now());
+        toast('Grounding ended');
+        return;
+      case 'report': readForm(); view = 'report'; openId = ''; render(); window.scrollTo(0, 0); return;
       case 'home': view = 'home'; render(); window.scrollTo(0, 0); return;
       case 'range': rep.days = +arg; render(); return;
       case 'repKid': rep.kid = +arg; render(); return;
@@ -602,21 +704,26 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
     if (!f) return;
     readForm();
     switch (a) {
-      case 'kid': f.kid = +arg; break;
+      case 'who': f.by = f.by === 'Dad' ? 'Mom' : 'Dad'; store('by', f.by); break;
+      case 'more': view = 'form'; render(); window.scrollTo(0, 0); return;
+      case 'back': if (f.id) f = null; view = 'home'; render(); window.scrollTo(0, 0); return;
+      case 'kid': f.kid = +arg; store('kid', arg); break;
       case 'by': f.by = f.by === arg ? '' : arg; break;
-      case 'tag': toggle(field === 'taken' ? f.grounded.what : f[field], arg); break;
-      case 'adding': f.adding = field; f.addText = ''; rerenderForm(); if ($('fAdd')) $('fAdd').focus(); return;
+      case 'when': f.when = arg; break;
+      case 'tag': toggle(field === 'taken' ? f.what : f[field], arg); break;
+      case 'adding': f.adding = field; f.addText = ''; rerender(); if ($('fAdd')) $('fAdd').focus(); return;
       case 'addTag':
         var t = (f.addText || '').replace(/^\s+|\s+$/g, '');
-        if (t) { var list = field === 'taken' ? f.grounded.what : f[field]; if (list.indexOf(t) < 0) list.push(t); }
+        if (t) { var list = field === 'taken' ? f.what : f[field]; if (list.indexOf(t) < 0) list.push(t); }
         f.adding = ''; f.addText = ''; break;
+      case 'regulated': var r = arg === '1'; f.regulated = f.regulated === r ? null : r; break;
       case 'level': f.level = f.level === +arg ? 0 : +arg; break;
       case 'length': f.length = f.length === arg ? '' : arg; break;
       case 'reg': f.parents[field] = f.parents[field] === arg ? '' : arg; break;
-      case 'cons': f.cons = arg; if (arg === 'ground' && !f.grounded.until) f.grounded.until = ''; break;
-      case 'days': f.grounded.until = dateKey(addDays(parseKey(dateKey(new Date(f.at))), +arg)); break;
+      case 'hours': f.hours = f.hours === +arg && f.hoursTouched !== false ? 0 : +arg; f.hoursTouched = true; break;
+      case 'noGround': f.hours = 0; f.untilAt = 0; f.hoursTouched = true; break;
     }
-    rerenderForm();
+    rerender();
   }
   document.addEventListener('click', function (ev) {
     var el = ev.target;
@@ -625,8 +732,7 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
     act(el.getAttribute('data-act'), el.getAttribute('data-arg'), el.getAttribute('data-field'));
   });
   document.addEventListener('change', function (ev) {
-    if (!f) return;
-    if (ev.target.id === 'fUntil' || ev.target.id === 'fAt') { readForm(); rerenderForm(); }
+    if (f && (ev.target.id === 'fUntil' || ev.target.id === 'fAt')) { readForm(); rerender(); }
   });
   document.addEventListener('keydown', function (ev) {
     if (ev.keyCode !== 13) return;
@@ -650,6 +756,7 @@ textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
     else { $('app').className = 'wrap'; $('app').innerHTML = '<p class="muted" style="text-align:center;margin-top:30vh">Loading…</p>'; }
     poll();
     setInterval(function () { if (!document.hidden) poll(); }, POLL_MS);
+    setInterval(updateBanner, 30000);
   }
   if (DEMO) { code = 'demo'; begin(); return; }
   if (!DB) { showGate('The shared database is not connected yet.'); return; }
