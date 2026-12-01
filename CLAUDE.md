@@ -43,6 +43,6 @@ A private phone log of a kid's behavior incidents for the family's psychologist.
 - Groundings stack: a new one starts when the time already owed runs out (`consequence()`), stored as `grounded.fromAt` and `untilAt` in ms. End now sets `endedAt`.
 - Uses the board's database and family code (`board/config.js`), stored under `boards/<code>/journal`. A phone that already opened the board on this site picks up the code by itself.
 - Has its own 4-digit PIN at `journal/pin`, separate from the TV PIN so the kids don't learn it. It locks after 30 idle minutes.
-- Kid names come from the board's `settings/kids`; parents are just Dad and Mom. Never put names or incident details in this file.
+- Kids: `journal/kids` in the database (a list of names) picks who the journal is for; without it, it follows the board's `settings/kids`. One kid hides every kid picker. Parents are just Dad and Mom. Never put names or incident details in this file.
 - Summary gives counts and patterns for a date range, Print / PDF, and Copy as text for emailing the psychologist.
 - `journal/?demo` runs on local test data (PIN set on first open).

@@ -241,14 +241,21 @@ textarea { min-height: 70px; resize: vertical; }
     if (pending) return;
     request('GET', 'journal', undefined, function (ok, val, status) {
       if (pending) return;
-      if (ok) { journal = val || {}; store('cache', JSON.stringify(journal)); afterData(); }
+      if (ok) { journal = val || {}; store('cache', JSON.stringify(journal)); useJournalKids(); afterData(); }
       else if (status === 401 || status === 403) badCode();
     });
   }
+  // journal/kids in the database picks which kids the journal is for (names stay out of this public file).
+  // Without it, the journal follows the board's Kids' names.
+  function useJournalKids() {
+    var k = journal.kids;
+    if (k && k.length) { kids = k; return true; }
+    return false;
+  }
   function loadKids() {
-    if (DEMO) { kids = ['Big Kid', 'Little Kid']; return; }
+    if (DEMO) { if (!useJournalKids()) kids = ['Big Kid', 'Little Kid']; return; }
     request('GET', 'settings/kids', undefined, function (ok, val) {
-      if (ok && val && val.length) { kids = val; store('kids', JSON.stringify(val)); if (!typing()) render(); }
+      if (ok && val && val.length && !useJournalKids()) { kids = val; store('kids', JSON.stringify(val)); if (!typing()) render(); }
     });
   }
   function typing() {
@@ -752,6 +759,8 @@ textarea { min-height: 70px; resize: vertical; }
     $('gate').className = 'gate hide';
     try { kids = JSON.parse(store('kids') || 'null') || kids; } catch (e) {}
     if (!DEMO) { try { journal = JSON.parse(store('cache') || '{}') || {}; } catch (e) { journal = {}; } }
+    else { try { journal = JSON.parse(store('demo') || '{}') || {}; } catch (e) { journal = {}; } }
+    useJournalKids();
     lastJson = '';
     loadKids();
     if (journal.pin !== undefined || DEMO) afterData();
