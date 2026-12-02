@@ -434,29 +434,31 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (window.self !== window.top) document.body.classList.add('in-arcade');
 
 /* ================= Word list ================= */
-// This week's school list (root word / -ed / -ing). Used whenever no custom list has been saved.
-const SAMPLE_LIST = `puppy - The puppy wagged its tail.
-puppies - The puppies are sleeping in a pile.
-penny - I found a penny on the sidewalk.
-pennies - I saved ten pennies in my jar.
-study - I study my spelling words every night.
-studies - My sister studies for her math test.
-carry - Can you carry the bag for me?
-carries - Dad carries the groceries inside.
-butterfly - A butterfly landed on the flower.
-butterflies - The butterflies flew over the garden.
-lady - The lady at the library helped me.
-ladies - The ladies sat down for lunch.
-bunny - The bunny hopped across the yard.
-bunnies - The bunnies nibbled on carrots.
-dry - Use a towel to dry your hands.
-dries - The sun dries the wet sidewalk.
-hurry - Hurry, or we will miss the bus!
-hurries - The dog hurries to the door.
-marry - They will marry in the summer.
-marries - The prince marries the princess at the end of the story.
-along - Sing along with the song.
-put - Put your shoes by the door.`;
+// This week's school list (f to v + es). Used whenever no custom list has been saved.
+const SAMPLE_LIST = `knife - Use a knife to spread the butter.
+knives - The knives go in the top drawer.
+life - A frog's life starts as an egg.
+lives - Cats are said to have nine lives.
+wife - The farmer and his wife milked the cow.
+wives - The two wives waved from the porch.
+half - I ate half of the sandwich.
+halves - Cut the apple into two halves.
+wolf - The wolf howled at the moon.
+wolves - The wolves ran through the snowy woods.
+loaf - Mom baked a loaf of bread.
+loaves - The baker made ten loaves today.
+elf - The elf hid on the bookshelf.
+elves - The elves made toys in the workshop.
+leaf - A red leaf fell from the tree.
+leaves - We jumped in a pile of leaves.
+thief - The thief took the cookie from the jar.
+thieves - The police caught the two thieves.
+shelf - Put the book back on the shelf.
+shelves - The shelves are full of games.
+self - Be your best self today.
+selves - The kids were their happy selves again.
+before - Wash your hands before dinner.
+please - Can I please have a snack?`;
 
 function parseList(text) {
   const out = [], seen = new Set();
