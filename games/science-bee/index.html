@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Science Bee Buzzer</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Science Bee">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFC42E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root {
+    --honey: #FFC42E; --honey-deep: #F0A500; --ink: #20160A; --cream: #FFF9EA; --line: #EBDDB8; --soft: #6A5B3F;
+    --red: #E3242B; --red-deep: #A01218; --good: #1B7F3B; --good-bg: #DDF5E0; --bad: #B3261E; --bad-bg: #FDE6E1;
+    --cat: #20160A;
+    --font: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --gap: clamp(10px, 2vw, 20px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: var(--font); color: var(--ink); background-color: var(--honey);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='144' viewBox='0 0 84 144'%3E%3Cpath d='M42 0 84 24V72L42 96 0 72V24zM42 96v48' fill='none' stroke='%23F3B31A' stroke-width='3'/%3E%3C/svg%3E");
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+    -webkit-text-size-adjust: 100%; font-size: 18px; line-height: 1.4;
+  }
+  button, select, input { font: inherit; color: inherit; touch-action: manipulation; }
+  button { border: 0; cursor: pointer; -webkit-user-select: none; user-select: none; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 4px solid #1F6FE0; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+
+  .screen {
+    position: fixed; inset: 0; display: none; flex-direction: column;
+    padding: max(14px, env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left));
+  }
+  .screen.on { display: flex; }
+  .scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .wrap { width: 100%; max-width: 860px; margin: 0 auto; }
+
+  .btn {
+    min-height: 64px; padding: 12px 24px; border-radius: 20px; font-size: 22px; font-weight: 800;
+    background: var(--cream); box-shadow: 0 5px 0 var(--honey-deep);
+  }
+  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--honey-deep); }
+  .btn:disabled { opacity: .55; cursor: default; transform: none; }
+  .btn.dark { background: var(--ink); color: var(--honey); box-shadow: 0 5px 0 #7a5400; }
+  .btn.go { background: var(--good); color: #fff; box-shadow: 0 5px 0 #0c5123; }
+  .round { width: 60px; height: 60px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; flex: none; }
+  .round svg { width: 30px; height: 30px; }
+  .topbar { display: flex; align-items: center; gap: 14px; min-height: 60px; flex: none; }
+  .topbar h2 { font-weight: 900; font-size: clamp(24px, 4vw, 34px); flex: 1; }
+  .framed .topbar, .framed .hud { padding-left: 100px; } /* room for the arcade's Menu button */
+
+  /* ---------- Home ---------- */
+  #home { align-items: center; justify-content: safe center; overflow-y: auto; }
+  #home .bee { width: clamp(130px, 24vh, 230px); flex: none; }
+  #home h1 { font-size: clamp(40px, 8.4vw, 76px); font-weight: 900; text-align: center; }
+  #home .sub { font-size: clamp(18px, 2.6vw, 24px); font-weight: 600; margin: 8px 0 clamp(16px, 3vh, 32px); text-align: center; }
+  .modes { width: 100%; max-width: 760px; display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); flex: none; }
+  .mode { border-radius: 24px; padding: 18px; min-height: 104px; text-align: left; background: var(--cream); box-shadow: 0 6px 0 var(--honey-deep); }
+  .mode:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--honey-deep); }
+  .mode b { display: block; font-size: clamp(21px, 2.8vw, 26px); font-weight: 900; line-height: 1.15; }
+  .mode span { display: block; font-size: 18px; color: var(--soft); line-height: 1.25; margin-top: 4px; }
+  .mode.main { grid-column: 1 / -1; background: var(--red); color: #fff; box-shadow: 0 8px 0 var(--red-deep); min-height: 124px; padding: 22px 28px; }
+  .mode.main b { font-size: clamp(34px, 6vw, 50px); }
+  .mode.main span { color: #fff; font-size: clamp(18px, 2.6vw, 22px); }
+  .mode:disabled { opacity: .6; cursor: default; transform: none; }
+  .homefoot { display: flex; gap: 14px; align-items: center; margin-top: 22px; flex: none; }
+  #gear { position: relative; overflow: hidden; }
+  #gear::after { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: .22; transform: scaleY(0); transform-origin: bottom; }
+  #gear.hold::after { transform: scaleY(1); transition: transform .9s linear; }
+  #homeNote { min-height: 26px; margin-top: 10px; font-weight: 700; text-align: center; flex: none; }
+  .tiny { font-size: 15px; color: #4d3b12; margin-top: 6px; text-align: center; flex: none; }
+
+  /* ---------- Get ready ---------- */
+  #ready { align-items: center; justify-content: safe center; overflow-y: auto; text-align: center; gap: clamp(14px, 3vh, 28px); }
+  #ready h2 { font-size: clamp(36px, 7vw, 60px); font-weight: 900; }
+  #ready p { font-size: clamp(20px, 3vw, 26px); max-width: 30ch; font-weight: 600; }
+  .ladder { display: flex; align-items: flex-end; gap: 10px; }
+  .ladder div { background: var(--cream); border-radius: 14px 14px 0 0; width: clamp(70px, 14vw, 116px); padding-top: 8px; font-weight: 900; font-size: 28px; }
+  .ladder small { display: block; font-size: 16px; font-weight: 700; color: var(--soft); }
+  #startBtn { font-size: clamp(34px, 6vw, 48px); font-weight: 900; padding: 20px 72px; border-radius: 28px; }
+
+  /* ---------- Playing ---------- */
+  #play { gap: 12px; }
+  .hud { display: flex; align-items: center; gap: 14px; flex: none; min-height: 60px; }
+  .hud .num { font-size: 20px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hud .score { margin-left: auto; font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hud .score small { font-size: 18px; font-weight: 700; }
+  .track { flex: 1; height: 14px; border-radius: 9px; background: rgba(32,22,10,.18); overflow: hidden; }
+  .track i { display: block; height: 100%; width: 100%; background: var(--ink); border-radius: 9px; transform-origin: left; }
+  .card {
+    flex: 1; min-height: 0; overflow-y: auto; background: var(--cream); border-radius: 28px;
+    padding: clamp(16px, 3vw, 34px); position: relative; -webkit-overflow-scrolling: touch;
+  }
+  .chip { display: inline-block; background: var(--cat); color: #fff; font-size: 18px; font-weight: 800; padding: 5px 16px; border-radius: 99px; }
+  .clue { font-size: clamp(21px, 2.8vw + 9px, 36px); line-height: 1.35; font-weight: 600; margin-top: .55em; }
+  .clue .w { opacity: 0; }
+  .clue .w.on { opacity: 1; transition: opacity .12s; }
+  .zone { flex: none; height: 35vh; height: 35dvh; min-height: 210px; display: flex; flex-direction: column; gap: 12px; }
+  #buzz {
+    flex: 1; width: 100%; border-radius: 44px; border: 12px solid var(--ink); color: #fff; font-weight: 900; line-height: 1;
+    background: radial-gradient(120% 130% at 50% 0%, #FF6A5E 0%, var(--red) 46%, #BC161D 100%);
+    box-shadow: inset 0 -14px 0 var(--red-deep), inset 0 6px 0 rgba(255,255,255,.35);
+    font-size: clamp(58px, 13vh, 128px); letter-spacing: .01em;
+  }
+  #buzz small { display: block; font-size: clamp(19px, 3vh, 27px); font-weight: 800; letter-spacing: 0; margin-top: 10px; }
+  #buzz:active, #buzz.down { box-shadow: inset 0 -2px 0 var(--red-deep); transform: scale(.985); }
+  .timer { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 20px; flex: none; }
+  .choices { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px; min-height: 0; }
+  .choice {
+    min-height: 62px; border-radius: 22px; background: #fff; border: 4px solid var(--ink); padding: 6px 14px;
+    font-size: clamp(20px, 3.7vw, 36px); font-weight: 800; line-height: 1.12; overflow-wrap: anywhere;
+  }
+  .choice:active { background: #FFEBB0; }
+  .choice.right { background: var(--good); border-color: #0c5123; color: #fff; }
+  .choice.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+  .choice.dim { opacity: .45; }
+
+  /* Result */
+  .verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; border-radius: 20px; padding: 14px 20px; background: var(--bad-bg); }
+  .verdict.ok { background: var(--good-bg); }
+  .verdict b { font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; color: var(--bad); }
+  .verdict.ok b { color: var(--good); }
+  .verdict .pts { margin-left: auto; font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; }
+  .answer { font-size: clamp(30px, 5vw, 48px); font-weight: 900; line-height: 1.1; margin: 16px 0 4px; }
+  .you { font-size: 19px; color: var(--soft); font-weight: 600; }
+  .bbar { margin: 16px 0 4px; }
+  .bbar .bar { position: relative; height: 22px; display: flex; gap: 3px; margin-top: 34px; }
+  .bbar .seg { background: #EAD9A8; height: 100%; position: relative; overflow: hidden; }
+  .bbar .seg:first-child { border-radius: 11px 0 0 11px; } .bbar .seg:last-of-type { border-radius: 0 11px 11px 0; }
+  .bbar .seg i { position: absolute; inset: 0; background: var(--honey-deep); transform-origin: left; }
+  .bbar .pin { position: absolute; top: -34px; width: 40px; height: 60px; margin-left: -20px; }
+  .bbar .pin::after { content: ''; position: absolute; left: 18px; top: 30px; width: 4px; height: 30px; border-radius: 2px; background: var(--ink); }
+  .bbar .pin svg { width: 40px; height: 34px; }
+  .bbar p { font-size: 18px; font-weight: 600; margin-top: 8px; }
+  .fact { background: #FFEDB8; border-radius: 18px; padding: 14px 18px; margin-top: 16px; font-size: clamp(19px, 2.2vw, 23px); font-weight: 600; }
+  .full { margin-top: 16px; font-size: clamp(18px, 2vw, 21px); line-height: 1.45; color: #43361c; }
+  .nextrow { flex: none; }
+  .nextrow .btn { width: 100%; min-height: 88px; font-size: 30px; font-weight: 900; }
+
+  .toast {
+    position: fixed; left: 50%; top: 34%; z-index: 30; pointer-events: none; white-space: nowrap; background: var(--ink); color: var(--honey);
+    font-size: clamp(32px, 7vw, 60px); font-weight: 900; padding: 14px 38px; border-radius: 99px; opacity: 0; transform: translate(-50%, -50%) scale(.6);
+  }
+  .toast.go { animation: toast 1.5s cubic-bezier(.2,.9,.3,1); }
+  @keyframes toast { 12% { opacity: 1; transform: translate(-50%,-50%) scale(1.06) rotate(-3deg); } 22%, 78% { opacity: 1; transform: translate(-50%,-50%) rotate(-3deg); } 100% { opacity: 0; transform: translate(-50%,-90%) rotate(-3deg); } }
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; }
+  #pause { position: fixed; inset: 0; z-index: 40; background: var(--honey); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 20px; }
+  #pause.on { display: flex; }
+  #pause h2 { font-size: 50px; font-weight: 900; }
+  #pause .btn { width: min(360px, 90vw); }
+
+  /* ---------- Lists, progress, settings ---------- */
+  .panel { background: var(--cream); border-radius: 24px; padding: clamp(16px, 2.6vw, 26px); margin-top: 16px; }
+  .panel h3 { font-size: 24px; font-weight: 900; margin-bottom: 10px; }
+  .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+  .cat { background: var(--cat); color: #fff; border-radius: 22px; padding: 16px 20px; min-height: 96px; text-align: left; font-size: 23px; font-weight: 900; line-height: 1.15; }
+  .cat small { display: block; font-size: 18px; font-weight: 600; margin-top: 4px; }
+  .cat:active { transform: scale(.98); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 16px; }
+  .tile { background: var(--cream); border-radius: 22px; padding: 16px 18px; font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--soft); }
+  .tile b { display: block; font-size: 38px; font-weight: 900; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .row { display: flex; align-items: center; gap: 14px; min-height: 64px; border-top: 2px solid var(--line); padding: 8px 0; flex-wrap: wrap; }
+  .panel h3 + .row { border-top: 0; }
+  .row > label, .row > .lab { flex: 1 1 200px; font-weight: 700; }
+  .row .lab small { display: block; font-size: 16px; font-weight: 500; color: var(--soft); }
+  .catrow { display: grid; grid-template-columns: minmax(130px, 210px) 1fr 108px; gap: 14px; align-items: center; min-height: 42px; font-weight: 700; line-height: 1.15; }
+  .catrow .b { height: 20px; border-radius: 10px; background: #EFE3C2; overflow: hidden; }
+  .catrow .b i { display: block; height: 100%; background: var(--cat); border-radius: 10px; }
+  .catrow span:last-child { text-align: right; font-variant-numeric: tabular-nums; font-size: 17px; }
+  .hist { display: grid; grid-template-columns: 76px 1fr 54px; gap: 12px; align-items: center; min-height: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hist .b { position: relative; height: 12px; border-radius: 6px; background: #EFE3C2; }
+  .hist .b i { position: absolute; top: -7px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: var(--honey-deep); border: 4px solid var(--ink); }
+  .hist span:last-child { text-align: right; }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opt { min-height: 60px; min-width: 60px; padding: 8px 18px; border-radius: 16px; background: #fff; border: 3px solid var(--line); font-weight: 700; }
+  .opt[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--honey); }
+  select { min-height: 60px; border-radius: 16px; border: 3px solid var(--line); background: #fff; padding: 0 14px; max-width: 100%; font-weight: 700; }
+  input[type=range] { width: min(300px, 100%); height: 60px; accent-color: var(--ink); }
+  .miss { display: flex; flex-wrap: wrap; gap: 10px; }
+  .miss span { background: var(--bad-bg); color: #7d1a14; border-radius: 12px; padding: 6px 14px; font-weight: 700; }
+  .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 10px; }
+  .bigscore { text-align: center; font-size: clamp(64px, 13vw, 116px); font-weight: 900; line-height: 1; }
+  .badge { display: inline-block; background: var(--red); color: #fff; border-radius: 99px; padding: 6px 22px; font-weight: 900; font-size: 22px; }
+
+  @media (max-width: 560px) {
+    .modes { grid-template-columns: 1fr; } .mode { min-height: 76px; padding: 12px 18px; } .mode.main { min-height: 100px; }
+    .hud { gap: 10px; } .hud .score { font-size: 24px; } .catrow { grid-template-columns: 112px 1fr 84px; gap: 10px; font-size: 16px; }
+    .framed .hud .track { display: none; }
+    #startBtn { padding: 18px 48px; }
+  }
+  @media (orientation: landscape) and (max-height: 620px) {
+    #home .bee { display: none; } .zone { min-height: 150px; } .choice { min-height: 60px; } .hud, .topbar { min-height: 48px; }
+    .nextrow .btn { min-height: 62px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #home .bee { animation: hover 3s ease-in-out infinite; }
+    .wing { animation: flap .16s linear infinite alternate; transform-origin: 60px 46px; }
+    .verdict.ok { animation: pop .4s cubic-bezier(.2,.9,.3,1); }
+    .card.shake { animation: shake .4s; }
+  }
+  @keyframes hover { 50% { transform: translateY(-10px) rotate(2deg); } }
+  @keyframes flap { to { transform: scaleY(.82) rotate(-4deg); } }
+  @keyframes pop { from { transform: scale(.92); } }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+</style>
+</head>
+<body>
+<noscript><p style="padding:40px;font-size:24px;background:#fff">The game can't run in this preview. Open this file in a web browser instead.</p></noscript>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bee" viewBox="0 0 130 110">
+    <g class="wing"><ellipse cx="46" cy="27" rx="17" ry="27" transform="rotate(-24 46 27)" fill="#fff" stroke="#20160A" stroke-width="4"/><ellipse cx="72" cy="25" rx="17" ry="26" transform="rotate(14 72 25)" fill="#fff" stroke="#20160A" stroke-width="4"/></g>
+    <path d="M10 70 0 66l9 12z" fill="#20160A"/>
+    <clipPath id="bc"><ellipse cx="61" cy="72" rx="51" ry="33"/></clipPath>
+    <ellipse cx="61" cy="72" rx="51" ry="33" fill="#FFD95C"/>
+    <g clip-path="url(#bc)" fill="#20160A"><rect x="22" y="30" width="15" height="84"/><rect x="50" y="30" width="15" height="84"/></g>
+    <ellipse cx="61" cy="72" rx="51" ry="33" fill="none" stroke="#20160A" stroke-width="5"/>
+    <path d="M94 45q2-16 14-18M103 50q8-12 18-9" fill="none" stroke="#20160A" stroke-width="4" stroke-linecap="round"/><circle cx="109" cy="26" r="5" fill="#E3242B"/><circle cx="122" cy="41" r="5" fill="#E3242B"/>
+    <circle cx="84" cy="66" r="10" fill="#fff" stroke="#20160A" stroke-width="3.5"/><circle cx="102" cy="67" r="8.5" fill="#fff" stroke="#20160A" stroke-width="3.5"/><path d="M92.500 66h2" stroke="#20160A" stroke-width="3.500"/>
+    <circle cx="86" cy="67" r="3.600" fill="#20160A"/><circle cx="103.500" cy="68" r="3.300" fill="#20160A"/><path d="M84 83q9 9 18-1" fill="none" stroke="#20160A" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<section class="screen on" id="home">
+  <svg class="bee" viewBox="0 0 130 110" aria-hidden="true"><use href="#bee"/></svg>
+  <h1>Science Bee Buzzer</h1>
+  <p class="sub" id="homeSub">Loading questions…</p>
+  <div class="modes" id="modes" hidden>
+    <button class="mode main" data-mode="bee"><b>Bee Round</b><span id="beeLine"></span></button>
+    <button class="mode" data-mode="study"><b>Study</b><span>Learn at your own speed</span></button>
+    <button class="mode" data-mode="lightning"><b>Lightning</b><span>60 seconds, go fast</span></button>
+    <button class="mode" data-mode="missed" id="missedBtn"><b>Missed</b><span id="missedLine"></span></button>
+  </div>
+  <div class="homefoot" id="homefoot" hidden>
+    <button class="btn" id="progBtn">My progress</button>
+    <button class="round" id="gear" aria-label="Grown-up settings. Press and hold.">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></svg>
+    </button>
+  </div>
+  <p id="homeNote" role="status"></p>
+  <p class="tiny">Homemade practice game. Not connected to the National Science Bee.</p>
+</section>
+
+<section class="screen" id="ready">
+  <h2 id="readyTitle"></h2>
+  <p id="readyText"></p>
+  <div class="ladder" id="ladder" aria-label="Points for buzzing early">
+    <div style="height:150px">30<small>clue 1</small></div><div style="height:118px">20<small>clue 2</small></div>
+    <div style="height:96px">15<small>clue 3</small></div><div style="height:76px">10<small>last clue</small></div>
+  </div>
+  <button class="btn go" id="startBtn">Start</button>
+  <button class="btn" id="readyBack">Back</button>
+</section>
+
+<section class="screen" id="play">
+  <div class="hud">
+    <span class="num" id="num"></span>
+    <div class="track"><i id="prog"></i></div>
+    <span class="score"><span id="score">0</span> <small id="unit">points</small></span>
+    <button class="round" id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg></button>
+  </div>
+  <div class="card" id="card"></div>
+  <div class="zone" id="zone"></div>
+  <div class="nextrow" id="nextrow" hidden><button class="btn go" id="nextBtn">Next question</button></div>
+</section>
+
+<section class="screen scroll" id="study"><div class="wrap">
+  <div class="topbar"><h2>Pick a subject</h2><button class="btn" data-home>Home</button></div>
+  <div class="cats" id="studyCats"></div>
+</div></section>
+
+<section class="screen" id="cards">
+  <div class="topbar"><h2 id="cardCount"></h2><button class="btn" id="cardRead">Read it</button><button class="btn" id="cardBack">Subjects</button></div>
+  <div class="card" id="scard" style="margin:12px 0"></div>
+  <div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;flex:none">
+    <button class="btn" id="cPrev">Back</button><button class="btn dark" id="cShow">Show the answer</button><button class="btn" id="cNext">Next</button>
+  </div>
+</section>
+
+<section class="screen scroll" id="summary"><div class="wrap" id="sumBody"></div></section>
+
+<section class="screen scroll" id="progress"><div class="wrap">
+  <div class="topbar"><h2>My progress</h2><button class="btn" data-home>Home</button></div>
+  <div id="progBody"></div>
+</div></section>
+
+<section class="screen scroll" id="settings"><div class="wrap">
+  <div class="topbar"><h2>Grown-up settings</h2><button class="btn" data-home>Done</button></div>
+  <div id="setBody"></div>
+</div></section>
+
+<div id="pause" role="dialog" aria-modal="true" aria-label="Paused"><h2>Paused</h2><button class="btn go" id="resumeBtn">Keep going</button><button class="btn" id="quitBtn">Quit to home</button></div>
+<div class="toast" id="toast" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script type="application/json" id="bank"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const wordsOf = s => s.trim().split(/\s+/);
+const CATS = {
+  'Biology & Anatomy': '#23803F', 'Astronomy': '#4B35B5', 'Chemistry': '#BF2A63', 'Engineering': '#52606D',
+  'Earth Science': '#0A7480', 'Math': '#1B62C9', 'Physics': '#A8470A', 'Scientists & Discovery': '#7A4526',
+};
+const catColor = c => CATS[c] || '#52606D';
+const beeSvg = '<svg viewBox="0 0 130 110" aria-hidden="true"><use href="#bee"/></svg>';
+if (window.self !== window.top) document.body.classList.add('framed');
+
+/* ================= Saved data ================= */
+const KEY = 'science-bee:v1';
+const DEFAULTS = { rate: .9, voice: '', talk: true, sfx: true, secs: 5, len: 30, neg: false, extras: true, offCats: [], offSets: [] };
+let data = { q: {}, best: { score: 0, lightning: 0, streak: 0 }, run: 0, rounds: [], set: {} };
+try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.q) data = Object.assign(data, d); } catch (e) {}
+data.set = Object.assign({}, DEFAULTS, data.set);
+const S = data.set;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+// Per question: n seen, ok right, run right-in-a-row, miss on the missed list, h recent [result, buzz point].
+function record(q, right, frac, easy) {
+  const r = data.q[q.id] || (data.q[q.id] = { n: 0, ok: 0, run: 0, miss: false, h: [] });
+  r.n++;
+  if (right) { r.ok++; data.run++; data.best.streak = Math.max(data.best.streak, data.run); }
+  else { r.run = 0; r.miss = true; data.run = 0; }
+  // Lightning shows only the easiest clue, so a right answer there doesn't count toward mastering.
+  if (right && !easy) { r.run++; if (r.run >= 2) r.miss = false; }
+  r.h.push([right ? 1 : 0, frac == null ? null : +frac.toFixed(2)]);
+  r.h = r.h.slice(-8);
+  save();
+}
+
+/* ================= Questions ================= */
+let BANK = [];
+const isExtra = q => q.source === 'extra';
+const setName = q => q.set || 'My questions';
+const pool = () => BANK.filter(q => !S.offCats.includes(q.category) && (isExtra(q) ? S.extras : !S.offSets.includes(setName(q))));
+const missedList = () => pool().filter(q => data.q[q.id] && data.q[q.id].miss);
+// Random, leaning toward questions not seen yet, and no repeated topic until topics run out.
+function pickRound(n) {
+  const sorted = pool().map(q => ({ q, r: Math.random() + (data.q[q.id] ? .35 : 0) })).sort((a, b) => a.r - b.r).map(x => x.q);
+  const topics = new Set(), first = [], later = [];
+  for (const q of sorted) (topics.has(q.topic) ? later : (topics.add(q.topic), first)).push(q);
+  return shuffle(first.concat(later).slice(0, n));
+}
+async function loadBank() {
+  const inline = $('bank').textContent.trim();
+  try {
+    BANK = inline ? JSON.parse(inline) : await fetch('questions.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    $('modes').hidden = $('homefoot').hidden = false;
+    drawHome();
+  } catch (e) {
+    $('homeSub').textContent = location.protocol === 'file:' ? 'To play without the internet, open science-bee-standalone.html instead.' : 'The questions did not load. Check questions.json, then reload.';
+  }
+}
+
+/* ================= Sound effects ================= */
+let ac = null;
+function unlockAudio() {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state !== 'running') ac.resume();
+  } catch (e) {}
+}
+function tone(f, at, len, type, vol, to) {
+  if (!ac || !S.sfx) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+  o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + len + .02);
+}
+const sfx = {
+  buzz() { tone(196, 0, .34, 'sawtooth', .16); tone(147, 0, .34, 'square', .1); },
+  right() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .085, .26, 'triangle', .24)); },
+  bonk() { tone(210, 0, .3, 'sine', .34, 88); },
+  tick() { tone(880, 0, .05, 'sine', .07); },
+  win() { [392, 523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .32, 'triangle', .22)); },
+};
+
+/* ================= Speech ================= */
+const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let voices = [], speechTok = 0, speechTimers = [], utter = null, primed = false;
+// Joke voices that iPads and Macs list next to the real ones.
+const JOKES = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+function loadVoices() {
+  if (!TTS) return;
+  voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && !JOKES.test(v.name));
+  if ($('settings').classList.contains('on')) drawSettings();
+}
+function currentVoice() {
+  const score = v => (/^en[-_]us/i.test(v.lang) ? 4 : 0) + (/premium|enhanced|natural/i.test(v.name + v.voiceURI) ? 3 : 0)
+    + (/samantha|ava|allison|zoe|evan|aria|jenny|google us/i.test(v.name) ? 2 : 0) + (v.localService ? 1 : 0);
+  return voices.find(v => v.voiceURI === S.voice) || voices.slice().sort((a, b) => score(b) - score(a))[0] || null;
+}
+if (TTS) {
+  loadVoices();
+  if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', loadVoices); else speechSynthesis.onvoiceschanged = loadVoices;
+}
+// iPads stay silent until speech starts from a tap, so every Start tap speaks a silent word.
+function prime() {
+  unlockAudio();
+  if (!TTS || primed) return;
+  primed = true; loadVoices();
+  try { const u = new SpeechSynthesisUtterance('a'); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+}
+// How to say things the voice would trip on. Keep the number of words the same, or the word highlighting drifts.
+const sayable = t => t.replace(/\bNi\b/g, 'N-I').replace(/\bMg\b/g, 'M-G').replace(/\bAu\b/g, 'A-U').replace(/O₃/g, 'O-3')
+  .replace(/\bCFCs\b/g, 'C-F-Cs').replace(/mc²/g, 'M-C-squared').replace(/E = /g, 'E equals ').replace(/\bE\. coli/g, 'E coli').replace(/T\. rex/g, 'T rex');
+function stopSpeech() {
+  speechTok++; speechTimers.forEach(clearTimeout); speechTimers = [];
+  if (TTS && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); return true; }
+  return false;
+}
+// Speaks one sentence. onWord(n) says how many words have been spoken; done() runs once at the end.
+// The voice's word events drive it when the browser sends them. Otherwise a timer estimates the pace.
+function speak(text, onWord, done, rate) {
+  const wasTalking = stopSpeech(), my = speechTok, ws = wordsOf(text), spoken = sayable(text);
+  rate = rate || S.rate;
+  const later = (f, ms) => speechTimers.push(setTimeout(() => { if (my === speechTok) f(); }, ms));
+  const cost = w => (130 + 52 * w.length + (/[,.;:?!]$/.test(w) ? 170 : 0)) / rate;
+  let shown = 0, events = false, silent = !S.talk || !TTS, started = false, over = false;
+  const show = n => { if (n > shown) { shown = Math.min(n, ws.length); if (onWord) onWord(shown); } };
+  const finish = () => { if (my !== speechTok || over) return; over = true; speechTimers.forEach(clearTimeout); speechTimers = []; show(ws.length); if (done) done(); };
+  const step = () => {
+    if (events) return;
+    if (shown >= ws.length) { if (silent) later(finish, 200); return; }
+    const w = ws[shown]; show(shown + 1); later(step, cost(w));
+  };
+  const begin = () => { if (!started) { started = true; step(); } };
+  const goSilent = () => { if (silent || over) return; silent = true; events = false; if (!started) begin(); else step(); };
+  if (silent) { begin(); return; }
+  later(() => {
+    try {
+      const u = utter = new SpeechSynthesisUtterance(spoken), v = currentVoice(); // "utter" keeps it from being cleaned up mid-sentence
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+      u.rate = rate;
+      u.onstart = () => { if (my === speechTok) begin(); };
+      u.onboundary = e => {
+        if (my !== speechTok || over || silent || (e.name && e.name !== 'word')) return;
+        events = true; started = true; show(wordsOf(spoken.slice(0, e.charIndex) + 'x').length);
+      };
+      u.onend = () => finish();
+      u.onerror = () => { if (my === speechTok) goSilent(); };
+      speechSynthesis.speak(u);
+    } catch (e) { goSilent(); }
+    later(() => { if (!started) { try { speechSynthesis.cancel(); } catch (e) {} goSilent(); } }, 2500);
+    later(finish, ws.reduce((s, w) => s + cost(w), 0) * 2.2 + 5000); // the voice got stuck, so move on
+  }, wasTalking ? 80 : 0);
+}
+
+/* ================= Countdown (pausable) ================= */
+let clock = null;
+function countdown(secs, tick, end) {
+  stopClock();
+  const c = clock = { left: secs, paused: false };
+  let last = performance.now(), beep = Math.ceil(secs);
+  c.id = setInterval(() => {
+    const now = performance.now(), dt = Math.min(.25, (now - last) / 1000); last = now;
+    if (c.paused) return;
+    c.left -= dt;
+    if (c.beep !== false && c.left <= 3 && Math.ceil(c.left) < beep && c.left > 0) sfx.tick();
+    beep = Math.ceil(c.left);
+    tick(Math.max(0, c.left / secs), Math.max(0, c.left));
+    if (c.left <= 0) { if (clock === c) stopClock(); end(); }
+  }, 50);
+  return c;
+}
+function stopClock() { if (clock) { clearInterval(clock.id); clock = null; } }
+
+/* ================= Screens ================= */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  $(id).scrollTop = 0;
+}
+function goHome() { stopSpeech(); stopClock(); bits = []; R = null; phase = ''; $('pause').classList.remove('on'); drawHome(); show('home'); }
+document.querySelectorAll('[data-home]').forEach(b => b.onclick = goHome);
+function note(t) { $('homeNote').textContent = t; clearTimeout(note.t); note.t = setTimeout(() => $('homeNote').textContent = '', 4000); }
+function drawHome() {
+  const p = pool(), m = missedList().length;
+  $('homeSub').textContent = 'Listen, buzz in early, and score big.';
+  $('beeLine').textContent = Math.min(S.len, p.length) + ' questions read out loud' + (data.best.score ? ' · Best: ' + data.best.score : '');
+  $('missedLine').textContent = m ? m + (m === 1 ? ' question to fix' : ' questions to fix') : 'Nothing to fix yet';
+  $('missedBtn').disabled = !m;
+  if (!p.length) note('No questions are turned on. Hold the gear to change settings.');
+}
+let mode = '';
+const READY = {
+  bee: ['Bee Round', 'Hit the buzzer as soon as you know. Earlier buzzes earn more points!'],
+  missed: ['Missed Questions', 'Get a question right two times in a row and it leaves this list.'],
+  lightning: ['Lightning Round', 'One clue each. Answer as many as you can in 60 seconds!'],
+};
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode; unlockAudio();
+  if (!pool().length) return drawHome();
+  if (mode === 'study') { drawStudy(); return show('study'); }
+  $('readyTitle').textContent = READY[mode][0]; $('readyText').textContent = READY[mode][1];
+  $('ladder').hidden = mode === 'lightning';
+  show('ready');
+});
+$('readyBack').onclick = goHome;
+$('startBtn').onclick = () => { prime(); mode === 'lightning' ? startLightning() : startRound(mode); };
+$('progBtn').onclick = () => { drawProgress(); show('progress'); };
+
+// The gear opens only with a long press, so kids don't wander in.
+let holdT = 0;
+const gear = $('gear');
+const openSettings = () => { gear.classList.remove('hold'); drawSettings(); show('settings'); };
+gear.addEventListener('pointerdown', () => { gear.classList.add('hold'); clearTimeout(holdT); holdT = setTimeout(openSettings, 900); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(t => gear.addEventListener(t, () => { clearTimeout(holdT); gear.classList.remove('hold'); }));
+gear.addEventListener('click', () => { if ($('home').classList.contains('on')) note('Grown-ups: press and hold the gear.'); });
+gear.addEventListener('keydown', e => { if (e.key === 'Enter') openSettings(); });
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ================= Bee Round and Missed ================= */
+let R = null, phase = '', Q = null; // phase: reading, last, answer, result, flash
+const pointsFor = (clue, n) => clue >= n - 1 ? 10 : [30, 20, 15, 12][clue];
+function startRound(m) {
+  const list = m === 'missed' ? shuffle(missedList()).slice(0, S.len) : pickRound(S.len);
+  R = { mode: m, list, i: 0, score: 0, streak: 0, right: 0, fracs: [], missed: [] };
+  $('unit').textContent = 'points';
+  show('play'); nextQuestion();
+}
+function drawHud() {
+  $('num').textContent = (R.i + 1) + ' of ' + R.list.length;
+  $('prog').style.transform = 'scaleX(' + R.i / R.list.length + ')';
+  $('score').textContent = R.score;
+}
+function nextQuestion() {
+  stopSpeech(); stopClock(); bits = [];
+  if (R.i >= R.list.length) return endRound();
+  const q = R.list[R.i];
+  Q = { q, counts: q.clues.map(c => wordsOf(c).length), clue: 0, shown: 0 };
+  Q.total = Q.counts.reduce((a, b) => a + b, 0);
+  drawHud();
+  const card = $('card'); card.className = 'card'; card.scrollTop = 0; card.style.setProperty('--cat', catColor(q.category));
+  card.innerHTML = '<span class="chip">' + esc(q.category) + '</span>' + q.clues.map(c => '<p class="clue">' + wordsOf(c).map(w => '<span class="w">' + esc(w) + '</span>').join(' ') + '</p>').join('');
+  Q.els = [...card.querySelectorAll('.w')]; Q.ps = [...card.querySelectorAll('.clue')];
+  $('nextrow').hidden = true; $('zone').hidden = false;
+  $('zone').innerHTML = '<button id="buzz"><span>BUZZ!</span><small></small></button>';
+  const b = $('buzz');
+  b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('down'); buzz(); });
+  b.addEventListener('click', buzz); // keyboards and screen readers
+  phase = 'reading';
+  readClue(0);
+}
+function readClue(k) {
+  Q.clue = k;
+  const n = Q.counts.length, before = Q.counts.slice(0, k).reduce((a, b) => a + b, 0), label = document.querySelector('#buzz small');
+  if (label) label.textContent = 'for ' + pointsFor(k, n) + ' points';
+  speak(Q.q.clues[k], w => {
+    const to = before + w;
+    for (let i = Q.shown; i < to; i++) Q.els[i].classList.add('on');
+    if (to > Q.shown) Q.shown = to;
+    const card = $('card'), over = Q.ps[k].offsetTop + Q.ps[k].offsetHeight + 16 - card.clientHeight;
+    if (over > card.scrollTop) card.scrollTop = over;
+  }, () => {
+    if (k + 1 < n) { const my = speechTok; speechTimers.push(setTimeout(() => { if (my === speechTok && phase === 'reading') readClue(k + 1); }, 320)); }
+    else lastChance();
+  });
+}
+function lastChance() {
+  phase = 'last';
+  const t = document.createElement('div'); t.className = 'timer';
+  t.innerHTML = '<span>Last chance!</span><div class="track"><i></i></div>';
+  $('zone').prepend(t);
+  const bar = t.querySelector('i');
+  countdown(5, f => bar.style.transform = 'scaleX(' + f + ')', () => resolve(null, 'nobuzz'));
+}
+function buzz() {
+  if ((phase !== 'reading' && phase !== 'last') || !Q.shown) return;
+  stopSpeech(); stopClock();
+  Q.done = phase === 'last';
+  Q.frac = Q.done ? 1 : Q.shown / Q.total;
+  phase = 'answer'; sfx.buzz();
+  $('zone').innerHTML = '<div class="timer"><span id="tsec"></span><div class="track"><i id="tbar"></i></div></div>';
+  drawChoices(Q.q, c => resolve(c, 'answer'));
+  $('tsec').textContent = S.secs;
+  countdown(S.secs, (f, left) => { $('tbar').style.transform = 'scaleX(' + f + ')'; $('tsec').textContent = Math.ceil(left); }, () => resolve(null, 'timeout'));
+}
+function drawChoices(q, pick) {
+  const box = document.createElement('div'); box.className = 'choices';
+  const born = performance.now();
+  for (const c of shuffle(q.choices)) {
+    const b = document.createElement('button'); b.className = 'choice'; b.textContent = c;
+    b.onclick = () => { if (performance.now() - born > 250) pick(c, b); }; // ignores the tail end of a buzz tap
+    box.appendChild(b);
+  }
+  $('zone').appendChild(box);
+}
+function buzzBar(q, frac) {
+  const counts = q.clues.map(c => wordsOf(c).length), total = counts.reduce((a, b) => a + b, 0);
+  let at = 0;
+  const segs = counts.map(n => { const f = Math.max(0, Math.min(1, (frac * total - at) / n)); at += n; return '<span class="seg" style="flex:' + n + '"><i style="transform:scaleX(' + f + ')"></i></span>'; }).join('');
+  return '<div class="bar">' + segs + '<span class="pin" style="left:' + (2 + frac * 96) + '%">' + beeSvg + '</span></div>';
+}
+const YAY = ['Correct!', 'You got it!', 'Yes!', 'Nailed it!', 'Bee-rilliant!'];
+function resolve(choice, how) {
+  if (!R || phase === 'result') return;
+  stopSpeech(); stopClock(); phase = 'result';
+  const q = Q.q, right = choice === q.answer, buzzed = how !== 'nobuzz';
+  let pts = 0;
+  if (right) { pts = pointsFor(Q.clue, Q.counts.length); R.right++; R.streak++; }
+  else { if (S.neg && buzzed && !Q.done) pts = -5; R.streak = 0; R.missed.push(q); }
+  R.score += pts; if (buzzed) R.fracs.push(Q.frac);
+  record(q, right, buzzed ? Q.frac : null);
+  const head = right ? YAY[Math.floor(Math.random() * YAY.length)] : how === 'answer' ? 'Not this time' : 'Time is up';
+  const place = Q.done ? 'You waited for the whole question.' : 'You buzzed during clue ' + (Q.clue + 1) + ' of ' + Q.counts.length + '.';
+  const tip = !buzzed ? '' : right && Q.clue === 0 ? ' Super early!' : right && Q.clue >= Q.counts.length - 1 ? ' Try a little sooner next time.' : '';
+  const card = $('card'); card.scrollTop = 0; card.className = 'card' + (right ? '' : ' shake');
+  card.innerHTML = '<div class="verdict ' + (right ? 'ok' : '') + '" role="status"><b>' + head + '</b><span class="pts">' + (pts > 0 ? '+' : pts < 0 ? '−' : '') + Math.abs(pts) + ' points</span></div>'
+    + '<p class="answer">' + esc(q.answer) + '</p>'
+    + (choice && !right ? '<p class="you">You picked ' + esc(choice) + '</p>' : '')
+    + (buzzed ? '<div class="bbar">' + buzzBar(q, Q.frac) + '<p>' + place + tip + '</p></div>' : '<p class="you">If you have a good guess, buzz! A guess beats no answer.</p>')
+    + '<p class="fact"><b>Fun fact:</b> ' + esc(q.funFact) + '</p><p class="full">' + esc(q.clues.join(' ')) + '</p>';
+  $('score').textContent = R.score;
+  $('zone').hidden = true; $('nextrow').hidden = false;
+  const nb = $('nextBtn'); nb.textContent = R.i + 1 < R.list.length ? 'Next question' : 'See my score';
+  nb.dataset.at = performance.now();
+  const say = right ? 'Correct! ' + q.funFact : 'The answer is ' + q.answer + '.';
+  if (right) { sfx.right(); confetti(); if (R.streak >= 3) toast(R.streak + ' in a row!'); } else sfx.bonk();
+  const my = speechTok;
+  speechTimers.push(setTimeout(() => {
+    if (my !== speechTok || phase !== 'result') return;
+    const auto = () => { if (!buzzed && phase === 'result') countdown(4, () => {}, advance).beep = false; };
+    if (S.talk) speak(say, null, auto); else auto();
+  }, right ? 650 : 450));
+}
+function advance() { if (!R || phase !== 'result') return; R.i++; nextQuestion(); }
+$('nextBtn').onclick = () => { if (performance.now() - $('nextBtn').dataset.at > 450) advance(); };
+
+const today = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+function endRound() {
+  phase = ''; const total = R.list.length, a = avg(R.fracs), prev = data.rounds[data.rounds.length - 1];
+  let best = false;
+  if (R.mode === 'bee') {
+    best = R.score > data.best.score; if (best) data.best.score = R.score;
+    data.rounds.push({ d: today(), s: R.score, r: R.right, t: total, b: a == null ? null : +a.toFixed(3) });
+    data.rounds = data.rounds.slice(-40); save();
+  }
+  const pct = Math.round((a || 0) * 100);
+  let trend = '';
+  if (R.mode === 'bee' && a != null && prev && prev.b != null) {
+    const diff = Math.round((prev.b - a) * 100);
+    trend = diff > 1 ? ' That is earlier than last round!' : diff < -1 ? ' Last round you buzzed a bit earlier.' : ' About the same as last round.';
+  }
+  const left = missedList().length, topics = [...new Set(R.missed.map(q => q.topic))];
+  $('sumBody').innerHTML = '<div class="topbar"><h2>' + (R.mode === 'bee' ? 'Round finished!' : 'Practice finished!') + '</h2><button class="btn" id="sHome">Home</button></div>'
+    + '<div class="panel" style="text-align:center">' + (best ? '<span class="badge">New best score!</span>' : '') + '<p class="bigscore">' + R.score + '</p><p>points</p></div>'
+    + '<div class="tiles"><div class="tile"><b>' + R.right + ' of ' + total + '</b>right answers</div><div class="tile"><b>' + Math.round(R.right / total * 100) + '%</b>accuracy</div><div class="tile"><b>' + (a == null ? 'None' : pct + '%') + '</b>average buzz point</div></div>'
+    + (a == null ? '' : '<div class="panel"><h3>When you buzzed</h3><div class="bbar"><div class="bar"><span class="seg" style="flex:1;border-radius:11px"><i style="transform:scaleX(' + a + ')"></i></span><span class="pin" style="left:' + (2 + a * 96) + '%">' + beeSvg + '</span></div><p>On average, you heard ' + pct + '% of the question.' + trend + '</p></div></div>')
+    + '<div class="panel"><h3>' + (topics.length ? 'Topics to practice' : 'A perfect round! No topics to practice.') + '</h3><div class="miss">' + topics.map(t => '<span>' + esc(t) + '</span>').join('') + '</div></div>'
+    + '<div class="actions">' + (left ? '<button class="btn go" id="sMiss">Practice missed (' + left + ')</button>' : '') + '<button class="btn dark" id="sBee">Play a Bee Round</button></div>';
+  show('summary'); if (R.right) { sfx.win(); confetti(); }
+  $('sHome').onclick = goHome;
+  if (left) $('sMiss').onclick = () => { prime(); startRound('missed'); };
+  $('sBee').onclick = () => { prime(); startRound('bee'); };
+  R = null;
+}
+
+/* ================= Lightning ================= */
+function startLightning() {
+  R = { mode: 'lightning', list: shuffle(pool()), i: 0, score: 0, streak: 0, seen: 0, missed: [] };
+  $('unit').textContent = 'right'; $('score').textContent = 0;
+  $('nextrow').hidden = true; $('zone').hidden = false; show('play');
+  countdown(60, (f, left) => { $('prog').style.transform = 'scaleX(' + f + ')'; $('num').textContent = Math.ceil(left) + ' sec'; }, endLightning);
+  $('num').textContent = '60 sec';
+  nextLight();
+}
+function nextLight() {
+  if (!R || R.mode !== 'lightning') return;
+  if (R.i >= R.list.length) R.list = shuffle(R.list), R.i = 0;
+  const q = R.list[R.i++], clue = q.clues[q.clues.length - 1].replace(/^For the point, (\w)/, (m, c) => c.toUpperCase());
+  const card = $('card'); card.className = 'card'; card.scrollTop = 0; card.style.setProperty('--cat', catColor(q.category));
+  card.innerHTML = '<span class="chip">' + esc(q.category) + '</span><p class="clue" style="font-size:clamp(26px,4.400vw,44px)">' + esc(clue) + '</p>';
+  $('zone').innerHTML = ''; phase = 'light';
+  drawChoices(q, (c, btn) => {
+    if (phase !== 'light') return;
+    phase = 'flash'; stopSpeech();
+    const right = c === q.answer; R.seen++;
+    record(q, right, null, true);
+    document.querySelectorAll('.choice').forEach(b => b.classList.add(b.textContent === q.answer ? 'right' : b === btn ? 'wrong' : 'dim'));
+    if (right) { R.score++; R.streak++; $('score').textContent = R.score; sfx.right(); if (R.streak % 5 === 0 || R.streak === 3) toast(R.streak + ' in a row!'); }
+    else { R.streak = 0; R.missed.push(q); sfx.bonk(); }
+    const r = R, go = () => { if (R !== r || phase !== 'flash') return; if ($('pause').classList.contains('on')) return setTimeout(go, 300); nextLight(); };
+    setTimeout(go, right ? 450 : 1500);
+  });
+  if (S.talk) speak(clue, null, null, Math.min(1.2, S.rate + .1));
+}
+function endLightning() {
+  stopSpeech(); phase = '';
+  const best = R.score > data.best.lightning; if (best) { data.best.lightning = R.score; save(); }
+  const topics = [...new Set(R.missed.map(q => q.topic))];
+  $('sumBody').innerHTML = '<div class="topbar"><h2>Time!</h2><button class="btn" id="sHome">Home</button></div>'
+    + '<div class="panel" style="text-align:center">' + (best ? '<span class="badge">New best!</span>' : '') + '<p class="bigscore">' + R.score + '</p><p>right out of ' + R.seen + ' · Best: ' + data.best.lightning + '</p></div>'
+    + (topics.length ? '<div class="panel"><h3>Topics to practice</h3><div class="miss">' + topics.map(t => '<span>' + esc(t) + '</span>').join('') + '</div></div>' : '')
+    + '<div class="actions"><button class="btn go" id="sAgain">Go again</button></div>';
+  show('summary'); if (R.score) { sfx.win(); confetti(); }
+  R = null; $('sHome').onclick = goHome; $('sAgain').onclick = () => { prime(); startLightning(); };
+}
+
+/* ================= Pause ================= */
+function pause() {
+  if (!R || !phase || $('pause').classList.contains('on')) return;
+  stopSpeech(); if (clock) clock.paused = true;
+  $('pause').classList.add('on');
+}
+$('pauseBtn').onclick = pause;
+$('resumeBtn').onclick = () => {
+  $('pause').classList.remove('on'); unlockAudio();
+  if (clock) clock.paused = false;
+  if (phase === 'reading') readClue(Q.clue);
+};
+$('quitBtn').onclick = goHome;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); stopSpeech(); } });
+
+/* ================= Study ================= */
+let C = null;
+function drawStudy() {
+  const p = pool(), cats = Object.keys(CATS).filter(c => p.some(q => q.category === c));
+  const b = (name, n, color) => '<button class="cat" data-c="' + esc(name) + '" style="--cat:' + color + '">' + esc(name) + '<small>' + n + (n === 1 ? ' card' : ' cards') + '</small></button>';
+  $('studyCats').innerHTML = cats.map(c => b(c, p.filter(q => q.category === c).length, catColor(c))).join('') + b('Everything', p.length, '#20160A');
+  document.querySelectorAll('#studyCats .cat').forEach(el => el.onclick = () => {
+    prime(); C = { list: shuffle(el.dataset.c === 'Everything' ? p : p.filter(q => q.category === el.dataset.c)), i: 0 };
+    show('cards'); drawCard(false);
+  });
+}
+function drawCard(open) {
+  stopSpeech(); C.open = open;
+  const q = C.list[C.i], el = $('scard'); el.style.setProperty('--cat', catColor(q.category)); if (!open) el.scrollTop = 0;
+  $('cardCount').textContent = 'Card ' + (C.i + 1) + ' of ' + C.list.length;
+  el.innerHTML = '<span class="chip">' + esc(q.category) + '</span>'
+    + (open ? '<p class="answer">' + esc(q.answer) + '</p><p class="fact"><b>Fun fact:</b> ' + esc(q.funFact) + '</p>' : '')
+    + q.clues.map(c => '<p class="clue">' + esc(c) + '</p>').join('');
+  if (open) el.scrollTop = 0;
+  $('cShow').textContent = open ? 'Hide the answer' : 'Show the answer';
+  $('cPrev').disabled = !C.i; $('cNext').disabled = C.i >= C.list.length - 1;
+}
+$('cShow').onclick = () => { drawCard(!C.open); if (C.open && S.talk) speak(C.list[C.i].answer + '.'); };
+$('scard').onclick = () => { if (!C.open) $('cShow').onclick(); };
+$('cPrev').onclick = () => { if (C.i) { C.i--; drawCard(false); } };
+$('cNext').onclick = () => { if (C.i < C.list.length - 1) { C.i++; drawCard(false); } };
+$('cardRead').onclick = () => {
+  const lines = C.list[C.i].clues.slice(); prime();
+  const go = () => { const l = lines.shift(); if (l) speak(l, null, go); };
+  if (S.talk) go();
+};
+$('cardBack').onclick = () => { stopSpeech(); show('study'); };
+
+/* ================= Progress ================= */
+function drawProgress() {
+  const seen = BANK.filter(q => data.q[q.id]), mastered = seen.filter(q => data.q[q.id].run >= 2).length;
+  const rounds = data.rounds.filter(r => r.b != null).slice(-8);
+  const cats = Object.keys(CATS).map(c => {
+    const s = seen.filter(q => q.category === c), n = s.reduce((a, q) => a + data.q[q.id].n, 0), ok = s.reduce((a, q) => a + data.q[q.id].ok, 0);
+    return '<div class="catrow" style="--cat:' + catColor(c) + '"><span>' + esc(c) + '</span><span class="b"><i style="width:' + (n ? ok / n * 100 : 0) + '%"></i></span><span>' + (n ? Math.round(ok / n * 100) + '% of ' + n : 'Not yet') + '</span></div>';
+  }).join('');
+  $('progBody').innerHTML = '<div class="tiles"><div class="tile"><b>' + mastered + ' of ' + BANK.length + '</b>questions mastered</div><div class="tile"><b>' + data.best.score + '</b>best Bee Round</div><div class="tile"><b>' + data.best.lightning + '</b>best Lightning</div><div class="tile"><b>' + data.best.streak + '</b>most right in a row</div></div>'
+    + '<div class="panel"><h3>Right answers by subject</h3>' + cats + '</div>'
+    + '<div class="panel"><h3>Are your buzzes getting earlier?</h3>' + (rounds.length
+      ? '<p style="margin-bottom:8px">Each dot is one Bee Round. Farther left means you buzzed sooner.</p>' + rounds.map(r => '<div class="hist"><span>' + (+r.d.slice(5, 7)) + '/' + (+r.d.slice(8)) + '</span><span class="b"><i style="left:' + r.b * 100 + '%"></i></span><span>' + Math.round(r.b * 100) + '%</span></div>').join('')
+      : '<p>Finish a Bee Round to see your first dot here.</p>') + '</div>'
+    + '<p style="margin:16px 4px;font-weight:600">A question is mastered when you get it right two times in a row.</p>';
+}
+
+/* ================= Settings ================= */
+function drawSettings() {
+  const sets = [...new Set(BANK.filter(q => !isExtra(q)).map(setName))], cats = [...new Set(BANK.map(q => q.category))], v = currentVoice();
+  const opt = (k, val, label, on) => '<button class="opt" data-k="' + k + '" data-v="' + esc(val) + '" aria-pressed="' + on + '">' + esc(label) + '</button>';
+  const yes = (k, name, small) => '<div class="row"><span class="lab">' + name + (small ? '<small>' + small + '</small>' : '') + '</span><div class="opts">' + opt(k, 1, 'On', S[k]) + opt(k, 0, 'Off', !S[k]) + '</div></div>';
+  $('setBody').innerHTML = '<div class="panel"><h3>Voice and sound</h3>' + yes('talk', 'Read questions out loud')
+    + '<div class="row"><label for="rate">Speed <span id="rateV">' + S.rate.toFixed(2) + '</span></label><input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="' + S.rate + '"></div>'
+    + '<div class="row"><label for="voice">Voice</label>' + (voices.length ? '<select id="voice">' + voices.map(x => '<option value="' + esc(x.voiceURI) + '"' + (x === v ? ' selected' : '') + '>' + esc(x.name + ' (' + x.lang + ')') + '</option>').join('') + '</select>' : '<span>The default voice</span>') + '<button class="opt" id="tryV">Try it</button></div>'
+    + yes('sfx', 'Buzzer and sound effects') + '</div>'
+    + '<div class="panel"><h3>Game</h3><div class="row"><span class="lab">Seconds to answer</span><div class="opts">' + [3, 5, 8, 12].map(n => opt('secs', n, n, S.secs === n)).join('') + '</div></div>'
+    + '<div class="row"><span class="lab">Questions in a round<small>A real round has 30</small></span><div class="opts">' + [10, 20, 30].map(n => opt('len', n, n, S.len === n)).join('') + '</div></div>'
+    + yes('neg', 'Lose 5 points for a wrong early buzz') + '</div>'
+    + '<div class="panel"><h3>Questions (<span id="poolN">' + pool().length + '</span> turned on)</h3>'
+    + '<div class="row"><span class="lab">Question sets</span><div class="opts">' + sets.map(s => opt('offSets', s, s, !S.offSets.includes(s))).join('') + '</div></div>'
+    + yes('extras', 'Extra questions', 'Common topics outside the study guide. Turn off for study guide only.')
+    + '<div class="row"><span class="lab">Subjects</span><div class="opts">' + cats.map(c => opt('offCats', c, c, !S.offCats.includes(c))).join('') + '</div></div></div>'
+    + '<div class="panel"><h3>Progress</h3><div class="row"><span class="lab">Erase all scores and history</span><button class="opt" id="reset">Reset progress</button></div></div>';
+  document.querySelectorAll('#setBody [data-k]').forEach(b => b.onclick = () => {
+    const k = b.dataset.k, val = b.dataset.v;
+    if (Array.isArray(S[k])) S[k] = S[k].includes(val) ? S[k].filter(x => x !== val) : S[k].concat(val);
+    else S[k] = typeof DEFAULTS[k] === 'boolean' ? val === '1' : +val;
+    const y = $('settings').scrollTop; save(); drawSettings(); $('settings').scrollTop = y;
+  });
+  $('rate').oninput = e => { S.rate = +e.target.value; $('rateV').textContent = S.rate.toFixed(2); save(); };
+  if ($('voice')) $('voice').onchange = e => { S.voice = e.target.value; save(); };
+  $('tryV').onclick = () => { prime(); speak('For the point, name this planet closest to the Sun.'); };
+  let sure = false;
+  $('reset').onclick = e => {
+    if (!sure) { sure = true; e.target.textContent = 'Tap again to erase'; return; }
+    data.q = {}; data.rounds = []; data.run = 0; data.best = { score: 0, lightning: 0, streak: 0 }; save(); e.target.textContent = 'Erased'; e.target.disabled = true;
+  };
+}
+
+/* ================= Fun ================= */
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); if (calm) { el.style.opacity = 1; el.style.transform = 'translate(-50%,-50%)'; setTimeout(() => el.style.opacity = 0, 1200); } }
+let bits = [], drawing = false;
+function confetti() {
+  if (calm) return;
+  const cv = $('confetti'), W = cv.width = innerWidth, H = cv.height = innerHeight, ctx = cv.getContext('2d');
+  const colors = ['#E3242B', '#4B35B5', '#1B62C9', '#23803F', '#FFFFFF', '#20160A'];
+  for (let i = 0; i < 90; i++) bits.push({ x: W / 2 + (Math.random() - .5) * W * .5, y: H * .45, vx: (Math.random() - .5) * 15, vy: -6 - Math.random() * 12, s: 8 + Math.random() * 9, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: colors[i % 6] });
+  bits = bits.slice(-200);
+  if (drawing) return; drawing = true;
+  (function frame() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    bits = bits.filter(b => b.y < cv.height + 20);
+    for (const b of bits) { b.vy += .42; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.a += b.va; ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.fillStyle = b.c; ctx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); ctx.restore(); }
+    if (bits.length) requestAnimationFrame(frame); else drawing = false;
+  })();
+}
+document.addEventListener('keydown', e => {
+  if ($('pause').classList.contains('on') || !$('play').classList.contains('on')) return;
+  if (e.code === 'Space' && (phase === 'reading' || phase === 'last')) { e.preventDefault(); buzz(); }
+  else if (/^[1-4]$/.test(e.key) && (phase === 'answer' || phase === 'light')) { const b = document.querySelectorAll('.choice')[e.key - 1]; if (b) b.click(); }
+});
+
+loadBank();
+if ('serviceWorker' in navigator && window.isSecureContext && !$('bank').textContent.trim()) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

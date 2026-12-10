@@ -14,6 +14,7 @@ A menu of our family's browser games. Open `index.html` (or the GitHub Pages lin
 | Pie Shop (improper fractions & mixed numbers) | `games/pie-shop/` |
 | Element Drop (periodic table merge game) | `games/element-drop/` |
 | Lab Sort (science sorting puzzle) | `games/lab-sort/` |
+| Science Bee Buzzer (buzz-in science quiz) | `games/science-bee/` |
 | Five Nights at Komarek (study quiz survival) | `games/meme-arcade/` |
 | Word Miner (spelling) | `games/word-miner/` |
 | Duck Name Generator | `games/duck-names/` |

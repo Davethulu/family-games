@@ -1,0 +1,13 @@
+{
+  "name": "Science Bee Buzzer",
+  "short_name": "Science Bee",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFC42E",
+  "theme_color": "#FFC42E",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -46,3 +46,7 @@ A private phone log of a kid's behavior incidents for the family's psychologist.
 - Kids: `journal/kids` in the database (a list of names) picks who the journal is for; without it, it follows the board's `settings/kids`. One kid hides every kid picker. Parents are just Dad and Mom. Never put names or incident details in this file.
 - Summary gives counts and patterns for a date range, Print / PDF, and Copy as text for emailing the psychologist.
 - `journal/?demo` runs on local test data (PIN set on first open).
+
+## Science Bee Buzzer (`games/science-bee/`)
+- Questions live in `questions.json`. After changing it or `index.html`, run `node build.js` in that folder: it checks the bank and rebuilds the standalone file. See the folder's `README.md` for the format.
+- A new study guide becomes a new `set` name. Study guides are inspiration, not the real questions: write original clues and cover nearby topics too. Add the guide's topics to `GUIDE` in `build.js` to check that each has 2 questions.

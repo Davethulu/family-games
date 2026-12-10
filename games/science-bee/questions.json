@@ -1,0 +1,4777 @@
+[
+  {
+    "id": "bio-respiratory-system-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Respiratory system",
+    "clues": [
+      "This body system has millions of tiny air sacs called alveoli.",
+      "Its main muscle, the diaphragm, pulls down to make room for air.",
+      "Air moves through its windpipe, which is also called the trachea.",
+      "For the point, name this body system that includes the lungs and lets you breathe."
+    ],
+    "answer": "Respiratory system",
+    "acceptable": [
+      "Respiratory system",
+      "Breathing system"
+    ],
+    "choices": [
+      "Respiratory system",
+      "Digestive system",
+      "Skeletal system",
+      "Nervous system"
+    ],
+    "funFact": "You breathe about 20,000 times every day, mostly without thinking about it.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-respiratory-system-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Respiratory system",
+    "clues": [
+      "Tiny hairs called cilia help sweep dust out of this body system.",
+      "Asthma and pneumonia are problems in this system.",
+      "It brings in oxygen and gets rid of carbon dioxide.",
+      "For the point, name this body system that uses your nose, windpipe, and lungs."
+    ],
+    "answer": "Respiratory system",
+    "acceptable": [
+      "Respiratory system",
+      "Breathing system"
+    ],
+    "choices": [
+      "Respiratory system",
+      "Circulatory system",
+      "Muscular system",
+      "Digestive system"
+    ],
+    "funFact": "A sneeze is this system's way of blasting out dust and germs.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-respiratory-system-03",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Respiratory system",
+    "clues": [
+      "The left one is a little smaller to leave room for the heart.",
+      "They are split into parts called lobes.",
+      "Your ribs protect them, and they feel spongy.",
+      "For the point, name these two organs that fill with air when you breathe in."
+    ],
+    "answer": "Lungs",
+    "acceptable": [
+      "Lungs",
+      "Lung"
+    ],
+    "choices": [
+      "Lungs",
+      "Kidneys",
+      "Stomach",
+      "Liver"
+    ],
+    "funFact": "Your right lung has three lobes, but your left lung has only two.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-yeast-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Yeast",
+    "clues": [
+      "Louis Pasteur showed that this living thing causes fermentation.",
+      "It is a fungus, but each one is just a single cell.",
+      "It eats sugar and gives off carbon dioxide gas.",
+      "For the point, name this tiny living thing that bakers add to make bread rise."
+    ],
+    "answer": "Yeast",
+    "acceptable": [
+      "Yeast",
+      "Yeasts"
+    ],
+    "choices": [
+      "Yeast",
+      "Mold",
+      "Algae",
+      "Mushroom"
+    ],
+    "funFact": "The little holes in a slice of bread were made by gas bubbles from yeast.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-yeast-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Yeast",
+    "clues": [
+      "Many of these cells make copies of themselves by budding.",
+      "You can buy it dried in packets and wake it up with warm water.",
+      "Its relatives include mushrooms and molds.",
+      "For the point, name this one-celled fungus that fills bread dough with gas bubbles."
+    ],
+    "answer": "Yeast",
+    "acceptable": [
+      "Yeast",
+      "Yeasts"
+    ],
+    "choices": [
+      "Yeast",
+      "Bacteria",
+      "Amoeba",
+      "Algae"
+    ],
+    "funFact": "One small packet of baker's yeast holds billions of living cells.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-e-coli-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "E. coli",
+    "clues": [
+      "This germ is named after a doctor named Theodor Escherich.",
+      "Scientists use it in labs because it grows and divides very fast.",
+      "Most kinds are harmless, but some can make you sick.",
+      "For the point, name this gut bacteria whose short name begins with just one letter."
+    ],
+    "answer": "E. coli",
+    "acceptable": [
+      "E. coli",
+      "Escherichia coli",
+      "E coli"
+    ],
+    "choices": [
+      "E. coli",
+      "Salmonella",
+      "Strep",
+      "Staph"
+    ],
+    "funFact": "In a good home, one E. coli cell can split into two in about 20 minutes.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-e-coli-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "E. coli",
+    "clues": [
+      "Scientists changed this germ so it could make insulin for people with diabetes.",
+      "Under a microscope, each one looks like a tiny rod.",
+      "Finding it in lake water can mean that animal waste got in.",
+      "For the point, name this bacteria that starts with E and normally lives in your intestines."
+    ],
+    "answer": "E. coli",
+    "acceptable": [
+      "E. coli",
+      "Escherichia coli",
+      "E coli"
+    ],
+    "choices": [
+      "E. coli",
+      "Salmonella",
+      "Plankton",
+      "Strep"
+    ],
+    "funFact": "Most E. coli are helpful, and some even make vitamin K for your body.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-flower-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Flower",
+    "clues": [
+      "Pollen is made in this plant part by the stamens.",
+      "Its middle part, called the pistil, catches pollen.",
+      "Its bright petals and sweet nectar attract bees.",
+      "For the point, name this colorful plant part that makes seeds."
+    ],
+    "answer": "Flower",
+    "acceptable": [
+      "Flower",
+      "Flowers",
+      "Blossom",
+      "Bloom"
+    ],
+    "choices": [
+      "Flower",
+      "Leaf",
+      "Root",
+      "Stem"
+    ],
+    "funFact": "Some flowers have patterns that bees can see but people can't.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-flower-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Flower",
+    "clues": [
+      "Plants called angiosperms are the only ones that grow this part.",
+      "Small green sepals protect it while it is still a bud.",
+      "After pollination, part of it can grow into a fruit.",
+      "For the point, name this plant part, such as a rose or a tulip."
+    ],
+    "answer": "Flower",
+    "acceptable": [
+      "Flower",
+      "Flowers",
+      "Blossom",
+      "Bloom"
+    ],
+    "choices": [
+      "Flower",
+      "Cone",
+      "Leaf",
+      "Root"
+    ],
+    "funFact": "Every apple you eat started out as a flower.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-albinism-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Albinism",
+    "clues": [
+      "People are born with this condition, and it lasts their whole lives.",
+      "It comes from genes passed down by both parents in most cases.",
+      "It can make eyes very sensitive to bright light.",
+      "For the point, name this condition where the body makes little or no melanin."
+    ],
+    "answer": "Albinism",
+    "acceptable": [
+      "Albinism"
+    ],
+    "choices": [
+      "Albinism",
+      "Color blindness",
+      "Asthma",
+      "Anemia"
+    ],
+    "funFact": "Melanin is the pigment that gives color to your skin, hair, and eyes.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-albinism-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Albinism",
+    "clues": [
+      "Animals can have this condition too, including rabbits, alligators, and snakes.",
+      "It can make it harder to see clearly.",
+      "People with it need to be extra careful about sunburn.",
+      "For the point, name this genetic condition that can cause very pale skin and white hair."
+    ],
+    "answer": "Albinism",
+    "acceptable": [
+      "Albinism"
+    ],
+    "choices": [
+      "Albinism",
+      "Arthritis",
+      "Color blindness",
+      "Diabetes"
+    ],
+    "funFact": "Dark sunglasses and hats help many people with albinism enjoy sunny days.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-coronaviruses-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Coronaviruses",
+    "clues": [
+      "One kind in this family caused an illness called SARS in the early 2000s.",
+      "Some kinds only give people a common cold.",
+      "Under a strong microscope, they look like balls covered with spikes.",
+      "For the point, name this family of viruses that includes the one that causes COVID-19."
+    ],
+    "answer": "Coronaviruses",
+    "acceptable": [
+      "Coronaviruses",
+      "Coronavirus"
+    ],
+    "choices": [
+      "Coronaviruses",
+      "Flu viruses",
+      "Rabies viruses",
+      "Chickenpox viruses"
+    ],
+    "funFact": "Washing your hands with soap breaks this kind of virus apart.",
+    "source": "study-guide"
+  },
+  {
+    "id": "bio-coronaviruses-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Coronaviruses",
+    "clues": [
+      "Many different viruses from this family are found in bats.",
+      "Their spikes help them latch on to cells in the body.",
+      "They mostly make people sick in the nose, throat, and lungs.",
+      "For the point, name this virus family named after the Latin word for crown."
+    ],
+    "answer": "Coronaviruses",
+    "acceptable": [
+      "Coronaviruses",
+      "Coronavirus"
+    ],
+    "choices": [
+      "Coronaviruses",
+      "Flu viruses",
+      "Measles viruses",
+      "Rabies viruses"
+    ],
+    "funFact": "Viruses are so small that you need an electron microscope to see them.",
+    "source": "study-guide"
+  },
+  {
+    "id": "astro-mercury-01",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Mercury",
+    "clues": [
+      "A spacecraft named MESSENGER circled this planet.",
+      "It has no moons and almost no air.",
+      "One year here lasts only 88 Earth days.",
+      "For the point, name this smallest planet, the closest one to the Sun."
+    ],
+    "answer": "Mercury",
+    "acceptable": [
+      "Mercury",
+      "Planet Mercury"
+    ],
+    "choices": [
+      "Mercury",
+      "Venus",
+      "Mars",
+      "Neptune"
+    ],
+    "funFact": "Mercury is only a little bigger than Earth's Moon.",
+    "source": "study-guide"
+  },
+  {
+    "id": "astro-mercury-02",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Mercury",
+    "clues": [
+      "This planet has a giant crater called the Caloris Basin.",
+      "Its days are hot enough to melt lead, but its nights are freezing.",
+      "It shares its name with the speedy messenger of the Roman gods.",
+      "For the point, name this rocky planet that circles the Sun faster than any other."
+    ],
+    "answer": "Mercury",
+    "acceptable": [
+      "Mercury",
+      "Planet Mercury"
+    ],
+    "choices": [
+      "Mercury",
+      "Mars",
+      "Venus",
+      "Uranus"
+    ],
+    "funFact": "Mercury zooms through space at about 29 miles every second.",
+    "source": "study-guide"
+  },
+  {
+    "id": "astro-eclipse-01",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Eclipse",
+    "clues": [
+      "This event can happen only during a new moon.",
+      "When it is total, you can see the Sun's glowing corona.",
+      "You need special glasses to watch it safely.",
+      "For the point, name this event when the Moon blocks the Sun's light."
+    ],
+    "answer": "Solar eclipse",
+    "acceptable": [
+      "Solar eclipse",
+      "Eclipse",
+      "Eclipse of the Sun"
+    ],
+    "choices": [
+      "Solar eclipse",
+      "Lunar eclipse",
+      "Meteor shower",
+      "Full moon"
+    ],
+    "funFact": "During a total solar eclipse, birds may stop singing because they think it is night.",
+    "source": "study-guide"
+  },
+  {
+    "id": "astro-eclipse-02",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Eclipse",
+    "clues": [
+      "This event can happen only during a full moon.",
+      "It is safe to watch without any special glasses.",
+      "The Moon may turn a reddish color while it happens.",
+      "For the point, name this event when Earth's shadow falls on the Moon."
+    ],
+    "answer": "Lunar eclipse",
+    "acceptable": [
+      "Lunar eclipse",
+      "Eclipse",
+      "Eclipse of the Moon"
+    ],
+    "choices": [
+      "Lunar eclipse",
+      "Solar eclipse",
+      "New moon",
+      "Meteor shower"
+    ],
+    "funFact": "The reddish Moon during this event is sometimes called a blood moon.",
+    "source": "study-guide"
+  },
+  {
+    "id": "astro-eclipse-03",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Eclipse",
+    "clues": [
+      "The darkest part of the shadow in this event is called the umbra.",
+      "In some old stories, a dragon was eating the Sun when this happened.",
+      "The two main kinds are solar and lunar.",
+      "For the point, name this event when one space object moves into another's shadow."
+    ],
+    "answer": "Eclipse",
+    "acceptable": [
+      "Eclipse",
+      "Solar eclipse",
+      "Lunar eclipse"
+    ],
+    "choices": [
+      "Eclipse",
+      "Equinox",
+      "Aurora",
+      "Comet"
+    ],
+    "funFact": "The Moon looks just big enough to cover the Sun because the Sun is so much farther away.",
+    "source": "study-guide"
+  },
+  {
+    "id": "astro-taurus-01",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Taurus",
+    "clues": [
+      "This constellation holds a star cluster called the Seven Sisters.",
+      "Its brightest star is a reddish one named Aldebaran.",
+      "It is close to Orion in the night sky.",
+      "For the point, name this constellation shaped like a bull."
+    ],
+    "answer": "Taurus",
+    "acceptable": [
+      "Taurus",
+      "The Bull"
+    ],
+    "choices": [
+      "Taurus",
+      "Leo",
+      "Scorpius",
+      "Pisces"
+    ],
+    "funFact": "Aldebaran is a giant star, about 45 times as wide as our Sun.",
+    "source": "study-guide"
+  },
+  {
+    "id": "astro-taurus-02",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Taurus",
+    "clues": [
+      "The Crab Nebula is found in this constellation.",
+      "A V-shaped group of stars called the Hyades makes its face.",
+      "The stars show only the front half of the animal.",
+      "For the point, name this zodiac constellation with the horns of a bull."
+    ],
+    "answer": "Taurus",
+    "acceptable": [
+      "Taurus",
+      "The Bull"
+    ],
+    "choices": [
+      "Taurus",
+      "Aquarius",
+      "Cancer",
+      "Gemini"
+    ],
+    "funFact": "Taurus is one of the oldest constellations that people have named.",
+    "source": "study-guide"
+  },
+  {
+    "id": "astro-nebula-01",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Nebula",
+    "clues": [
+      "One of these is nicknamed the Horsehead because of its shape.",
+      "Many of them glow in space telescope photos.",
+      "New stars can be born inside one.",
+      "For the point, name this giant cloud of gas and dust in space."
+    ],
+    "answer": "Nebula",
+    "acceptable": [
+      "Nebula",
+      "Nebulae",
+      "Nebulas"
+    ],
+    "choices": [
+      "Nebula",
+      "Comet",
+      "Asteroid",
+      "Black hole"
+    ],
+    "funFact": "Our own Sun was born in a nebula about four and a half billion years ago.",
+    "source": "study-guide"
+  },
+  {
+    "id": "astro-nebula-02",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Nebula",
+    "clues": [
+      "The Pillars of Creation are part of one named the Eagle.",
+      "The one named the Crab was left behind by an exploding star.",
+      "This word comes from Latin and means mist or cloud.",
+      "For the point, name this kind of space cloud where stars can form."
+    ],
+    "answer": "Nebula",
+    "acceptable": [
+      "Nebula",
+      "Nebulae",
+      "Nebulas"
+    ],
+    "choices": [
+      "Nebula",
+      "Galaxy",
+      "Asteroid",
+      "Moon"
+    ],
+    "funFact": "You can see the Orion Nebula without a telescope if the sky is dark.",
+    "source": "study-guide"
+  },
+  {
+    "id": "chem-rubber-01",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Rubber",
+    "clues": [
+      "Charles Goodyear made this material stronger by heating it with sulfur.",
+      "It can be made from a milky tree juice called latex.",
+      "It is waterproof, so it works well for rain boots.",
+      "For the point, name this stretchy material used to make car tires."
+    ],
+    "answer": "Rubber",
+    "acceptable": [
+      "Rubber",
+      "Latex rubber",
+      "Natural rubber"
+    ],
+    "choices": [
+      "Rubber",
+      "Plastic",
+      "Leather",
+      "Cotton"
+    ],
+    "funFact": "Workers collect latex by making a small cut in the bark of a rubber tree.",
+    "source": "study-guide"
+  },
+  {
+    "id": "chem-rubber-02",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Rubber",
+    "clues": [
+      "Long ago, people in Mexico used this material to make balls for games.",
+      "One kind grows in trees, and another is made from oil.",
+      "It got its English name because it could erase pencil marks.",
+      "For the point, name this bouncy material used for balloons and tires."
+    ],
+    "answer": "Rubber",
+    "acceptable": [
+      "Rubber",
+      "Latex rubber"
+    ],
+    "choices": [
+      "Rubber",
+      "Glass",
+      "Wax",
+      "Leather"
+    ],
+    "funFact": "About half the rubber in the world is made by people instead of trees.",
+    "source": "study-guide"
+  },
+  {
+    "id": "chem-nickel-01",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Nickel",
+    "clues": [
+      "Old-time miners thought a tricky spirit lived in this metal's ore.",
+      "It is one of the few metals that a magnet can pull.",
+      "It is silvery white with a tiny hint of gold.",
+      "For the point, name this metal that shares its name with a five-cent coin."
+    ],
+    "answer": "Nickel",
+    "acceptable": [
+      "Nickel"
+    ],
+    "choices": [
+      "Nickel",
+      "Copper",
+      "Zinc",
+      "Silver"
+    ],
+    "funFact": "A United States nickel is really made mostly of copper.",
+    "source": "study-guide"
+  },
+  {
+    "id": "chem-nickel-02",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Nickel",
+    "clues": [
+      "Many meteorites are made of iron mixed with this metal.",
+      "It is added to many kinds of stainless steel.",
+      "It resists rust, so people use it to coat other metals.",
+      "For the point, name this metal with the symbol Ni and atomic number 28."
+    ],
+    "answer": "Nickel",
+    "acceptable": [
+      "Nickel"
+    ],
+    "choices": [
+      "Nickel",
+      "Lead",
+      "Tin",
+      "Gold"
+    ],
+    "funFact": "Scientists think Earth's core is made mostly of iron and nickel.",
+    "source": "study-guide"
+  },
+  {
+    "id": "chem-magnesium-01",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Magnesium",
+    "clues": [
+      "Plants need this element to make the green stuff in their leaves.",
+      "It burns with a blinding white light in some fireworks.",
+      "It is a strong metal, but it is very light.",
+      "For the point, name this metal with the symbol Mg and atomic number 12."
+    ],
+    "answer": "Magnesium",
+    "acceptable": [
+      "Magnesium"
+    ],
+    "choices": [
+      "Magnesium",
+      "Aluminum",
+      "Zinc",
+      "Titanium"
+    ],
+    "funFact": "Old cameras used burning magnesium to make a bright flash.",
+    "source": "study-guide"
+  },
+  {
+    "id": "chem-magnesium-02",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Magnesium",
+    "clues": [
+      "Epsom salt, which people add to baths, has this element in it.",
+      "Your muscles and nerves need a little of it to work.",
+      "You can get it by eating nuts, beans, and spinach.",
+      "For the point, name this element that comes right after sodium on the periodic table."
+    ],
+    "answer": "Magnesium",
+    "acceptable": [
+      "Magnesium"
+    ],
+    "choices": [
+      "Magnesium",
+      "Calcium",
+      "Potassium",
+      "Iron"
+    ],
+    "funFact": "There is a lot of magnesium in seawater, and people collect it from there.",
+    "source": "study-guide"
+  },
+  {
+    "id": "chem-acid-01",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Acid",
+    "clues": [
+      "This kind of chemical gives away hydrogen ions in water.",
+      "Your stomach makes a strong one to help break down food.",
+      "It turns blue litmus paper red.",
+      "For the point, name this kind of chemical that makes lemons taste sour."
+    ],
+    "answer": "Acid",
+    "acceptable": [
+      "Acid",
+      "Acids"
+    ],
+    "choices": [
+      "Acid",
+      "Base",
+      "Sugar",
+      "Salt"
+    ],
+    "funFact": "Never taste things to see if they are acids. Scientists use pH paper instead.",
+    "source": "study-guide"
+  },
+  {
+    "id": "chem-acid-02",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Acid",
+    "clues": [
+      "Most car batteries have a strong one of these inside.",
+      "Its pH number is lower than 7.",
+      "When vinegar, a weak one, meets baking soda, it fizzes.",
+      "For the point, name this kind of chemical that is the opposite of a base."
+    ],
+    "answer": "Acid",
+    "acceptable": [
+      "Acid",
+      "Acids"
+    ],
+    "choices": [
+      "Acid",
+      "Salt",
+      "Metal",
+      "Oil"
+    ],
+    "funFact": "Some ants can squirt an acid to protect themselves.",
+    "source": "study-guide"
+  },
+  {
+    "id": "chem-caffeine-01",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Caffeine",
+    "clues": [
+      "Some plants make this chemical to keep bugs from eating them.",
+      "It blocks a signal that tells your brain you are sleepy.",
+      "It is found in tea leaves and cacao beans.",
+      "For the point, name this chemical in coffee that makes people feel more awake."
+    ],
+    "answer": "Caffeine",
+    "acceptable": [
+      "Caffeine"
+    ],
+    "choices": [
+      "Caffeine",
+      "Vitamin C",
+      "Sugar",
+      "Calcium"
+    ],
+    "funFact": "Coffee beans are really the seeds inside a small red fruit.",
+    "source": "study-guide"
+  },
+  {
+    "id": "chem-caffeine-02",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Caffeine",
+    "clues": [
+      "This natural stimulant speeds up the central nervous system.",
+      "Too much of it can make your heart race and your hands shake.",
+      "Chocolate has a little of it, and many sodas do too.",
+      "For the point, name this wake-up chemical found in coffee, tea, and energy drinks."
+    ],
+    "answer": "Caffeine",
+    "acceptable": [
+      "Caffeine"
+    ],
+    "choices": [
+      "Caffeine",
+      "Melatonin",
+      "Protein",
+      "Sugar"
+    ],
+    "funFact": "Decaf coffee still has a tiny bit of caffeine in it.",
+    "source": "study-guide"
+  },
+  {
+    "id": "eng-geothermal-energy-01",
+    "set": "White Set",
+    "category": "Engineering",
+    "topic": "Geothermal energy",
+    "clues": [
+      "Iceland uses this energy to heat most of its homes.",
+      "Geysers like Old Faithful are powered by the same kind of heat.",
+      "Power plants drill deep wells to reach its hot water and steam.",
+      "For the point, name this energy that comes from heat inside the Earth."
+    ],
+    "answer": "Geothermal energy",
+    "acceptable": [
+      "Geothermal energy",
+      "Geothermal",
+      "Geothermal power",
+      "Geothermal heat"
+    ],
+    "choices": [
+      "Geothermal energy",
+      "Solar energy",
+      "Wind energy",
+      "Hydropower"
+    ],
+    "funFact": "Earth's center is about as hot as the surface of the Sun.",
+    "source": "study-guide"
+  },
+  {
+    "id": "eng-geothermal-energy-02",
+    "set": "White Set",
+    "category": "Engineering",
+    "topic": "Geothermal energy",
+    "clues": [
+      "This energy works day and night, even with no wind or sunshine.",
+      "It is easiest to use near volcanoes and hot springs.",
+      "California has a big group of power plants that use it.",
+      "For the point, name this renewable energy whose name means Earth heat."
+    ],
+    "answer": "Geothermal energy",
+    "acceptable": [
+      "Geothermal energy",
+      "Geothermal",
+      "Geothermal power",
+      "Geothermal heat"
+    ],
+    "choices": [
+      "Geothermal energy",
+      "Solar energy",
+      "Nuclear energy",
+      "Tidal energy"
+    ],
+    "funFact": "In Japan, wild snow monkeys warm up in pools heated by the Earth.",
+    "source": "study-guide"
+  },
+  {
+    "id": "eng-centrifuge-01",
+    "set": "White Set",
+    "category": "Engineering",
+    "topic": "Centrifuge",
+    "clues": [
+      "Medical labs use this machine to separate blood into layers.",
+      "Astronauts ride in a giant one to practice feeling strong forces.",
+      "The densest parts of a mixture end up at the bottom of its tubes.",
+      "For the point, name this machine that spins mixtures very fast to separate them."
+    ],
+    "answer": "Centrifuge",
+    "acceptable": [
+      "Centrifuge"
+    ],
+    "choices": [
+      "Centrifuge",
+      "Microscope",
+      "Incubator",
+      "Generator"
+    ],
+    "funFact": "Some lab centrifuges spin more than 1,000 times every second.",
+    "source": "study-guide"
+  },
+  {
+    "id": "eng-centrifuge-02",
+    "set": "White Set",
+    "category": "Engineering",
+    "topic": "Centrifuge",
+    "clues": [
+      "Dairies can use this machine to separate cream from milk.",
+      "Scientists balance the tubes inside it before they turn it on.",
+      "A salad spinner works a lot like this machine.",
+      "For the point, name this lab machine that whirls around to separate things by density."
+    ],
+    "answer": "Centrifuge",
+    "acceptable": [
+      "Centrifuge"
+    ],
+    "choices": [
+      "Centrifuge",
+      "Thermometer",
+      "Blender",
+      "Microscope"
+    ],
+    "funFact": "A spinning washing machine works in a similar way to fling water out of clothes.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-limestone-01",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Limestone",
+    "clues": [
+      "Many big caves form when water slowly dissolves this rock.",
+      "Most of the blocks in Egypt's Great Pyramid are made of it.",
+      "A drop of vinegar can make it fizz.",
+      "For the point, name this rock made mostly of crushed seashells and sea skeletons."
+    ],
+    "answer": "Limestone",
+    "acceptable": [
+      "Limestone"
+    ],
+    "choices": [
+      "Limestone",
+      "Granite",
+      "Basalt",
+      "Slate"
+    ],
+    "funFact": "You can find limestone on mountaintops that used to be under the sea.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-limestone-02",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Limestone",
+    "clues": [
+      "With enough heat and pressure, this rock turns into marble.",
+      "It is made mostly of a mineral called calcite.",
+      "Chalk is a soft, white kind of this rock.",
+      "For the point, name this sedimentary rock with a green fruit hidden in its name."
+    ],
+    "answer": "Limestone",
+    "acceptable": [
+      "Limestone"
+    ],
+    "choices": [
+      "Limestone",
+      "Granite",
+      "Sandstone",
+      "Pumice"
+    ],
+    "funFact": "The Empire State Building is covered in limestone from Indiana.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-river-delta-01",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "River delta",
+    "clues": [
+      "The Mississippi River built a large one of these in Louisiana.",
+      "It is made of mud and sand dropped by slowing water.",
+      "Its rich soil is often great for farming.",
+      "For the point, name this fan-shaped land where a river meets the sea."
+    ],
+    "answer": "River delta",
+    "acceptable": [
+      "River delta",
+      "Delta"
+    ],
+    "choices": [
+      "River delta",
+      "Mountain pass",
+      "Sand dune",
+      "Canyon"
+    ],
+    "funFact": "Parts of the Mississippi River Delta look like a bird's foot from above.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-river-delta-02",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "River delta",
+    "clues": [
+      "This landform gets its name from a Greek letter shaped like a triangle.",
+      "The Nile River has a famous one in Egypt.",
+      "The water here often splits into many small streams.",
+      "For the point, name this flat land that builds up at the mouth of a river."
+    ],
+    "answer": "River delta",
+    "acceptable": [
+      "River delta",
+      "Delta"
+    ],
+    "choices": [
+      "River delta",
+      "Waterfall",
+      "Plateau",
+      "Canyon"
+    ],
+    "funFact": "The Okavango Delta in Africa empties into a desert instead of an ocean.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-weather-front-01",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Weather front",
+    "clues": [
+      "On a weather map, one kind is a blue line with triangles.",
+      "Another kind is a red line with half circles.",
+      "Clouds and storms often form along it.",
+      "For the point, name this boundary where warm air and cold air meet."
+    ],
+    "answer": "Weather front",
+    "acceptable": [
+      "Weather front",
+      "Front",
+      "Cold front",
+      "Warm front"
+    ],
+    "choices": [
+      "Weather front",
+      "Jet stream",
+      "Heat wave",
+      "Trade winds"
+    ],
+    "funFact": "The triangles on a weather map point the way the cold air is moving.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-weather-front-02",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Weather front",
+    "clues": [
+      "Scientists in Norway named this after the lines where armies meet in war.",
+      "Here, lighter air gets pushed up over heavier air.",
+      "When a cold one passes by, the temperature can drop fast.",
+      "For the point, name this line between two different air masses."
+    ],
+    "answer": "Weather front",
+    "acceptable": [
+      "Weather front",
+      "Front",
+      "Cold front",
+      "Warm front"
+    ],
+    "choices": [
+      "Weather front",
+      "Water cycle",
+      "Jet stream",
+      "Sea breeze"
+    ],
+    "funFact": "Warm air rises over cold air because warm air is less dense.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-beach-01",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Beach",
+    "clues": [
+      "Some of these in Hawaii are black because they are made of lava bits.",
+      "Waves can build it up or wash it away.",
+      "Sea turtles crawl onto it to lay their eggs.",
+      "For the point, name this strip of sand or pebbles at the edge of an ocean."
+    ],
+    "answer": "Beach",
+    "acceptable": [
+      "Beach",
+      "Seashore",
+      "Shore"
+    ],
+    "choices": [
+      "Beach",
+      "Desert",
+      "Swamp",
+      "Prairie"
+    ],
+    "funFact": "Some white sand beaches are made partly of parrotfish poop!",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-beach-02",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Beach",
+    "clues": [
+      "Grassy dunes behind this place help protect the land from storms.",
+      "Wind and water move this landform around all year long.",
+      "High tide covers part of it and leaves shells behind.",
+      "For the point, name this gently sloping land by the water where people build sandcastles."
+    ],
+    "answer": "Beach",
+    "acceptable": [
+      "Beach",
+      "Seashore",
+      "Shore"
+    ],
+    "choices": [
+      "Beach",
+      "Canyon",
+      "Marsh",
+      "Plateau"
+    ],
+    "funFact": "Most beach sand is tiny bits of rock that rivers carried to the sea.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-iceberg-01",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Iceberg",
+    "clues": [
+      "Scientists call it calving when one of these breaks away.",
+      "It floats because ice is less dense than water.",
+      "About nine tenths of it is hidden underwater.",
+      "For the point, name this huge floating piece of ice, like the one that sank the Titanic."
+    ],
+    "answer": "Iceberg",
+    "acceptable": [
+      "Iceberg",
+      "Icebergs"
+    ],
+    "choices": [
+      "Iceberg",
+      "Glacier",
+      "Snowdrift",
+      "Ice cap"
+    ],
+    "funFact": "Most icebergs in the North Atlantic come from Greenland.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-iceberg-02",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Iceberg",
+    "clues": [
+      "Scientists give the biggest ones names made of letters and numbers.",
+      "Smaller ones can be called growlers.",
+      "They are made of fresh water, even in the salty sea.",
+      "For the point, name this big chunk of ice that broke off a glacier and floats away."
+    ],
+    "answer": "Iceberg",
+    "acceptable": [
+      "Iceberg",
+      "Icebergs"
+    ],
+    "choices": [
+      "Iceberg",
+      "Avalanche",
+      "Hailstone",
+      "Glacier"
+    ],
+    "funFact": "The largest icebergs can be bigger than some whole states.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-ocean-current-01",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Ocean current",
+    "clues": [
+      "Wind, temperature, and salt all help cause this.",
+      "Sea turtles can ride along in it on long trips.",
+      "It carries warm or cold water around the world.",
+      "For the point, name this steady movement of seawater, like a river in the ocean."
+    ],
+    "answer": "Ocean current",
+    "acceptable": [
+      "Ocean current",
+      "Current",
+      "Sea current"
+    ],
+    "choices": [
+      "Ocean current",
+      "Tide",
+      "Tsunami",
+      "Whirlpool"
+    ],
+    "funFact": "Deep, slow currents can take about 1,000 years to go around the world.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-ocean-current-02",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Ocean current",
+    "clues": [
+      "The strongest one of these circles all the way around Antarctica.",
+      "A lost load of rubber ducks once floated far away because of these.",
+      "It can make the weather on nearby land warmer or colder.",
+      "For the point, name this steady flow of water in the sea, such as the Gulf Stream."
+    ],
+    "answer": "Ocean current",
+    "acceptable": [
+      "Ocean current",
+      "Current",
+      "Sea current"
+    ],
+    "choices": [
+      "Ocean current",
+      "Tide",
+      "Sea breeze",
+      "Tsunami"
+    ],
+    "funFact": "Those bath toys fell off a ship in 1992 and helped scientists study the ocean.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-ozone-01",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Ozone",
+    "clues": [
+      "This gas has a sharp smell that you may notice after lightning.",
+      "Each of its molecules has three oxygen atoms.",
+      "A layer of it high in the sky protects living things.",
+      "For the point, name this gas that blocks most of the Sun's harmful ultraviolet rays."
+    ],
+    "answer": "Ozone",
+    "acceptable": [
+      "Ozone",
+      "O3",
+      "Ozone layer"
+    ],
+    "choices": [
+      "Ozone",
+      "Nitrogen",
+      "Helium",
+      "Carbon dioxide"
+    ],
+    "funFact": "The oxygen you breathe has two atoms. Ozone has one more.",
+    "source": "study-guide"
+  },
+  {
+    "id": "earth-ozone-02",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Ozone",
+    "clues": [
+      "Near the ground, this gas is part of smog and can hurt your lungs.",
+      "Scientists found a hole in a layer of it over Antarctica.",
+      "Its chemical formula is O₃.",
+      "For the point, name this gas that forms a shield in the stratosphere."
+    ],
+    "answer": "Ozone",
+    "acceptable": [
+      "Ozone",
+      "O3",
+      "Ozone layer"
+    ],
+    "choices": [
+      "Ozone",
+      "Methane",
+      "Hydrogen",
+      "Argon"
+    ],
+    "funFact": "The hole in this layer is slowly healing because people stopped using harmful chemicals.",
+    "source": "study-guide"
+  },
+  {
+    "id": "math-probability-01",
+    "set": "White Set",
+    "category": "Math",
+    "topic": "Probability",
+    "clues": [
+      "Blaise Pascal helped invent this kind of math by studying games of chance.",
+      "It can be written as a number from 0 to 1.",
+      "For a coin landing on heads, it is one half.",
+      "For the point, name this math word for how likely something is to happen."
+    ],
+    "answer": "Probability",
+    "acceptable": [
+      "Probability",
+      "Chance"
+    ],
+    "choices": [
+      "Probability",
+      "Perimeter",
+      "Average",
+      "Symmetry"
+    ],
+    "funFact": "The chance of flipping five heads in a row is only 1 out of 32.",
+    "source": "study-guide"
+  },
+  {
+    "id": "math-probability-02",
+    "set": "White Set",
+    "category": "Math",
+    "topic": "Probability",
+    "clues": [
+      "When this is zero, something is impossible.",
+      "For rolling a three on one die, it is one out of six.",
+      "Weather reporters use it when they talk about a chance of rain.",
+      "For the point, name this measure of chance that goes from 0 percent to 100 percent."
+    ],
+    "answer": "Probability",
+    "acceptable": [
+      "Probability",
+      "Chance"
+    ],
+    "choices": [
+      "Probability",
+      "Area",
+      "Volume",
+      "Average"
+    ],
+    "funFact": "When you roll two dice, the total that comes up most often is 7.",
+    "source": "study-guide"
+  },
+  {
+    "id": "math-mobius-strip-01",
+    "set": "White Set",
+    "category": "Math",
+    "topic": "Möbius strip",
+    "clues": [
+      "The artist M. C. Escher drew ants walking around this shape.",
+      "If you cut it down the middle, you get one long loop.",
+      "To make it, give a strip of paper a half twist and tape the ends.",
+      "For the point, name this twisted loop that has only one side."
+    ],
+    "answer": "Möbius strip",
+    "acceptable": [
+      "Möbius strip",
+      "Mobius strip",
+      "Mobius band",
+      "Möbius band"
+    ],
+    "choices": [
+      "Möbius strip",
+      "Cylinder",
+      "Cone",
+      "Spiral"
+    ],
+    "funFact": "Try it with paper and tape, and draw a line down the middle until you get back to the start.",
+    "source": "study-guide"
+  },
+  {
+    "id": "math-mobius-strip-02",
+    "set": "White Set",
+    "category": "Math",
+    "topic": "Möbius strip",
+    "clues": [
+      "This shape is named after a German math expert from the 1800s.",
+      "An ant could walk over all of it without crossing an edge.",
+      "Some conveyor belts have used this shape so they wear out evenly.",
+      "For the point, name this loop with one half twist, one side, and one edge."
+    ],
+    "answer": "Möbius strip",
+    "acceptable": [
+      "Möbius strip",
+      "Mobius strip",
+      "Mobius band",
+      "Möbius band"
+    ],
+    "choices": [
+      "Möbius strip",
+      "Cube",
+      "Cylinder",
+      "Hexagon"
+    ],
+    "funFact": "The recycling symbol looks like this twisted loop.",
+    "source": "study-guide"
+  },
+  {
+    "id": "math-graph-01",
+    "set": "White Set",
+    "category": "Math",
+    "topic": "Graph",
+    "clues": [
+      "René Descartes helped invent the grid that this is drawn on.",
+      "Its points are named by pairs of numbers, such as (3, 2).",
+      "It has an x-axis and a y-axis.",
+      "For the point, name this drawing that shows the solutions of an equation."
+    ],
+    "answer": "Graph",
+    "acceptable": [
+      "Graph",
+      "Graphs"
+    ],
+    "choices": [
+      "Graph",
+      "Fraction",
+      "Formula",
+      "Polygon"
+    ],
+    "funFact": "One story says Descartes got the idea by watching a fly on his ceiling.",
+    "source": "study-guide"
+  },
+  {
+    "id": "math-graph-02",
+    "set": "White Set",
+    "category": "Math",
+    "topic": "Graph",
+    "clues": [
+      "The steepness of a line on one of these is called its slope.",
+      "The point in the middle, at zero and zero, is called the origin.",
+      "The bar and line kinds help people compare data.",
+      "For the point, name this math picture that can be drawn on a coordinate plane."
+    ],
+    "answer": "Graph",
+    "acceptable": [
+      "Graph",
+      "Graphs"
+    ],
+    "choices": [
+      "Graph",
+      "Angle",
+      "Fraction",
+      "Decimal"
+    ],
+    "funFact": "On a graph, the x number tells you how far to go sideways before you go up or down.",
+    "source": "study-guide"
+  },
+  {
+    "id": "phys-nuclear-fission-01",
+    "set": "White Set",
+    "category": "Physics",
+    "topic": "Nuclear fission",
+    "clues": [
+      "Lise Meitner helped explain this process in 1939.",
+      "It is often done with a metal called uranium.",
+      "One of these can set off many more in a chain reaction.",
+      "For the point, name this process where the center of an atom splits apart."
+    ],
+    "answer": "Nuclear fission",
+    "acceptable": [
+      "Nuclear fission",
+      "Fission"
+    ],
+    "choices": [
+      "Nuclear fission",
+      "Nuclear fusion",
+      "Combustion",
+      "Magnetism"
+    ],
+    "funFact": "One small uranium pellet can give as much energy as about a ton of coal.",
+    "source": "study-guide"
+  },
+  {
+    "id": "phys-nuclear-fission-02",
+    "set": "White Set",
+    "category": "Physics",
+    "topic": "Nuclear fission",
+    "clues": [
+      "Tiny particles called neutrons can start this process.",
+      "Enrico Fermi's team controlled it in Chicago in 1942.",
+      "Some power plants use its heat to make steam.",
+      "For the point, name this splitting of a nucleus, the opposite of nuclear fusion."
+    ],
+    "answer": "Nuclear fission",
+    "acceptable": [
+      "Nuclear fission",
+      "Fission"
+    ],
+    "choices": [
+      "Nuclear fission",
+      "Evaporation",
+      "Combustion",
+      "Magnetism"
+    ],
+    "funFact": "The first nuclear reactor was built under the stands of a football field.",
+    "source": "study-guide"
+  },
+  {
+    "id": "phys-inertia-01",
+    "set": "White Set",
+    "category": "Physics",
+    "topic": "Inertia",
+    "clues": [
+      "Newton's first law of motion is also called the law of this.",
+      "Objects with more mass have more of it.",
+      "It is why you lean forward when a car stops quickly.",
+      "For the point, name this tendency of an object to keep doing what it is already doing."
+    ],
+    "answer": "Inertia",
+    "acceptable": [
+      "Inertia"
+    ],
+    "choices": [
+      "Inertia",
+      "Gravity",
+      "Friction",
+      "Magnetism"
+    ],
+    "funFact": "With almost nothing to slow them down, space probes can coast for years.",
+    "source": "study-guide"
+  },
+  {
+    "id": "phys-inertia-02",
+    "set": "White Set",
+    "category": "Physics",
+    "topic": "Inertia",
+    "clues": [
+      "Galileo rolled balls on ramps and helped discover this idea.",
+      "It lets you yank a cloth from under dishes without moving them.",
+      "Seat belts protect you from the effects of it.",
+      "For the point, name this property that makes objects resist changes in motion."
+    ],
+    "answer": "Inertia",
+    "acceptable": [
+      "Inertia"
+    ],
+    "choices": [
+      "Inertia",
+      "Friction",
+      "Buoyancy",
+      "Gravity"
+    ],
+    "funFact": "A bowling ball is harder to start and harder to stop than a beach ball.",
+    "source": "study-guide"
+  },
+  {
+    "id": "phys-circuit-01",
+    "set": "White Set",
+    "category": "Physics",
+    "topic": "Circuit",
+    "clues": [
+      "One with several branches is called parallel.",
+      "A fuse will break it on purpose if it gets too hot.",
+      "A switch can open it or close it.",
+      "For the point, name this complete loop that electricity flows around."
+    ],
+    "answer": "Circuit",
+    "acceptable": [
+      "Circuit",
+      "Electric circuit",
+      "Electrical circuit"
+    ],
+    "choices": [
+      "Circuit",
+      "Battery",
+      "Magnet",
+      "Motor"
+    ],
+    "funFact": "Copper wire is used in many circuits because electricity moves through it easily.",
+    "source": "further-study"
+  },
+  {
+    "id": "phys-circuit-02",
+    "set": "White Set",
+    "category": "Physics",
+    "topic": "Circuit",
+    "clues": [
+      "In the series kind, one burned-out bulb turns off all the others.",
+      "Tiny ones are packed onto the chips inside computers.",
+      "It needs a power source, such as a battery.",
+      "For the point, name this closed path for electric current."
+    ],
+    "answer": "Circuit",
+    "acceptable": [
+      "Circuit",
+      "Electric circuit",
+      "Electrical circuit"
+    ],
+    "choices": [
+      "Circuit",
+      "Antenna",
+      "Magnet",
+      "Generator"
+    ],
+    "funFact": "A computer chip the size of a fingernail can hold billions of tiny switches.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-photosynthesis-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Photosynthesis",
+    "clues": [
+      "This process happens in tiny cell parts called chloroplasts.",
+      "It uses carbon dioxide and water.",
+      "It gives off the oxygen that we breathe.",
+      "For the point, name this process plants use to make food from sunlight."
+    ],
+    "answer": "Photosynthesis",
+    "acceptable": [
+      "Photosynthesis"
+    ],
+    "choices": [
+      "Photosynthesis",
+      "Digestion",
+      "Pollination",
+      "Fermentation"
+    ],
+    "funFact": "About half of the oxygen made on Earth comes from the ocean.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-photosynthesis-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Photosynthesis",
+    "clues": [
+      "Algae and some bacteria can do this, not just plants.",
+      "It makes a sugar called glucose.",
+      "A green pigment called chlorophyll catches the light for it.",
+      "For the point, name this food-making process that happens in green leaves."
+    ],
+    "answer": "Photosynthesis",
+    "acceptable": [
+      "Photosynthesis"
+    ],
+    "choices": [
+      "Photosynthesis",
+      "Pollination",
+      "Hibernation",
+      "Metamorphosis"
+    ],
+    "funFact": "Leaves look green because chlorophyll reflects green light.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-ceratopsia-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Ceratopsia",
+    "clues": [
+      "The name of this dinosaur group means horned faces.",
+      "Its members had a beak a bit like a parrot's.",
+      "Many had a big bony frill behind the head.",
+      "For the point, name this group of dinosaurs that includes Triceratops."
+    ],
+    "answer": "Ceratopsia",
+    "acceptable": [
+      "Ceratopsia",
+      "Ceratopsians",
+      "Ceratopsian",
+      "Ceratopsidae"
+    ],
+    "choices": [
+      "Ceratopsia",
+      "Stegosauria",
+      "Sauropoda",
+      "Theropoda"
+    ],
+    "funFact": "Triceratops had one of the biggest skulls of any land animal ever.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-ceratopsia-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Ceratopsia",
+    "clues": [
+      "A small early member from the Gobi Desert was about as big as a sheep.",
+      "These animals ate plants, and most walked on four legs.",
+      "Their fossils are found in Asia and North America.",
+      "For the point, name this group of plant-eating dinosaurs known for horns and neck frills."
+    ],
+    "answer": "Ceratopsia",
+    "acceptable": [
+      "Ceratopsia",
+      "Ceratopsians",
+      "Ceratopsian",
+      "Ceratopsidae"
+    ],
+    "choices": [
+      "Ceratopsia",
+      "Ankylosauria",
+      "Theropoda",
+      "Sauropoda"
+    ],
+    "funFact": "Some of these dinosaurs had frills with long spikes around the edge.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-ceratopsia-03",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Ceratopsia",
+    "clues": [
+      "This dinosaur lived at the same time and place as T. rex.",
+      "It had up to 800 teeth for slicing tough plants.",
+      "A large, solid frill protected its neck.",
+      "For the point, name this dinosaur with three horns on its face."
+    ],
+    "answer": "Triceratops",
+    "acceptable": [
+      "Triceratops"
+    ],
+    "choices": [
+      "Triceratops",
+      "Stegosaurus",
+      "Velociraptor",
+      "Ankylosaurus"
+    ],
+    "funFact": "Some Triceratops bones have T. rex bite marks on them.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-arthritis-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Arthritis",
+    "clues": [
+      "Doctors know of more than 100 kinds of this condition.",
+      "One common kind happens when smooth cartilage wears away.",
+      "It can make it hard to open a jar or climb stairs.",
+      "For the point, name this condition that makes joints sore, stiff, and swollen."
+    ],
+    "answer": "Arthritis",
+    "acceptable": [
+      "Arthritis"
+    ],
+    "choices": [
+      "Arthritis",
+      "Asthma",
+      "Diabetes",
+      "Measles"
+    ],
+    "funFact": "Scientists have found signs of arthritis in dinosaur bones.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-arthritis-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Arthritis",
+    "clues": [
+      "The first part of its name comes from a Greek word for joint.",
+      "In the rheumatoid kind, the body attacks itself by mistake.",
+      "It is more common in older people, but kids can get it too.",
+      "For the point, name this condition that causes pain in places like knees and fingers."
+    ],
+    "answer": "Arthritis",
+    "acceptable": [
+      "Arthritis"
+    ],
+    "choices": [
+      "Arthritis",
+      "Scurvy",
+      "Asthma",
+      "Chickenpox"
+    ],
+    "funFact": "Gentle exercise, such as swimming, can help people with arthritis feel better.",
+    "source": "further-study"
+  },
+  {
+    "id": "astro-big-bounce-01",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Big Bounce",
+    "clues": [
+      "This idea about the universe has not been proven.",
+      "It says an older, shrinking universe may have come before ours.",
+      "It is another choice besides a single Big Bang.",
+      "For the point, name this idea that the universe shrank and then sprang back out."
+    ],
+    "answer": "Big Bounce",
+    "acceptable": [
+      "Big Bounce",
+      "The Big Bounce"
+    ],
+    "choices": [
+      "Big Bounce",
+      "Big Rip",
+      "Big Freeze",
+      "Big Crunch"
+    ],
+    "funFact": "Scientists still do not know what happened before the Big Bang, or if there was a before.",
+    "source": "further-study"
+  },
+  {
+    "id": "astro-big-bounce-02",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Big Bounce",
+    "clues": [
+      "Some scientists study this idea with a theory called loop quantum gravity.",
+      "In some versions, it happens over and over again.",
+      "First the universe squeezes together, and then it grows.",
+      "For the point, name this idea about the universe that sounds like what a basketball does."
+    ],
+    "answer": "Big Bounce",
+    "acceptable": [
+      "Big Bounce",
+      "The Big Bounce"
+    ],
+    "choices": [
+      "Big Bounce",
+      "Big Bang",
+      "Big Freeze",
+      "Big Rip"
+    ],
+    "funFact": "Our universe is still growing today, and it is even speeding up.",
+    "source": "further-study"
+  },
+  {
+    "id": "eng-rube-goldberg-01",
+    "set": "White Set",
+    "category": "Engineering",
+    "topic": "Rube Goldberg",
+    "clues": [
+      "This cartoonist studied engineering before he drew for newspapers.",
+      "He won a Pulitzer Prize for one of his cartoons.",
+      "His drawings showed the wild inventions of Professor Butts.",
+      "For the point, name this man known for silly machines that do easy jobs the hard way."
+    ],
+    "answer": "Rube Goldberg",
+    "acceptable": [
+      "Rube Goldberg",
+      "Goldberg"
+    ],
+    "choices": [
+      "Rube Goldberg",
+      "Thomas Edison",
+      "Walt Disney",
+      "Charles Schulz"
+    ],
+    "funFact": "One of his cartoon machines was a napkin that wiped your chin by itself.",
+    "source": "further-study"
+  },
+  {
+    "id": "eng-rube-goldberg-02",
+    "set": "White Set",
+    "category": "Engineering",
+    "topic": "Rube Goldberg",
+    "clues": [
+      "Students build chain-reaction machines in a contest named after him.",
+      "The board game Mouse Trap is like one of his drawings.",
+      "His machines might use a marble, a boot, and a spring to ring one bell.",
+      "For the point, name this cartoonist whose name now means a wacky, complicated machine."
+    ],
+    "answer": "Rube Goldberg",
+    "acceptable": [
+      "Rube Goldberg",
+      "Goldberg"
+    ],
+    "choices": [
+      "Rube Goldberg",
+      "Henry Ford",
+      "Dr. Seuss",
+      "Alexander Graham Bell"
+    ],
+    "funFact": "His name is in the dictionary as a word for doing something simple in a complicated way.",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-margaret-hamilton-01",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Margaret Hamilton",
+    "clues": [
+      "A famous photo shows her beside a stack of code as tall as she was.",
+      "She helped make the term software engineering popular.",
+      "Her team worked at a lab at MIT.",
+      "For the point, name this woman who led the team that wrote Apollo's flight software."
+    ],
+    "answer": "Margaret Hamilton",
+    "acceptable": [
+      "Margaret Hamilton",
+      "Hamilton"
+    ],
+    "choices": [
+      "Margaret Hamilton",
+      "Sally Ride",
+      "Katherine Johnson",
+      "Mae Jemison"
+    ],
+    "funFact": "Back then, some computer code was stored by weaving wires by hand.",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-margaret-hamilton-02",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Margaret Hamilton",
+    "clues": [
+      "She received the Presidential Medal of Freedom in 2016.",
+      "Her team's software kept working when alarms went off during Apollo 11's landing.",
+      "She was a computer scientist, not an astronaut.",
+      "For the point, name this programmer whose team's code helped land people on the Moon."
+    ],
+    "answer": "Margaret Hamilton",
+    "acceptable": [
+      "Margaret Hamilton",
+      "Hamilton"
+    ],
+    "choices": [
+      "Margaret Hamilton",
+      "Ada Lovelace",
+      "Sally Ride",
+      "Marie Curie"
+    ],
+    "funFact": "Apollo's computer had far less memory than a phone has today.",
+    "source": "further-study"
+  },
+  {
+    "id": "eng-cement-01",
+    "set": "White Set",
+    "category": "Engineering",
+    "topic": "Cement",
+    "clues": [
+      "One common kind is named Portland, after stone from an English island.",
+      "It is made by heating crushed limestone and clay until they are super hot.",
+      "The ancient Romans made an early kind using volcanic ash.",
+      "For the point, name this gray powder that is mixed with water, sand, and gravel to make concrete."
+    ],
+    "answer": "Cement",
+    "acceptable": [
+      "Cement",
+      "Portland cement"
+    ],
+    "choices": [
+      "Cement",
+      "Glass",
+      "Steel",
+      "Clay"
+    ],
+    "funFact": "Cement is just one part of concrete, the way flour is one part of a cake.",
+    "source": "further-study"
+  },
+  {
+    "id": "eng-cement-02",
+    "set": "White Set",
+    "category": "Engineering",
+    "topic": "Cement",
+    "clues": [
+      "This powder hardens because of a chemical reaction, not just by drying.",
+      "Making it gives off a lot of carbon dioxide.",
+      "It is mixed with sand and water to make mortar for bricks.",
+      "For the point, name this powder that acts like the glue in a concrete sidewalk."
+    ],
+    "answer": "Cement",
+    "acceptable": [
+      "Cement",
+      "Portland cement"
+    ],
+    "choices": [
+      "Cement",
+      "Chalk",
+      "Charcoal",
+      "Sawdust"
+    ],
+    "funFact": "Some cement can even harden underwater.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-scurvy-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Scurvy",
+    "clues": [
+      "A doctor named James Lind tested cures for this in 1747.",
+      "It made gums bleed and teeth fall out.",
+      "British sailors drank lime juice to keep from getting it.",
+      "For the point, name this disease caused by not getting enough vitamin C."
+    ],
+    "answer": "Scurvy",
+    "acceptable": [
+      "Scurvy"
+    ],
+    "choices": [
+      "Scurvy",
+      "Malaria",
+      "Measles",
+      "Asthma"
+    ],
+    "funFact": "British sailors got the nickname limeys because of their lime juice.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-scurvy-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Scurvy",
+    "clues": [
+      "This disease starts when the body cannot make enough collagen.",
+      "It makes people weak and tired, and it makes cuts heal slowly.",
+      "Eating oranges and lemons can cure it.",
+      "For the point, name this disease that sailors got on long trips without fresh fruit."
+    ],
+    "answer": "Scurvy",
+    "acceptable": [
+      "Scurvy"
+    ],
+    "choices": [
+      "Scurvy",
+      "Rabies",
+      "Chickenpox",
+      "Malaria"
+    ],
+    "funFact": "Strawberries, broccoli, and peppers all have plenty of vitamin C too.",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-gregor-mendel-01",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Gregor Mendel",
+    "clues": [
+      "He lived as a monk in what is now the Czech Republic.",
+      "Most scientists ignored his work until after he died.",
+      "He tracked traits such as tall or short and smooth or wrinkled.",
+      "For the point, name this scientist who grew pea plants to learn how traits are passed down."
+    ],
+    "answer": "Gregor Mendel",
+    "acceptable": [
+      "Gregor Mendel",
+      "Mendel"
+    ],
+    "choices": [
+      "Gregor Mendel",
+      "Charles Darwin",
+      "Louis Pasteur",
+      "Carl Linnaeus"
+    ],
+    "funFact": "He studied about 28,000 pea plants!",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-gregor-mendel-02",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Gregor Mendel",
+    "clues": [
+      "He moved pollen by hand from one plant to another.",
+      "He figured out that some traits are dominant and some are recessive.",
+      "He did his famous work in a garden, not a lab.",
+      "For the point, name this monk who is called the father of genetics."
+    ],
+    "answer": "Gregor Mendel",
+    "acceptable": [
+      "Gregor Mendel",
+      "Mendel"
+    ],
+    "choices": [
+      "Gregor Mendel",
+      "Albert Einstein",
+      "Charles Darwin",
+      "Galileo Galilei"
+    ],
+    "funFact": "Genes are why you may have the same eye color as someone in your family.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-python-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Python",
+    "clues": [
+      "The reticulated kind is the longest snake in the world.",
+      "Some have two tiny spurs that are leftover bits of legs.",
+      "Pets let loose in Florida now cause trouble in the Everglades.",
+      "For the point, name this big snake that squeezes its prey and has no venom."
+    ],
+    "answer": "Python",
+    "acceptable": [
+      "Python",
+      "Pythons"
+    ],
+    "choices": [
+      "Python",
+      "Cobra",
+      "Rattlesnake",
+      "Viper"
+    ],
+    "funFact": "Mother pythons curl around their eggs to protect them.",
+    "source": "further-study"
+  },
+  {
+    "id": "eng-python-01",
+    "set": "White Set",
+    "category": "Engineering",
+    "topic": "Python",
+    "clues": [
+      "This was created by a Dutch programmer named Guido van Rossum.",
+      "It was named after a British comedy group.",
+      "Its code uses spaces at the start of lines to show what goes together.",
+      "For the point, name this computer language that shares its name with a large snake."
+    ],
+    "answer": "Python",
+    "acceptable": [
+      "Python",
+      "Python programming language"
+    ],
+    "choices": [
+      "Python",
+      "Java",
+      "Scratch",
+      "Ruby"
+    ],
+    "funFact": "Scientists used Python to help make the first picture of a black hole.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-waggle-dance-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Waggle dance",
+    "clues": [
+      "Karl von Frisch won a Nobel Prize after he figured out what this means.",
+      "Its angle shows which way to go compared with the Sun.",
+      "It makes a shape like the number eight.",
+      "For the point, name this wiggly move that honeybees use to tell others where food is."
+    ],
+    "answer": "Waggle dance",
+    "acceptable": [
+      "Waggle dance",
+      "Waggle",
+      "Bee dance",
+      "Honeybee dance"
+    ],
+    "choices": [
+      "Waggle dance",
+      "Echolocation",
+      "Hibernation",
+      "Camouflage"
+    ],
+    "funFact": "The longer a bee wiggles, the farther away the flowers are.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-waggle-dance-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Waggle dance",
+    "clues": [
+      "This is usually done in the dark on a wall of honeycomb.",
+      "A longer one means there is a longer trip ahead.",
+      "Others crowd around to feel it and learn the way.",
+      "For the point, name this dance that honeybees do to give directions to flowers."
+    ],
+    "answer": "Waggle dance",
+    "acceptable": [
+      "Waggle dance",
+      "Waggle",
+      "Bee dance",
+      "Honeybee dance"
+    ],
+    "choices": [
+      "Waggle dance",
+      "Swarming",
+      "Migration",
+      "Echolocation"
+    ],
+    "funFact": "Bees can also use this dance to help choose a new home.",
+    "source": "further-study"
+  },
+  {
+    "id": "earth-algal-bloom-01",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Algal bloom",
+    "clues": [
+      "Fertilizer washing off farms can cause this.",
+      "When it dies and rots, it uses up the oxygen that fish need.",
+      "One kind in the ocean is called a red tide.",
+      "For the point, name this event when tiny plantlike things grow so fast they color the water."
+    ],
+    "answer": "Algal bloom",
+    "acceptable": [
+      "Algal bloom",
+      "Algae bloom",
+      "Red tide",
+      "Harmful algal bloom"
+    ],
+    "choices": [
+      "Algal bloom",
+      "Oil spill",
+      "Coral reef",
+      "Kelp forest"
+    ],
+    "funFact": "Some blooms in the ocean glow blue at night when waves move them.",
+    "source": "further-study"
+  },
+  {
+    "id": "earth-algal-bloom-02",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Algal bloom",
+    "clues": [
+      "Lake Erie often has one of these in the summer.",
+      "Some are so big that satellites can see them from space.",
+      "It can make water unsafe for people and pets.",
+      "For the point, name this sudden green scum that spreads over a lake with too many nutrients."
+    ],
+    "answer": "Algal bloom",
+    "acceptable": [
+      "Algal bloom",
+      "Algae bloom",
+      "Harmful algal bloom"
+    ],
+    "choices": [
+      "Algal bloom",
+      "Whirlpool",
+      "Oil spill",
+      "Coral reef"
+    ],
+    "funFact": "Using less fertilizer near rivers and lakes helps stop these.",
+    "source": "further-study"
+  },
+  {
+    "id": "astro-shepherd-moon-01",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Shepherd moon",
+    "clues": [
+      "Prometheus and Pandora do this job next to Saturn's F ring.",
+      "Uranus has a pair of them named Cordelia and Ophelia.",
+      "Its gravity keeps tiny bits of ice and rock in line.",
+      "For the point, name this kind of small moon that keeps a planet's ring in shape."
+    ],
+    "answer": "Shepherd moon",
+    "acceptable": [
+      "Shepherd moon",
+      "Shepherd moons",
+      "Shepherd satellite"
+    ],
+    "choices": [
+      "Shepherd moon",
+      "Blue moon",
+      "Dwarf planet",
+      "Asteroid"
+    ],
+    "funFact": "Saturn's moon Pan is shaped a bit like a ravioli.",
+    "source": "further-study"
+  },
+  {
+    "id": "astro-shepherd-moon-02",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Shepherd moon",
+    "clues": [
+      "One named Pan keeps a gap open in Saturn's rings.",
+      "The Voyager and Cassini spacecraft took pictures of these.",
+      "They use gravity to keep the edge of a ring sharp.",
+      "For the point, name this moon that guards a ring the way a farmer guards sheep."
+    ],
+    "answer": "Shepherd moon",
+    "acceptable": [
+      "Shepherd moon",
+      "Shepherd moons",
+      "Shepherd satellite"
+    ],
+    "choices": [
+      "Shepherd moon",
+      "Harvest moon",
+      "Crescent moon",
+      "Blue moon"
+    ],
+    "funFact": "Saturn's rings are made of billions of pieces of ice and rock.",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-scientific-method-01",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Scientific method",
+    "clues": [
+      "Changing just one variable at a time is an important part of this.",
+      "If your results surprise you, you may go back and start it again.",
+      "One of its steps is making a smart guess called a hypothesis.",
+      "For the point, name this set of steps scientists use to answer questions with experiments."
+    ],
+    "answer": "Scientific method",
+    "acceptable": [
+      "Scientific method"
+    ],
+    "choices": [
+      "Scientific method",
+      "Periodic table",
+      "Cell theory",
+      "Rock cycle"
+    ],
+    "funFact": "A wrong hypothesis is not a failure, because you still learned something.",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-scientific-method-02",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Scientific method",
+    "clues": [
+      "Ibn al-Haytham used an early form of this to study light 1,000 years ago.",
+      "It often starts when you notice something and ask why.",
+      "Near the end, you look at your data and draw a conclusion.",
+      "For the point, name this step-by-step way to test ideas in science."
+    ],
+    "answer": "Scientific method",
+    "acceptable": [
+      "Scientific method"
+    ],
+    "choices": [
+      "Scientific method",
+      "Water cycle",
+      "Food chain",
+      "Law of gravity"
+    ],
+    "funFact": "Scientists repeat their tests to make sure the answer was not just luck.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-baleen-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Baleen",
+    "clues": [
+      "It is made of keratin, just like your fingernails.",
+      "Long ago, people used it to make umbrellas and corsets.",
+      "It hangs in rows from a whale's upper jaw.",
+      "For the point, name these bristly plates that blue whales have instead of teeth."
+    ],
+    "answer": "Baleen",
+    "acceptable": [
+      "Baleen",
+      "Whalebone",
+      "Baleen plates"
+    ],
+    "choices": [
+      "Baleen",
+      "Blubber",
+      "Ivory",
+      "Coral"
+    ],
+    "funFact": "A blue whale can eat about four tons of krill in one day.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-baleen-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Baleen",
+    "clues": [
+      "Humpback and gray whales have this, but killer whales do not.",
+      "It works like a giant strainer.",
+      "Seawater flows out through it, but tiny animals get stuck.",
+      "For the point, name this comb-like part that some whales use to trap krill."
+    ],
+    "answer": "Baleen",
+    "acceptable": [
+      "Baleen",
+      "Whalebone",
+      "Baleen plates"
+    ],
+    "choices": [
+      "Baleen",
+      "Blubber",
+      "Gills",
+      "Flippers"
+    ],
+    "funFact": "The biggest animal on Earth eats some of the smallest animals in the sea.",
+    "source": "further-study"
+  },
+  {
+    "id": "chem-plum-pudding-model-01",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Plum pudding model",
+    "clues": [
+      "J. J. Thomson thought of this after he discovered the electron.",
+      "Ernest Rutherford's gold foil test showed it was wrong.",
+      "It had tiny negative bits stuck in a positive blob.",
+      "For the point, name this early model of the atom that was named after a dessert."
+    ],
+    "answer": "Plum pudding model",
+    "acceptable": [
+      "Plum pudding model",
+      "Plum pudding",
+      "Thomson model"
+    ],
+    "choices": [
+      "Plum pudding model",
+      "Bohr model",
+      "Nuclear model",
+      "Billiard ball model"
+    ],
+    "funFact": "British plum pudding does not have plums in it. It has raisins!",
+    "source": "further-study"
+  },
+  {
+    "id": "chem-plum-pudding-model-02",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Plum pudding model",
+    "clues": [
+      "This idea from 1904 tried to show what is inside an atom.",
+      "It did not have a nucleus.",
+      "In it, electrons were spread around like raisins in a cake.",
+      "For the point, name this old atom model that sounds like a British Christmas treat."
+    ],
+    "answer": "Plum pudding model",
+    "acceptable": [
+      "Plum pudding model",
+      "Plum pudding",
+      "Thomson model"
+    ],
+    "choices": [
+      "Plum pudding model",
+      "Bohr model",
+      "Billiard ball model",
+      "Nuclear model"
+    ],
+    "funFact": "We now know that an atom is mostly empty space.",
+    "source": "further-study"
+  },
+  {
+    "id": "astro-andromeda-01",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Andromeda",
+    "clues": [
+      "Edwin Hubble used this object to show there are galaxies besides ours.",
+      "It is also called Messier 31.",
+      "It is about two and a half million light-years away.",
+      "For the point, name this closest big spiral galaxy to the Milky Way."
+    ],
+    "answer": "Andromeda Galaxy",
+    "acceptable": [
+      "Andromeda Galaxy",
+      "Andromeda",
+      "M31",
+      "Messier 31"
+    ],
+    "choices": [
+      "Andromeda Galaxy",
+      "Whirlpool Galaxy",
+      "Sombrero Galaxy",
+      "Pinwheel Galaxy"
+    ],
+    "funFact": "You can see this galaxy without a telescope on a very dark night.",
+    "source": "further-study"
+  },
+  {
+    "id": "astro-andromeda-02",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Andromeda",
+    "clues": [
+      "In a Greek myth, this princess was chained to a rock by the sea.",
+      "The hero Perseus saved her from a monster.",
+      "Her mother, Cassiopeia, is also a group of stars.",
+      "For the point, name this princess whose name belongs to a constellation and a nearby galaxy."
+    ],
+    "answer": "Andromeda",
+    "acceptable": [
+      "Andromeda",
+      "Princess Andromeda"
+    ],
+    "choices": [
+      "Andromeda",
+      "Medusa",
+      "Athena",
+      "Pandora"
+    ],
+    "funFact": "Perseus, Andromeda, and Cassiopeia are all close together in the night sky.",
+    "source": "further-study"
+  },
+  {
+    "id": "earth-exxon-valdez-oil-spill-01",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Exxon Valdez oil spill",
+    "clues": [
+      "This disaster began when a ship hit Bligh Reef just after midnight.",
+      "It happened in a place called Prince William Sound.",
+      "About 11 million gallons leaked into the sea.",
+      "For the point, name this 1989 disaster that hurt sea otters and birds in Alaska."
+    ],
+    "answer": "Exxon Valdez oil spill",
+    "acceptable": [
+      "Exxon Valdez oil spill",
+      "Exxon Valdez"
+    ],
+    "choices": [
+      "Exxon Valdez oil spill",
+      "Deepwater Horizon oil spill",
+      "Torrey Canyon oil spill",
+      "Amoco Cadiz oil spill"
+    ],
+    "funFact": "It took until 2013 for the sea otters there to fully recover.",
+    "source": "further-study"
+  },
+  {
+    "id": "earth-exxon-valdez-oil-spill-02",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Exxon Valdez oil spill",
+    "clues": [
+      "After this disaster, Congress passed the Oil Pollution Act of 1990.",
+      "Workers sprayed rocky beaches with hot water to clean them.",
+      "It harmed seals, eagles, salmon, and thousands of otters.",
+      "For the point, name this disaster caused by a tanker that ran into a reef in Alaska."
+    ],
+    "answer": "Exxon Valdez oil spill",
+    "acceptable": [
+      "Exxon Valdez oil spill",
+      "Exxon Valdez"
+    ],
+    "choices": [
+      "Exxon Valdez oil spill",
+      "Deepwater Horizon oil spill",
+      "Amoco Cadiz oil spill",
+      "Torrey Canyon oil spill"
+    ],
+    "funFact": "Oil ruins the fluffy fur that keeps sea otters warm.",
+    "source": "further-study"
+  },
+  {
+    "id": "chem-states-of-matter-01",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "States of matter",
+    "clues": [
+      "One of these, called plasma, is found in stars and lightning.",
+      "Adding or taking away heat can change one into another.",
+      "Water can be in three of them: ice, liquid water, and steam.",
+      "For the point, name this group that includes solids, liquids, and gases."
+    ],
+    "answer": "States of matter",
+    "acceptable": [
+      "States of matter",
+      "Phases of matter",
+      "State of matter"
+    ],
+    "choices": [
+      "States of matter",
+      "Types of rock",
+      "Laws of motion",
+      "Simple machines"
+    ],
+    "funFact": "Dry ice skips a step. It goes from a solid right to a gas.",
+    "source": "further-study"
+  },
+  {
+    "id": "chem-states-of-matter-02",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "States of matter",
+    "clues": [
+      "Melting and freezing are changes between two of these.",
+      "In one of them, particles are packed tightly and only wiggle in place.",
+      "Another one always spreads out to fill its container.",
+      "For the point, name these forms called solid, liquid, and gas."
+    ],
+    "answer": "States of matter",
+    "acceptable": [
+      "States of matter",
+      "Phases of matter",
+      "State of matter"
+    ],
+    "choices": [
+      "States of matter",
+      "Colors of light",
+      "Simple machines",
+      "Types of energy"
+    ],
+    "funFact": "Glowing neon signs have plasma inside them.",
+    "source": "further-study"
+  },
+  {
+    "id": "chem-states-of-matter-03",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "States of matter",
+    "clues": [
+      "The particles in this state are far apart and zoom in all directions.",
+      "Boiling turns a liquid into this.",
+      "It has no shape of its own and can be squeezed into a tank.",
+      "For the point, name this state of matter, like the helium in a balloon."
+    ],
+    "answer": "Gas",
+    "acceptable": [
+      "Gas",
+      "Gases",
+      "Gas state"
+    ],
+    "choices": [
+      "Gas",
+      "Solid",
+      "Liquid",
+      "Plasma"
+    ],
+    "funFact": "The air around you is a mix of gases, and most of it is nitrogen.",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-hippocrates-01",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Hippocrates",
+    "clues": [
+      "He was born on the Greek island of Kos.",
+      "He taught that sickness has natural causes, not angry gods.",
+      "Many new doctors make a promise that is named after him.",
+      "For the point, name this ancient Greek who is called the father of medicine."
+    ],
+    "answer": "Hippocrates",
+    "acceptable": [
+      "Hippocrates"
+    ],
+    "choices": [
+      "Hippocrates",
+      "Aristotle",
+      "Archimedes",
+      "Socrates"
+    ],
+    "funFact": "He lived about 2,400 years ago.",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-hippocrates-02",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Hippocrates",
+    "clues": [
+      "About 60 old medical books were linked to his name.",
+      "His followers watched sick people closely to learn about illness.",
+      "He was a doctor in ancient Greece.",
+      "For the point, name this doctor whose famous oath is about caring for patients."
+    ],
+    "answer": "Hippocrates",
+    "acceptable": [
+      "Hippocrates"
+    ],
+    "choices": [
+      "Hippocrates",
+      "Pythagoras",
+      "Plato",
+      "Archimedes"
+    ],
+    "funFact": "The doctors' promise named after him is called the Hippocratic Oath.",
+    "source": "further-study"
+  },
+  {
+    "id": "astro-project-gemini-01",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Project Gemini",
+    "clues": [
+      "Its spacecraft rode into space on Titan II rockets.",
+      "Ed White made the first American spacewalk during it.",
+      "It came after Project Mercury and before Project Apollo.",
+      "For the point, name this NASA project that sent up two astronauts at a time."
+    ],
+    "answer": "Project Gemini",
+    "acceptable": [
+      "Project Gemini",
+      "Gemini",
+      "Gemini program"
+    ],
+    "choices": [
+      "Project Gemini",
+      "Project Apollo",
+      "Project Mercury",
+      "Space Shuttle"
+    ],
+    "funFact": "Ed White had so much fun on his spacewalk that he did not want to come back in.",
+    "source": "further-study"
+  },
+  {
+    "id": "astro-project-gemini-02",
+    "set": "White Set",
+    "category": "Astronomy",
+    "topic": "Project Gemini",
+    "clues": [
+      "It flew ten missions with crews in 1965 and 1966.",
+      "Its astronauts practiced joining two spacecraft in orbit.",
+      "It helped NASA get ready to go to the Moon.",
+      "For the point, name this NASA project named after the constellation of the twins."
+    ],
+    "answer": "Project Gemini",
+    "acceptable": [
+      "Project Gemini",
+      "Gemini",
+      "Gemini program"
+    ],
+    "choices": [
+      "Project Gemini",
+      "Skylab",
+      "Artemis program",
+      "Voyager program"
+    ],
+    "funFact": "On one Gemini flight, an astronaut sneaked a corned beef sandwich on board.",
+    "source": "further-study"
+  },
+  {
+    "id": "earth-badlands-01",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Badlands",
+    "clues": [
+      "A park with this name has fossils of ancient rhinos and camels.",
+      "Wind and water carved its soft rock into sharp hills and gullies.",
+      "This kind of land is dry, rocky, and hard to cross.",
+      "For the point, name this rugged land whose name is the opposite of good lands."
+    ],
+    "answer": "Badlands",
+    "acceptable": [
+      "Badlands",
+      "Badlands National Park",
+      "The Badlands"
+    ],
+    "choices": [
+      "Badlands",
+      "Wetlands",
+      "Grasslands",
+      "Lowlands"
+    ],
+    "funFact": "The Lakota people named this area for how hard it was to travel through.",
+    "source": "further-study"
+  },
+  {
+    "id": "earth-badlands-02",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Badlands",
+    "clues": [
+      "Few plants grow here, so rain washes the ground away quickly.",
+      "Stripes in the hills show layers of clay and rock.",
+      "Thin rock towers called hoodoos can form here.",
+      "For the point, name this dry land of steep, worn hills found in South Dakota."
+    ],
+    "answer": "Badlands",
+    "acceptable": [
+      "Badlands",
+      "Badlands National Park",
+      "The Badlands"
+    ],
+    "choices": [
+      "Badlands",
+      "Everglades",
+      "Rainforest",
+      "Tundra"
+    ],
+    "funFact": "Badlands National Park in South Dakota wears away about one inch every year.",
+    "source": "further-study"
+  },
+  {
+    "id": "phys-tyndall-effect-01",
+    "set": "White Set",
+    "category": "Physics",
+    "topic": "Tyndall effect",
+    "clues": [
+      "It is named after an Irish scientist who studied light in the 1800s.",
+      "It can help you tell a colloid from a true solution.",
+      "It happens when tiny floating bits scatter light.",
+      "For the point, name this effect that lets you see a headlight beam in fog."
+    ],
+    "answer": "Tyndall effect",
+    "acceptable": [
+      "Tyndall effect",
+      "Tyndall scattering"
+    ],
+    "choices": [
+      "Tyndall effect",
+      "Doppler effect",
+      "Greenhouse effect",
+      "Placebo effect"
+    ],
+    "funFact": "You can look for it by shining a flashlight through foggy air.",
+    "source": "further-study"
+  },
+  {
+    "id": "phys-tyndall-effect-02",
+    "set": "White Set",
+    "category": "Physics",
+    "topic": "Tyndall effect",
+    "clues": [
+      "You will not see this in salt water, because the dissolved bits are too small.",
+      "You may see it when sunbeams shine through a smoky room.",
+      "It happens in mixtures called colloids.",
+      "For the point, name this scattering of light by tiny particles, named after John Tyndall."
+    ],
+    "answer": "Tyndall effect",
+    "acceptable": [
+      "Tyndall effect",
+      "Tyndall scattering"
+    ],
+    "choices": [
+      "Tyndall effect",
+      "Greenhouse effect",
+      "Doppler effect",
+      "Domino effect"
+    ],
+    "funFact": "Fog is a colloid made of tiny water drops floating in air.",
+    "source": "further-study"
+  },
+  {
+    "id": "chem-cfcs-01",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "CFCs",
+    "clues": [
+      "In 1987, countries agreed to cut back on these in the Montreal Protocol.",
+      "They were once used to cool refrigerators and air conditioners.",
+      "Old spray cans used them too.",
+      "For the point, name these chemicals that damage the ozone layer."
+    ],
+    "answer": "CFCs",
+    "acceptable": [
+      "CFCs",
+      "CFC",
+      "Chlorofluorocarbons"
+    ],
+    "choices": [
+      "CFCs",
+      "Fossil fuels",
+      "Fertilizers",
+      "Detergents"
+    ],
+    "funFact": "Stopping the use of CFCs is one of the biggest environmental wins ever.",
+    "source": "further-study"
+  },
+  {
+    "id": "chem-cfcs-02",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "CFCs",
+    "clues": [
+      "Mario Molina shared a Nobel Prize for showing the danger of these.",
+      "High in the sky, sunlight breaks them apart and frees chlorine.",
+      "They were used in refrigerators and spray cans.",
+      "For the point, name these ozone-harming chemicals that are known by three letters."
+    ],
+    "answer": "CFCs",
+    "acceptable": [
+      "CFCs",
+      "CFC",
+      "Chlorofluorocarbons"
+    ],
+    "choices": [
+      "CFCs",
+      "PCBs",
+      "Pesticides",
+      "Nitrates"
+    ],
+    "funFact": "The letters stand for chlorofluorocarbons.",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-hans-lippershey-01",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Hans Lippershey",
+    "clues": [
+      "He asked for a patent in 1608, but he did not get it.",
+      "He made eyeglasses for a living in the Netherlands.",
+      "News of his invention soon reached Galileo.",
+      "For the point, name this Dutch eyeglass maker who often gets credit for the telescope."
+    ],
+    "answer": "Hans Lippershey",
+    "acceptable": [
+      "Hans Lippershey",
+      "Lippershey",
+      "Hans Lipperhey",
+      "Lipperhey"
+    ],
+    "choices": [
+      "Hans Lippershey",
+      "Galileo Galilei",
+      "Isaac Newton",
+      "Johannes Kepler"
+    ],
+    "funFact": "Galileo built his own better telescope and discovered moons around Jupiter.",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-hans-lippershey-02",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Hans Lippershey",
+    "clues": [
+      "He lived in a Dutch town called Middelburg.",
+      "He called his invention a looker.",
+      "It used glass lenses to make faraway things seem close.",
+      "For the point, name this spectacle maker who first tried to patent the telescope."
+    ],
+    "answer": "Hans Lippershey",
+    "acceptable": [
+      "Hans Lippershey",
+      "Lippershey",
+      "Hans Lipperhey",
+      "Lipperhey"
+    ],
+    "choices": [
+      "Hans Lippershey",
+      "Tycho Brahe",
+      "Christiaan Huygens",
+      "Edmond Halley"
+    ],
+    "funFact": "Two other people nearby also said they had invented the telescope.",
+    "source": "further-study"
+  },
+  {
+    "id": "chem-mond-process-01",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Mond process",
+    "clues": [
+      "A chemist named Ludwig invented this in 1890.",
+      "In it, a metal joins with carbon monoxide to become a gas.",
+      "Heating that gas leaves very pure metal behind.",
+      "For the point, name this process that is used to purify nickel."
+    ],
+    "answer": "Mond process",
+    "acceptable": [
+      "Mond process",
+      "Carbonyl process"
+    ],
+    "choices": [
+      "Mond process",
+      "Haber process",
+      "Bessemer process",
+      "Solvay process"
+    ],
+    "funFact": "The gas made in this process is very poisonous, so it must be handled with great care.",
+    "source": "further-study"
+  },
+  {
+    "id": "chem-mond-process-02",
+    "set": "White Set",
+    "category": "Chemistry",
+    "topic": "Mond process",
+    "clues": [
+      "In this method, pure metal can build up in layers on hot pellets.",
+      "It uses a poisonous gas called carbon monoxide.",
+      "The gas carries the metal away and leaves the dirt behind.",
+      "For the point, name this way to clean nickel whose name is the German word for moon."
+    ],
+    "answer": "Mond process",
+    "acceptable": [
+      "Mond process",
+      "Carbonyl process"
+    ],
+    "choices": [
+      "Mond process",
+      "Bessemer process",
+      "Haber process",
+      "Hall process"
+    ],
+    "funFact": "It is named after the chemist Ludwig Mond.",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-anders-johan-lexell-01",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Anders Johan Lexell",
+    "clues": [
+      "He was born in what is now Finland and worked in Russia.",
+      "He worked closely with the great math expert Leonhard Euler.",
+      "He helped show that Uranus is a planet, not a comet.",
+      "For the point, name this astronomer whose comet zoomed close to Earth in 1770."
+    ],
+    "answer": "Anders Johan Lexell",
+    "acceptable": [
+      "Anders Johan Lexell",
+      "Lexell",
+      "Anders Lexell"
+    ],
+    "choices": [
+      "Anders Johan Lexell",
+      "Edmond Halley",
+      "William Herschel",
+      "Tycho Brahe"
+    ],
+    "funFact": "Lexell's Comet came closer to Earth than any other comet on record.",
+    "source": "further-study"
+  },
+  {
+    "id": "sci-anders-johan-lexell-02",
+    "set": "White Set",
+    "category": "Scientists & Discovery",
+    "topic": "Anders Johan Lexell",
+    "clues": [
+      "He did not discover the comet that is named after him.",
+      "Instead, he used math to work out its path.",
+      "He showed that Jupiter's gravity had changed that path.",
+      "For the point, name this Finnish-born astronomer who tracked a famous comet of 1770."
+    ],
+    "answer": "Anders Johan Lexell",
+    "acceptable": [
+      "Anders Johan Lexell",
+      "Lexell",
+      "Anders Lexell"
+    ],
+    "choices": [
+      "Anders Johan Lexell",
+      "Edmond Halley",
+      "Charles Messier",
+      "Johannes Kepler"
+    ],
+    "funFact": "Nobody has seen Lexell's Comet since 1770, so it is called a lost comet.",
+    "source": "further-study"
+  },
+  {
+    "id": "earth-gulf-stream-01",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Gulf Stream",
+    "clues": [
+      "Ben Franklin helped make an early map of this.",
+      "It flows along the East Coast of the United States.",
+      "It helps keep parts of Europe warmer in the winter.",
+      "For the point, name this warm Atlantic current that flows from Florida toward Europe."
+    ],
+    "answer": "Gulf Stream",
+    "acceptable": [
+      "Gulf Stream",
+      "The Gulf Stream"
+    ],
+    "choices": [
+      "Gulf Stream",
+      "California Current",
+      "Humboldt Current",
+      "Labrador Current"
+    ],
+    "funFact": "Ben Franklin learned about it from his cousin, who was a ship captain.",
+    "source": "further-study"
+  },
+  {
+    "id": "earth-gulf-stream-02",
+    "set": "White Set",
+    "category": "Earth Science",
+    "topic": "Gulf Stream",
+    "clues": [
+      "This moves more water than all the world's rivers put together.",
+      "Ships can ride it to save time and fuel.",
+      "Its warm water can make passing hurricanes stronger.",
+      "For the point, name this fast, warm ocean current near the East Coast of the United States."
+    ],
+    "answer": "Gulf Stream",
+    "acceptable": [
+      "Gulf Stream",
+      "The Gulf Stream"
+    ],
+    "choices": [
+      "Gulf Stream",
+      "Jet stream",
+      "California Current",
+      "Labrador Current"
+    ],
+    "funFact": "In some places, the Gulf Stream is more than half a mile deep.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-eye-01",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Eye",
+    "clues": [
+      "This organ has cells called rods and cones.",
+      "Its retina sends signals along the optic nerve.",
+      "Its colored part is called the iris.",
+      "For the point, name this organ that you see with."
+    ],
+    "answer": "Eye",
+    "acceptable": [
+      "Eye",
+      "Eyes",
+      "Eyeball",
+      "Human eye"
+    ],
+    "choices": [
+      "Eye",
+      "Ear",
+      "Nose",
+      "Tongue"
+    ],
+    "funFact": "Your brain flips the picture, because your eye makes it upside down.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-eye-02",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Eye",
+    "clues": [
+      "Its clear front cover is called the cornea.",
+      "A lens inside it bends light to make a sharp picture.",
+      "Six small muscles help turn it.",
+      "For the point, name this body part that has a pupil and an eyelid."
+    ],
+    "answer": "Eye",
+    "acceptable": [
+      "Eye",
+      "Eyes",
+      "Eyeball",
+      "Human eye"
+    ],
+    "choices": [
+      "Eye",
+      "Brain",
+      "Ear",
+      "Skin"
+    ],
+    "funFact": "You blink about 15 times every minute.",
+    "source": "further-study"
+  },
+  {
+    "id": "bio-eye-03",
+    "set": "White Set",
+    "category": "Biology & Anatomy",
+    "topic": "Eye",
+    "clues": [
+      "Cats have one shaped like a thin slit in bright light.",
+      "It is really a hole that lets light in.",
+      "It gets bigger in the dark and smaller in the sun.",
+      "For the point, name this black circle in the middle of your eye."
+    ],
+    "answer": "Pupil",
+    "acceptable": [
+      "Pupil",
+      "Pupils"
+    ],
+    "choices": [
+      "Pupil",
+      "Cornea",
+      "Retina",
+      "Iris"
+    ],
+    "funFact": "Goats have pupils shaped like rectangles.",
+    "source": "further-study"
+  },
+  {
+    "id": "astro-venus-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Venus",
+    "clues": [
+      "This planet spins backward compared with most other planets.",
+      "Its thick clouds are made of sulfuric acid.",
+      "It is the hottest planet, even though it is not the closest to the Sun.",
+      "For the point, name this second planet from the Sun, which is almost the same size as Earth."
+    ],
+    "answer": "Venus",
+    "acceptable": [
+      "Venus",
+      "Planet Venus"
+    ],
+    "choices": [
+      "Venus",
+      "Mars",
+      "Mercury",
+      "Saturn"
+    ],
+    "funFact": "A day on Venus is longer than a year on Venus.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-mars-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Mars",
+    "clues": [
+      "This planet has two tiny moons named Phobos and Deimos.",
+      "Olympus Mons, the tallest volcano we know of, is here.",
+      "Rovers named Curiosity and Perseverance have explored it.",
+      "For the point, name this fourth planet, which is called the Red Planet."
+    ],
+    "answer": "Mars",
+    "acceptable": [
+      "Mars",
+      "Planet Mars"
+    ],
+    "choices": [
+      "Mars",
+      "Venus",
+      "Jupiter",
+      "Mercury"
+    ],
+    "funFact": "Mars looks red because its soil is full of rusty iron.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-jupiter-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Jupiter",
+    "clues": [
+      "This planet has the shortest day of any planet, about ten hours.",
+      "Galileo discovered its four largest moons.",
+      "Its Great Red Spot is a storm wider than Earth.",
+      "For the point, name this largest planet in our solar system."
+    ],
+    "answer": "Jupiter",
+    "acceptable": [
+      "Jupiter",
+      "Planet Jupiter"
+    ],
+    "choices": [
+      "Jupiter",
+      "Saturn",
+      "Neptune",
+      "Uranus"
+    ],
+    "funFact": "More than 1,000 Earths could fit inside Jupiter.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-saturn-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Saturn",
+    "clues": [
+      "This planet's biggest moon, Titan, has a thick orange sky.",
+      "A spacecraft named Cassini studied it for 13 years.",
+      "It is less dense than water.",
+      "For the point, name this sixth planet, famous for its big, bright rings."
+    ],
+    "answer": "Saturn",
+    "acceptable": [
+      "Saturn",
+      "Planet Saturn"
+    ],
+    "choices": [
+      "Saturn",
+      "Jupiter",
+      "Uranus",
+      "Mars"
+    ],
+    "funFact": "Saturn's rings are very wide, but most parts are only about 30 feet thick.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-uranus-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Uranus",
+    "clues": [
+      "William Herschel discovered this planet with a telescope in 1781.",
+      "Many of its moons are named after characters in Shakespeare's plays.",
+      "Methane gas gives it a blue-green color.",
+      "For the point, name this seventh planet, which spins tipped over on its side."
+    ],
+    "answer": "Uranus",
+    "acceptable": [
+      "Uranus",
+      "Planet Uranus"
+    ],
+    "choices": [
+      "Uranus",
+      "Neptune",
+      "Saturn",
+      "Venus"
+    ],
+    "funFact": "Each pole of Uranus gets about 42 years of sunlight and then 42 years of darkness.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-neptune-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Neptune",
+    "clues": [
+      "Astronomers used math to figure out where to look for this planet.",
+      "Its largest moon is named Triton.",
+      "It has some of the fastest winds in the solar system.",
+      "For the point, name this blue planet, the farthest one from the Sun."
+    ],
+    "answer": "Neptune",
+    "acceptable": [
+      "Neptune",
+      "Planet Neptune"
+    ],
+    "choices": [
+      "Neptune",
+      "Uranus",
+      "Saturn",
+      "Jupiter"
+    ],
+    "funFact": "Neptune takes about 165 Earth years to go around the Sun once.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-pluto-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Pluto",
+    "clues": [
+      "An 11-year-old girl named Venetia Burney suggested this object's name.",
+      "A spacecraft named New Horizons flew past it in 2015.",
+      "It has a huge, icy, heart-shaped area.",
+      "For the point, name this dwarf planet that used to be called the ninth planet."
+    ],
+    "answer": "Pluto",
+    "acceptable": [
+      "Pluto",
+      "Dwarf planet Pluto"
+    ],
+    "choices": [
+      "Pluto",
+      "Ceres",
+      "Eris",
+      "Mercury"
+    ],
+    "funFact": "Pluto is smaller than Earth's Moon.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-moon-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Moon",
+    "clues": [
+      "Dark, flat areas on this object are called maria, the Latin word for seas.",
+      "We always see the same side of it from Earth.",
+      "Its gravity is the main cause of ocean tides.",
+      "For the point, name this object where Neil Armstrong took a famous first step."
+    ],
+    "answer": "Moon",
+    "acceptable": [
+      "Moon",
+      "The Moon",
+      "Earth's Moon"
+    ],
+    "choices": [
+      "Moon",
+      "Sun",
+      "Mars",
+      "Venus"
+    ],
+    "funFact": "Footprints left on the Moon can last for millions of years, because there is no wind.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-sun-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Sun",
+    "clues": [
+      "This object is made mostly of hydrogen and helium.",
+      "Its cooler, darker areas are called spots.",
+      "Its light takes about eight minutes to reach us.",
+      "For the point, name this star at the center of our solar system."
+    ],
+    "answer": "Sun",
+    "acceptable": [
+      "Sun",
+      "The Sun"
+    ],
+    "choices": [
+      "Sun",
+      "Moon",
+      "North Star",
+      "Jupiter"
+    ],
+    "funFact": "More than one million Earths could fit inside the Sun.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-comet-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Comet",
+    "clues": [
+      "Many of these come from a faraway place called the Oort Cloud.",
+      "One of these, named for Edmond Halley, returns about every 76 years.",
+      "They are sometimes called dirty snowballs.",
+      "For the point, name this icy space object that grows a long tail near the Sun."
+    ],
+    "answer": "Comet",
+    "acceptable": [
+      "Comet",
+      "Comets"
+    ],
+    "choices": [
+      "Comet",
+      "Asteroid",
+      "Meteor",
+      "Nebula"
+    ],
+    "funFact": "A comet's tail points away from the Sun, even when the comet is leaving.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-black-hole-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Black hole",
+    "clues": [
+      "The edge of one of these is called the event horizon.",
+      "One can form when a very massive star collapses.",
+      "A giant one sits at the center of our galaxy.",
+      "For the point, name this space object whose gravity is so strong that light cannot escape."
+    ],
+    "answer": "Black hole",
+    "acceptable": [
+      "Black hole",
+      "Black holes"
+    ],
+    "choices": [
+      "Black hole",
+      "Nebula",
+      "Comet",
+      "White dwarf"
+    ],
+    "funFact": "The first picture of a black hole was shown to the world in 2019.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-milky-way-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Milky Way",
+    "clues": [
+      "In a Greek myth, this formed when a goddess spilled a drink.",
+      "It has a bar of stars across its middle and long spiral arms.",
+      "It has at least 100 billion stars.",
+      "For the point, name this galaxy that we live in."
+    ],
+    "answer": "Milky Way",
+    "acceptable": [
+      "Milky Way",
+      "Milky Way Galaxy",
+      "The Milky Way"
+    ],
+    "choices": [
+      "Milky Way",
+      "Andromeda Galaxy",
+      "Solar System",
+      "Big Dipper"
+    ],
+    "funFact": "It takes our Sun about 230 million years to go once around the Milky Way.",
+    "source": "extra"
+  },
+  {
+    "id": "astro-orion-01",
+    "set": "General Science",
+    "category": "Astronomy",
+    "topic": "Orion",
+    "clues": [
+      "This constellation has a bright blue-white star named Rigel.",
+      "A giant red star named Betelgeuse marks its shoulder.",
+      "A glowing nebula hangs from its sword.",
+      "For the point, name this constellation of a hunter with three stars in his belt."
+    ],
+    "answer": "Orion",
+    "acceptable": [
+      "Orion",
+      "The Hunter"
+    ],
+    "choices": [
+      "Orion",
+      "Taurus",
+      "Leo",
+      "Pegasus"
+    ],
+    "funFact": "Orion's dogs, Canis Major and Canis Minor, are constellations too.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-water-cycle-01",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Water cycle",
+    "clues": [
+      "This process makes your skin feel cooler when you sweat.",
+      "Wind and heat make it happen faster.",
+      "It makes puddles disappear on a sunny day.",
+      "For the point, name this part of the water cycle when liquid water turns into a gas."
+    ],
+    "answer": "Evaporation",
+    "acceptable": [
+      "Evaporation"
+    ],
+    "choices": [
+      "Evaporation",
+      "Condensation",
+      "Precipitation",
+      "Erosion"
+    ],
+    "funFact": "Most of the water that goes up into the sky comes from the ocean.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-water-cycle-02",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Water cycle",
+    "clues": [
+      "This process is why dew forms on grass.",
+      "It makes tiny drops on the outside of a cold glass of water.",
+      "High in the sky, it forms clouds.",
+      "For the point, name this part of the water cycle when water vapor turns into liquid."
+    ],
+    "answer": "Condensation",
+    "acceptable": [
+      "Condensation"
+    ],
+    "choices": [
+      "Condensation",
+      "Evaporation",
+      "Precipitation",
+      "Erosion"
+    ],
+    "funFact": "Your breath looks like a little cloud in winter because of condensation.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-water-cycle-03",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Water cycle",
+    "clues": [
+      "Plants help with this when they let water out through their leaves.",
+      "The Sun gives it the energy to keep going.",
+      "Its steps include evaporation, condensation, and precipitation.",
+      "For the point, name this never-ending trip of water between the ground and the sky."
+    ],
+    "answer": "Water cycle",
+    "acceptable": [
+      "Water cycle",
+      "Hydrologic cycle"
+    ],
+    "choices": [
+      "Water cycle",
+      "Rock cycle",
+      "Food chain",
+      "Carbon cycle"
+    ],
+    "funFact": "The water you drink today may once have been sipped by a dinosaur.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-volcano-01",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Volcano",
+    "clues": [
+      "The wide, gently sloping kind is called a shield.",
+      "Many of these are found around the Pacific Ocean in the Ring of Fire.",
+      "Mount St. Helens and Mount Vesuvius are two of them.",
+      "For the point, name this opening in the Earth where lava and ash come out."
+    ],
+    "answer": "Volcano",
+    "acceptable": [
+      "Volcano",
+      "Volcanoes"
+    ],
+    "choices": [
+      "Volcano",
+      "Geyser",
+      "Earthquake",
+      "Glacier"
+    ],
+    "funFact": "Hot rock is called magma underground and lava once it comes out.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-earthquake-01",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Earthquake",
+    "clues": [
+      "The spot on the ground right above where this starts is the epicenter.",
+      "Scientists record it with a seismograph.",
+      "It often happens along cracks in the ground called faults.",
+      "For the point, name this sudden shaking of the ground."
+    ],
+    "answer": "Earthquake",
+    "acceptable": [
+      "Earthquake",
+      "Earthquakes"
+    ],
+    "choices": [
+      "Earthquake",
+      "Volcano",
+      "Tornado",
+      "Avalanche"
+    ],
+    "funFact": "Most earthquakes are so small that people never feel them.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-tornado-01",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Tornado",
+    "clues": [
+      "Scientists rate the damage from one of these on the Enhanced Fujita scale.",
+      "Many of them form from giant storms called supercells.",
+      "The United States has more of these than any other country.",
+      "For the point, name this spinning, funnel-shaped column of air that touches the ground."
+    ],
+    "answer": "Tornado",
+    "acceptable": [
+      "Tornado",
+      "Twister",
+      "Tornadoes"
+    ],
+    "choices": [
+      "Tornado",
+      "Hurricane",
+      "Blizzard",
+      "Monsoon"
+    ],
+    "funFact": "A tornado over water is called a waterspout.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-hurricane-01",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Hurricane",
+    "clues": [
+      "In parts of Asia, this kind of storm is called a typhoon.",
+      "It gets its energy from warm ocean water.",
+      "It is calm in the middle, in a part called the eye.",
+      "For the point, name this huge spinning ocean storm that is rated from Category 1 to 5."
+    ],
+    "answer": "Hurricane",
+    "acceptable": [
+      "Hurricane",
+      "Typhoon",
+      "Cyclone",
+      "Tropical cyclone"
+    ],
+    "choices": [
+      "Hurricane",
+      "Tornado",
+      "Blizzard",
+      "Sandstorm"
+    ],
+    "funFact": "Hurricanes get names from a list, and the names of the worst storms are never used again.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-fossil-01",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Fossil",
+    "clues": [
+      "A scientist who studies these is called a paleontologist.",
+      "Most of them are found in sedimentary rock.",
+      "Some are footprints, and some are bones that turned to stone.",
+      "For the point, name these remains or traces of living things from long ago."
+    ],
+    "answer": "Fossil",
+    "acceptable": [
+      "Fossil",
+      "Fossils"
+    ],
+    "choices": [
+      "Fossil",
+      "Mineral",
+      "Crystal",
+      "Magma"
+    ],
+    "funFact": "There are even fossils of dinosaur poop. They are called coprolites.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-glacier-01",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Glacier",
+    "clues": [
+      "These can carve wide valleys shaped like the letter U.",
+      "They cover most of Antarctica and Greenland.",
+      "They hold most of the fresh water on Earth.",
+      "For the point, name this huge, slow-moving river of ice on land."
+    ],
+    "answer": "Glacier",
+    "acceptable": [
+      "Glacier",
+      "Glaciers"
+    ],
+    "choices": [
+      "Glacier",
+      "Iceberg",
+      "Avalanche",
+      "River delta"
+    ],
+    "funFact": "Glaciers helped dig out the Great Lakes.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-tsunami-01",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Tsunami",
+    "clues": [
+      "The name of this comes from Japanese words for harbor wave.",
+      "Far out at sea, it may be so low that ships do not notice it.",
+      "It can travel as fast as a jet plane.",
+      "For the point, name this series of giant waves often caused by an undersea earthquake."
+    ],
+    "answer": "Tsunami",
+    "acceptable": [
+      "Tsunami",
+      "Tsunamis"
+    ],
+    "choices": [
+      "Tsunami",
+      "Tide",
+      "Hurricane",
+      "Whirlpool"
+    ],
+    "funFact": "If the sea suddenly pulls far back from the beach, run to high ground.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-pangaea-01",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Pangaea",
+    "clues": [
+      "The name of this comes from Greek words meaning all the Earth.",
+      "Alfred Wegener said that it broke apart and the pieces drifted.",
+      "The first dinosaurs lived while it was still in one piece.",
+      "For the point, name this supercontinent that held almost all of Earth's land."
+    ],
+    "answer": "Pangaea",
+    "acceptable": [
+      "Pangaea",
+      "Pangea"
+    ],
+    "choices": [
+      "Pangaea",
+      "Atlantis",
+      "Antarctica",
+      "Eurasia"
+    ],
+    "funFact": "The continents still move about as fast as your fingernails grow.",
+    "source": "extra"
+  },
+  {
+    "id": "earth-types-of-rock-01",
+    "set": "General Science",
+    "category": "Earth Science",
+    "topic": "Types of rock",
+    "clues": [
+      "Granite, basalt, and pumice are all examples of this.",
+      "Its name comes from the Latin word for fire.",
+      "Some of it forms deep underground, and some forms on volcanoes.",
+      "For the point, name this kind of rock made when melted rock cools and hardens."
+    ],
+    "answer": "Igneous rock",
+    "acceptable": [
+      "Igneous rock",
+      "Igneous"
+    ],
+    "choices": [
+      "Igneous rock",
+      "Sedimentary rock",
+      "Metamorphic rock",
+      "Limestone"
+    ],
+    "funFact": "Pumice is an igneous rock with so many air holes that it can float.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-food-chain-01",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "Food chain",
+    "clues": [
+      "Living things called decomposers turn dead parts of this into soil.",
+      "Plants are at the start of it and are called producers.",
+      "The animals in it are called consumers.",
+      "For the point, name this path that shows who eats whom in nature."
+    ],
+    "answer": "Food chain",
+    "acceptable": [
+      "Food chain",
+      "Food web"
+    ],
+    "choices": [
+      "Food chain",
+      "Water cycle",
+      "Rock cycle",
+      "Family tree"
+    ],
+    "funFact": "When many food chains connect, they make a food web.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-dinosaurs-01",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "Dinosaurs",
+    "clues": [
+      "A famous skeleton of one, named Sue, is in a museum in Chicago.",
+      "It had one of the strongest bites of any land animal ever.",
+      "Each of its tiny arms had two fingers.",
+      "For the point, name this giant meat-eating dinosaur whose name means tyrant lizard king."
+    ],
+    "answer": "Tyrannosaurus rex",
+    "acceptable": [
+      "Tyrannosaurus rex",
+      "T. rex",
+      "T rex",
+      "Tyrannosaurus"
+    ],
+    "choices": [
+      "Tyrannosaurus rex",
+      "Allosaurus",
+      "Velociraptor",
+      "Spinosaurus"
+    ],
+    "funFact": "Some Tyrannosaurus rex teeth were as long as a banana.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-dinosaurs-02",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "Dinosaurs",
+    "clues": [
+      "The name of this dinosaur means roof lizard.",
+      "It lived long before T. rex, in the Jurassic Period.",
+      "It had sharp spikes on the end of its tail.",
+      "For the point, name this plant-eating dinosaur with big bony plates along its back."
+    ],
+    "answer": "Stegosaurus",
+    "acceptable": [
+      "Stegosaurus"
+    ],
+    "choices": [
+      "Stegosaurus",
+      "Triceratops",
+      "Ankylosaurus",
+      "Brachiosaurus"
+    ],
+    "funFact": "Its brain was only about the size of a lime.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-heart-01",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "Heart",
+    "clues": [
+      "This organ has four rooms, called two atria and two ventricles.",
+      "Valves inside it make a lub-dub sound when they close.",
+      "It is a strong muscle about the size of your fist.",
+      "For the point, name this organ that pumps blood through your body."
+    ],
+    "answer": "Heart",
+    "acceptable": [
+      "Heart",
+      "Human heart"
+    ],
+    "choices": [
+      "Heart",
+      "Lungs",
+      "Brain",
+      "Liver"
+    ],
+    "funFact": "Your heart beats about 100,000 times every day.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-bones-01",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "Bones",
+    "clues": [
+      "The top of this bone is a ball that fits into the hip.",
+      "The bottom of this bone is part of the knee.",
+      "You have one in each leg.",
+      "For the point, name this thigh bone, the longest bone in your body."
+    ],
+    "answer": "Femur",
+    "acceptable": [
+      "Femur",
+      "Thigh bone",
+      "Thighbone"
+    ],
+    "choices": [
+      "Femur",
+      "Skull",
+      "Rib",
+      "Humerus"
+    ],
+    "funFact": "An adult has 206 bones, but babies are born with many more.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-bones-02",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "Bones",
+    "clues": [
+      "In an adult, this is usually made of 206 parts.",
+      "Soft marrow inside parts of it makes new blood cells.",
+      "Insects wear theirs on the outside.",
+      "For the point, name this frame of bones that holds up your body."
+    ],
+    "answer": "Skeleton",
+    "acceptable": [
+      "Skeleton",
+      "Skeletal system"
+    ],
+    "choices": [
+      "Skeleton",
+      "Muscles",
+      "Skin",
+      "Nerves"
+    ],
+    "funFact": "More than half of your bones are in your hands and feet.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-skin-01",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "Skin",
+    "clues": [
+      "The outer layer of this organ is called the epidermis.",
+      "It helps you make vitamin D when the Sun shines on it.",
+      "It keeps germs out and lets you feel touch.",
+      "For the point, name this organ that covers your whole body."
+    ],
+    "answer": "Skin",
+    "acceptable": [
+      "Skin",
+      "Human skin"
+    ],
+    "choices": [
+      "Skin",
+      "Liver",
+      "Brain",
+      "Stomach"
+    ],
+    "funFact": "Your body is always making new skin and shedding the old skin.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-brain-01",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "Brain",
+    "clues": [
+      "The biggest part of this organ is called the cerebrum.",
+      "It weighs about three pounds in an adult.",
+      "It is protected by your skull.",
+      "For the point, name this organ that you use to think, remember, and dream."
+    ],
+    "answer": "Brain",
+    "acceptable": [
+      "Brain",
+      "Human brain"
+    ],
+    "choices": [
+      "Brain",
+      "Heart",
+      "Spinal cord",
+      "Stomach"
+    ],
+    "funFact": "Your brain uses about one fifth of your body's energy.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-dna-01",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "DNA",
+    "clues": [
+      "Rosalind Franklin took an important X-ray picture of this.",
+      "Four chemicals, known by the letters A, T, C, and G, spell out its code.",
+      "Its shape is a twisted ladder called a double helix.",
+      "For the point, name this molecule that carries the instructions for living things."
+    ],
+    "answer": "DNA",
+    "acceptable": [
+      "DNA",
+      "Deoxyribonucleic acid"
+    ],
+    "choices": [
+      "DNA",
+      "RNA",
+      "ATP",
+      "Protein"
+    ],
+    "funFact": "Identical twins have almost exactly the same DNA.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-metamorphosis-01",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "Metamorphosis",
+    "clues": [
+      "Frogs, beetles, and bees all go through this.",
+      "One kind has four stages: egg, larva, pupa, and adult.",
+      "It turns a tadpole into a frog.",
+      "For the point, name this big change that turns a caterpillar into a butterfly."
+    ],
+    "answer": "Metamorphosis",
+    "acceptable": [
+      "Metamorphosis"
+    ],
+    "choices": [
+      "Metamorphosis",
+      "Hibernation",
+      "Migration",
+      "Pollination"
+    ],
+    "funFact": "A monarch butterfly spends about 10 to 14 days inside its chrysalis.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-blue-whale-01",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "Blue whale",
+    "clues": [
+      "The heart of this animal can weigh about 400 pounds.",
+      "Its low calls can travel for hundreds of miles underwater.",
+      "It eats tiny animals called krill.",
+      "For the point, name this ocean mammal, the largest animal known to have ever lived."
+    ],
+    "answer": "Blue whale",
+    "acceptable": [
+      "Blue whale",
+      "Blue whales"
+    ],
+    "choices": [
+      "Blue whale",
+      "Humpback whale",
+      "Great white shark",
+      "African elephant"
+    ],
+    "funFact": "A blue whale's tongue can weigh as much as an elephant.",
+    "source": "extra"
+  },
+  {
+    "id": "bio-penicillin-01",
+    "set": "General Science",
+    "category": "Biology & Anatomy",
+    "topic": "Penicillin",
+    "clues": [
+      "Alexander Fleming discovered this by accident in 1928.",
+      "He noticed mold killing the germs in one of his lab dishes.",
+      "It saved many soldiers in World War II.",
+      "For the point, name this medicine, the first widely used antibiotic."
+    ],
+    "answer": "Penicillin",
+    "acceptable": [
+      "Penicillin"
+    ],
+    "choices": [
+      "Penicillin",
+      "Aspirin",
+      "Insulin",
+      "Vitamin C"
+    ],
+    "funFact": "Penicillin kills bacteria, but it does not work on viruses.",
+    "source": "extra"
+  },
+  {
+    "id": "phys-simple-machines-01",
+    "set": "General Science",
+    "category": "Physics",
+    "topic": "Simple machines",
+    "clues": [
+      "Archimedes said he could move the world with one of these.",
+      "It turns on a point called the fulcrum.",
+      "Crowbars and bottle openers are examples of it.",
+      "For the point, name this simple machine that works like a seesaw."
+    ],
+    "answer": "Lever",
+    "acceptable": [
+      "Lever",
+      "Levers"
+    ],
+    "choices": [
+      "Lever",
+      "Pulley",
+      "Wedge",
+      "Screw"
+    ],
+    "funFact": "Your arm is a lever, and your elbow is the fulcrum.",
+    "source": "extra"
+  },
+  {
+    "id": "phys-simple-machines-02",
+    "set": "General Science",
+    "category": "Physics",
+    "topic": "Simple machines",
+    "clues": [
+      "Using several of these together makes a heavy load easier to lift.",
+      "Cranes and some elevators use them.",
+      "You pull down on one to raise a flag up a pole.",
+      "For the point, name this simple machine made of a wheel and a rope."
+    ],
+    "answer": "Pulley",
+    "acceptable": [
+      "Pulley",
+      "Pulleys"
+    ],
+    "choices": [
+      "Pulley",
+      "Lever",
+      "Inclined plane",
+      "Wedge"
+    ],
+    "funFact": "A group of pulleys working together is called a block and tackle.",
+    "source": "extra"
+  },
+  {
+    "id": "phys-simple-machines-03",
+    "set": "General Science",
+    "category": "Physics",
+    "topic": "Simple machines",
+    "clues": [
+      "A screw is really one of these wrapped around a post.",
+      "It lets you use less force, but you have to go farther.",
+      "A slide and a wheelchair ramp are examples.",
+      "For the point, name this simple machine that is just a flat, slanted surface."
+    ],
+    "answer": "Inclined plane",
+    "acceptable": [
+      "Inclined plane",
+      "Ramp"
+    ],
+    "choices": [
+      "Inclined plane",
+      "Pulley",
+      "Lever",
+      "Wheel and axle"
+    ],
+    "funFact": "Many scientists think the Egyptians used ramps to help build the pyramids.",
+    "source": "extra"
+  },
+  {
+    "id": "phys-magnets-01",
+    "set": "General Science",
+    "category": "Physics",
+    "topic": "Magnets",
+    "clues": [
+      "A natural one of these is a rock called lodestone.",
+      "If you cut one in half, each half still has two poles.",
+      "Opposite ends of two of these pull together.",
+      "For the point, name this object that can pull on iron and stick to a refrigerator."
+    ],
+    "answer": "Magnet",
+    "acceptable": [
+      "Magnet",
+      "Magnets"
+    ],
+    "choices": [
+      "Magnet",
+      "Battery",
+      "Lens",
+      "Prism"
+    ],
+    "funFact": "Earth acts like a giant magnet, and that is why a compass works.",
+    "source": "extra"
+  },
+  {
+    "id": "phys-gravity-01",
+    "set": "General Science",
+    "category": "Physics",
+    "topic": "Gravity",
+    "clues": [
+      "Einstein explained this as a bending of space and time.",
+      "On the Moon, it is only about one sixth as strong as on Earth.",
+      "It keeps the planets in orbit around the Sun.",
+      "For the point, name this force that pulls a dropped ball to the ground."
+    ],
+    "answer": "Gravity",
+    "acceptable": [
+      "Gravity",
+      "Gravitational force"
+    ],
+    "choices": [
+      "Gravity",
+      "Magnetism",
+      "Friction",
+      "Inertia"
+    ],
+    "funFact": "You would weigh less on Mars, because its gravity is weaker than Earth's.",
+    "source": "extra"
+  },
+  {
+    "id": "phys-friction-01",
+    "set": "General Science",
+    "category": "Physics",
+    "topic": "Friction",
+    "clues": [
+      "Oil and grease are used to make this smaller.",
+      "It makes your hands warm when you rub them together.",
+      "Without it, car tires could not grip the road.",
+      "For the point, name this force that slows things down when two surfaces rub."
+    ],
+    "answer": "Friction",
+    "acceptable": [
+      "Friction"
+    ],
+    "choices": [
+      "Friction",
+      "Gravity",
+      "Magnetism",
+      "Buoyancy"
+    ],
+    "funFact": "Ice is slippery because there is so little friction on it.",
+    "source": "extra"
+  },
+  {
+    "id": "phys-sound-01",
+    "set": "General Science",
+    "category": "Physics",
+    "topic": "Sound",
+    "clues": [
+      "This travels faster through water than through air.",
+      "It cannot travel through empty space.",
+      "How loud it is can be measured in decibels.",
+      "For the point, name this kind of energy that is made by vibrations and that you can hear."
+    ],
+    "answer": "Sound",
+    "acceptable": [
+      "Sound",
+      "Sound waves",
+      "Sound energy"
+    ],
+    "choices": [
+      "Sound",
+      "Light",
+      "Heat",
+      "Gravity"
+    ],
+    "funFact": "You see lightning before you hear thunder because light is much faster than sound.",
+    "source": "extra"
+  },
+  {
+    "id": "phys-rainbow-01",
+    "set": "General Science",
+    "category": "Physics",
+    "topic": "Rainbow",
+    "clues": [
+      "To see one, you need the Sun behind you.",
+      "It forms when raindrops bend and reflect light.",
+      "A prism can make a small one indoors.",
+      "For the point, name this arc of colors that goes from red to violet."
+    ],
+    "answer": "Rainbow",
+    "acceptable": [
+      "Rainbow",
+      "Rainbows"
+    ],
+    "choices": [
+      "Rainbow",
+      "Aurora",
+      "Mirage",
+      "Eclipse"
+    ],
+    "funFact": "From an airplane, you can sometimes see a rainbow that is a full circle.",
+    "source": "extra"
+  },
+  {
+    "id": "chem-oxygen-01",
+    "set": "General Science",
+    "category": "Chemistry",
+    "topic": "Oxygen",
+    "clues": [
+      "Joseph Priestley is one of the people who discovered this element.",
+      "Fires need it to keep burning.",
+      "It makes up about one fifth of the air.",
+      "For the point, name this gas that your body needs from every breath."
+    ],
+    "answer": "Oxygen",
+    "acceptable": [
+      "Oxygen",
+      "O2"
+    ],
+    "choices": [
+      "Oxygen",
+      "Nitrogen",
+      "Hydrogen",
+      "Carbon"
+    ],
+    "funFact": "Oxygen is the most common element in Earth's crust.",
+    "source": "extra"
+  },
+  {
+    "id": "chem-hydrogen-01",
+    "set": "General Science",
+    "category": "Chemistry",
+    "topic": "Hydrogen",
+    "clues": [
+      "This gas filled a giant airship called the Hindenburg.",
+      "It is the most common element in the universe.",
+      "Two atoms of it are in every molecule of water.",
+      "For the point, name this lightest element, number 1 on the periodic table."
+    ],
+    "answer": "Hydrogen",
+    "acceptable": [
+      "Hydrogen"
+    ],
+    "choices": [
+      "Hydrogen",
+      "Helium",
+      "Oxygen",
+      "Lithium"
+    ],
+    "funFact": "Stars shine by turning hydrogen into helium.",
+    "source": "extra"
+  },
+  {
+    "id": "chem-helium-01",
+    "set": "General Science",
+    "category": "Chemistry",
+    "topic": "Helium",
+    "clues": [
+      "Scientists found signs of this element in sunlight before they found it on Earth.",
+      "It is named after the Greek word for the Sun.",
+      "It is a noble gas, so it hardly ever reacts with anything.",
+      "For the point, name this very light gas that makes party balloons float."
+    ],
+    "answer": "Helium",
+    "acceptable": [
+      "Helium"
+    ],
+    "choices": [
+      "Helium",
+      "Hydrogen",
+      "Neon",
+      "Oxygen"
+    ],
+    "funFact": "Liquid helium is one of the coldest things on Earth, and it helps cool MRI machines.",
+    "source": "extra"
+  },
+  {
+    "id": "chem-carbon-01",
+    "set": "General Science",
+    "category": "Chemistry",
+    "topic": "Carbon",
+    "clues": [
+      "This element is number six on the periodic table.",
+      "All known living things have it in them.",
+      "One form of it, graphite, is used in pencils.",
+      "For the point, name this element that makes up both coal and diamonds."
+    ],
+    "answer": "Carbon",
+    "acceptable": [
+      "Carbon"
+    ],
+    "choices": [
+      "Carbon",
+      "Iron",
+      "Silicon",
+      "Sulfur"
+    ],
+    "funFact": "Diamonds and pencil lead are made of the same element, just arranged in different ways.",
+    "source": "extra"
+  },
+  {
+    "id": "chem-gold-01",
+    "set": "General Science",
+    "category": "Chemistry",
+    "topic": "Gold",
+    "clues": [
+      "This metal can be hammered so thin that light shines through it.",
+      "It does not rust or tarnish.",
+      "In 1848, finding it in California started a big rush.",
+      "For the point, name this shiny yellow metal with the symbol Au."
+    ],
+    "answer": "Gold",
+    "acceptable": [
+      "Gold"
+    ],
+    "choices": [
+      "Gold",
+      "Silver",
+      "Copper",
+      "Platinum"
+    ],
+    "funFact": "Astronaut visors have a thin layer of gold to block bright sunlight.",
+    "source": "extra"
+  },
+  {
+    "id": "chem-periodic-table-01",
+    "set": "General Science",
+    "category": "Chemistry",
+    "topic": "Periodic table",
+    "clues": [
+      "Dmitri Mendeleev left gaps in this for things not yet discovered.",
+      "Its columns are called groups, and its rows are called periods.",
+      "It is in order by atomic number.",
+      "For the point, name this chart that shows all of the chemical elements."
+    ],
+    "answer": "Periodic table",
+    "acceptable": [
+      "Periodic table",
+      "Periodic table of elements",
+      "Periodic table of the elements"
+    ],
+    "choices": [
+      "Periodic table",
+      "Scientific method",
+      "Food pyramid",
+      "Number line"
+    ],
+    "funFact": "There are 118 elements on the periodic table.",
+    "source": "extra"
+  },
+  {
+    "id": "math-pi-01",
+    "set": "General Science",
+    "category": "Math",
+    "topic": "Pi",
+    "clues": [
+      "Archimedes found a close value for this by drawing shapes around a circle.",
+      "Its digits go on forever without a repeating pattern.",
+      "People celebrate it on March 14.",
+      "For the point, name this number that starts with 3.14."
+    ],
+    "answer": "Pi",
+    "acceptable": [
+      "Pi",
+      "π"
+    ],
+    "choices": [
+      "Pi",
+      "Infinity",
+      "Zero",
+      "Square root"
+    ],
+    "funFact": "Computers have worked out trillions of digits of pi.",
+    "source": "extra"
+  },
+  {
+    "id": "math-prime-number-01",
+    "set": "General Science",
+    "category": "Math",
+    "topic": "Prime number",
+    "clues": [
+      "A Greek named Eratosthenes made a sieve to find these.",
+      "Two is the only one of these that is even.",
+      "Seven, eleven, and thirteen are examples.",
+      "For the point, name this kind of number that can be divided evenly only by 1 and itself."
+    ],
+    "answer": "Prime number",
+    "acceptable": [
+      "Prime number",
+      "Prime numbers",
+      "Prime",
+      "Primes"
+    ],
+    "choices": [
+      "Prime number",
+      "Even number",
+      "Square number",
+      "Fraction"
+    ],
+    "funFact": "The list of prime numbers never ends.",
+    "source": "extra"
+  },
+  {
+    "id": "math-triangle-01",
+    "set": "General Science",
+    "category": "Math",
+    "topic": "Triangle",
+    "clues": [
+      "The Pythagorean theorem is about one kind of this shape.",
+      "Its angles always add up to 180 degrees.",
+      "An equilateral one has sides that are all the same length.",
+      "For the point, name this shape that has three sides."
+    ],
+    "answer": "Triangle",
+    "acceptable": [
+      "Triangle",
+      "Triangles"
+    ],
+    "choices": [
+      "Triangle",
+      "Square",
+      "Pentagon",
+      "Circle"
+    ],
+    "funFact": "Triangles are very strong, so builders use them in bridges and roofs.",
+    "source": "extra"
+  },
+  {
+    "id": "math-symmetry-01",
+    "set": "General Science",
+    "category": "Math",
+    "topic": "Symmetry",
+    "clues": [
+      "The spinning kind of this is called rotational.",
+      "A circle has an endless number of lines of this.",
+      "Butterflies and snowflakes are famous for it.",
+      "For the point, name this math word for when two halves match like mirror images."
+    ],
+    "answer": "Symmetry",
+    "acceptable": [
+      "Symmetry",
+      "Line symmetry"
+    ],
+    "choices": [
+      "Symmetry",
+      "Probability",
+      "Perimeter",
+      "Addition"
+    ],
+    "funFact": "The capital letters A, M, and T each have one line of symmetry.",
+    "source": "extra"
+  },
+  {
+    "id": "eng-telescopes-01",
+    "set": "General Science",
+    "category": "Engineering",
+    "topic": "Telescopes",
+    "clues": [
+      "Isaac Newton built one of these that used mirrors instead of only lenses.",
+      "One named James Webb is out in space, far past the Moon.",
+      "Galileo used one to look at Jupiter.",
+      "For the point, name this tool that makes faraway stars and planets look closer."
+    ],
+    "answer": "Telescope",
+    "acceptable": [
+      "Telescope",
+      "Telescopes"
+    ],
+    "choices": [
+      "Telescope",
+      "Microscope",
+      "Periscope",
+      "Camera"
+    ],
+    "funFact": "Telescopes let us look back in time, because starlight takes so long to reach us.",
+    "source": "extra"
+  },
+  {
+    "id": "eng-solar-energy-01",
+    "set": "General Science",
+    "category": "Engineering",
+    "topic": "Solar energy",
+    "clues": [
+      "This is made of many small parts called cells.",
+      "Those cells often have a material called silicon in them.",
+      "The International Space Station gets its power from big wings of these.",
+      "For the point, name this flat object on rooftops that turns sunlight into electricity."
+    ],
+    "answer": "Solar panel",
+    "acceptable": [
+      "Solar panel",
+      "Solar panels",
+      "Solar cell"
+    ],
+    "choices": [
+      "Solar panel",
+      "Wind turbine",
+      "Battery",
+      "Water wheel"
+    ],
+    "funFact": "Some solar panels can turn to follow the Sun across the sky.",
+    "source": "extra"
+  },
+  {
+    "id": "sci-isaac-newton-01",
+    "set": "General Science",
+    "category": "Scientists & Discovery",
+    "topic": "Isaac Newton",
+    "clues": [
+      "He used a prism to show that white light is a mix of colors.",
+      "He helped invent a kind of math called calculus.",
+      "He wrote three famous laws of motion.",
+      "For the point, name this English scientist who is linked to a falling apple and gravity."
+    ],
+    "answer": "Isaac Newton",
+    "acceptable": [
+      "Isaac Newton",
+      "Newton",
+      "Sir Isaac Newton"
+    ],
+    "choices": [
+      "Isaac Newton",
+      "Galileo Galilei",
+      "Albert Einstein",
+      "Charles Darwin"
+    ],
+    "funFact": "He did some of his best thinking at home while a plague closed his school.",
+    "source": "extra"
+  },
+  {
+    "id": "sci-marie-curie-01",
+    "set": "General Science",
+    "category": "Scientists & Discovery",
+    "topic": "Marie Curie",
+    "clues": [
+      "She was born in Poland and worked in France.",
+      "She won two Nobel Prizes in two different sciences.",
+      "She drove X-ray trucks to help soldiers in World War I.",
+      "For the point, name this scientist who discovered radium and studied radioactivity."
+    ],
+    "answer": "Marie Curie",
+    "acceptable": [
+      "Marie Curie",
+      "Curie",
+      "Madame Curie"
+    ],
+    "choices": [
+      "Marie Curie",
+      "Rosalind Franklin",
+      "Jane Goodall",
+      "Ada Lovelace"
+    ],
+    "funFact": "Her notebooks are still radioactive today.",
+    "source": "extra"
+  },
+  {
+    "id": "sci-charles-darwin-01",
+    "set": "General Science",
+    "category": "Scientists & Discovery",
+    "topic": "Charles Darwin",
+    "clues": [
+      "He spent years studying barnacles and earthworms.",
+      "He sailed around the world on a ship named the Beagle.",
+      "He studied finches and tortoises in the Galápagos Islands.",
+      "For the point, name this scientist who explained evolution by natural selection."
+    ],
+    "answer": "Charles Darwin",
+    "acceptable": [
+      "Charles Darwin",
+      "Darwin"
+    ],
+    "choices": [
+      "Charles Darwin",
+      "Gregor Mendel",
+      "Louis Pasteur",
+      "Isaac Newton"
+    ],
+    "funFact": "He was born on the very same day as Abraham Lincoln.",
+    "source": "extra"
+  },
+  {
+    "id": "sci-albert-einstein-01",
+    "set": "General Science",
+    "category": "Scientists & Discovery",
+    "topic": "Albert Einstein",
+    "clues": [
+      "He once worked in an office that checked patents in Switzerland.",
+      "He won a Nobel Prize for explaining how light can knock electrons loose.",
+      "He came up with the theory of relativity.",
+      "For the point, name this wild-haired scientist who wrote E = mc²."
+    ],
+    "answer": "Albert Einstein",
+    "acceptable": [
+      "Albert Einstein",
+      "Einstein"
+    ],
+    "choices": [
+      "Albert Einstein",
+      "Isaac Newton",
+      "Stephen Hawking",
+      "Nikola Tesla"
+    ],
+    "funFact": "He loved to play the violin.",
+    "source": "extra"
+  },
+  {
+    "id": "sci-galileo-01",
+    "set": "General Science",
+    "category": "Scientists & Discovery",
+    "topic": "Galileo",
+    "clues": [
+      "He got in trouble for teaching that the Earth goes around the Sun.",
+      "He saw mountains and craters on the Moon.",
+      "He discovered four moons of Jupiter in 1610.",
+      "For the point, name this Italian scientist who made famous discoveries with a telescope."
+    ],
+    "answer": "Galileo Galilei",
+    "acceptable": [
+      "Galileo Galilei",
+      "Galileo"
+    ],
+    "choices": [
+      "Galileo Galilei",
+      "Johannes Kepler",
+      "Isaac Newton",
+      "Nicolaus Copernicus"
+    ],
+    "funFact": "A NASA spacecraft named after him circled Jupiter for almost eight years.",
+    "source": "extra"
+  },
+  {
+    "id": "sci-jane-goodall-01",
+    "set": "General Science",
+    "category": "Scientists & Discovery",
+    "topic": "Jane Goodall",
+    "clues": [
+      "As a child, she had a stuffed toy ape named Jubilee.",
+      "She did her famous work in Gombe, in the country of Tanzania.",
+      "She saw wild animals making tools from twigs to catch termites.",
+      "For the point, name this scientist who spent many years studying chimpanzees."
+    ],
+    "answer": "Jane Goodall",
+    "acceptable": [
+      "Jane Goodall",
+      "Goodall"
+    ],
+    "choices": [
+      "Jane Goodall",
+      "Rachel Carson",
+      "Marie Curie",
+      "Mary Anning"
+    ],
+    "funFact": "She gave the chimps names, such as David Greybeard, instead of numbers.",
+    "source": "extra"
+  },
+  {
+    "id": "sci-louis-pasteur-01",
+    "set": "General Science",
+    "category": "Scientists & Discovery",
+    "topic": "Louis Pasteur",
+    "clues": [
+      "He made a vaccine for rabies.",
+      "This French scientist helped prove that germs can cause disease.",
+      "He found that heating a drink can kill the germs in it.",
+      "For the point, name this scientist whose name is in the word for heating milk to make it safe."
+    ],
+    "answer": "Louis Pasteur",
+    "acceptable": [
+      "Louis Pasteur",
+      "Pasteur"
+    ],
+    "choices": [
+      "Louis Pasteur",
+      "Alexander Fleming",
+      "Gregor Mendel",
+      "Hippocrates"
+    ],
+    "funFact": "Look for the word pasteurized on a milk carton. It comes from his name.",
+    "source": "extra"
+  },
+  {
+    "id": "sci-george-washington-carver-01",
+    "set": "General Science",
+    "category": "Scientists & Discovery",
+    "topic": "George Washington Carver",
+    "clues": [
+      "He was born into slavery in Missouri and became a famous scientist.",
+      "He taught for many years at the Tuskegee Institute in Alabama.",
+      "He showed farmers how changing crops keeps the soil healthy.",
+      "For the point, name this scientist who found hundreds of uses for peanuts."
+    ],
+    "answer": "George Washington Carver",
+    "acceptable": [
+      "George Washington Carver",
+      "Carver"
+    ],
+    "choices": [
+      "George Washington Carver",
+      "Thomas Edison",
+      "Charles Darwin",
+      "Booker T. Washington"
+    ],
+    "funFact": "He also found many ways to use sweet potatoes.",
+    "source": "extra"
+  },
+  {
+    "id": "sci-mary-anning-01",
+    "set": "General Science",
+    "category": "Scientists & Discovery",
+    "topic": "Mary Anning",
+    "clues": [
+      "She worked along the cliffs of Lyme Regis in England.",
+      "Her dog, Tray, often went with her to work.",
+      "She found the first complete skeleton of a plesiosaur.",
+      "For the point, name this English woman who became famous for finding fossils."
+    ],
+    "answer": "Mary Anning",
+    "acceptable": [
+      "Mary Anning",
+      "Anning"
+    ],
+    "choices": [
+      "Mary Anning",
+      "Jane Goodall",
+      "Marie Curie",
+      "Sally Ride"
+    ],
+    "funFact": "She was only about 12 when she helped dig up a giant sea reptile.",
+    "source": "extra"
+  }
+]
