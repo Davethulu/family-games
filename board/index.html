@@ -4923,8 +4923,11 @@ input, select, textarea { background: #fffdf6; border: .08em solid var(--line); 
     if (key === musicKey && !fromPress) return;
     musicKey = key;
     if (src === 'lofi') {
+      // Channels are a video id, or "list:" plus a playlist id (YouTube or YouTube Music playlists).
+      var vid = lofiId(), url = vid.indexOf('list:') === 0 ?
+        'videoseries?list=' + encodeURIComponent(vid.slice(5)) + '&loop=1&' : encodeURIComponent(vid) + '?';
       player.innerHTML = '<iframe allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="Lo-fi music" src="https://www.youtube.com/embed/' +
-        encodeURIComponent(lofiId()) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1"></iframe>';
+        url + 'autoplay=1&rel=0&playsinline=1&enablejsapi=1"></iframe>';
     } else {
       player.innerHTML = '<div class="idle"><svg class="idle-disc" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="currentColor"/><g fill="none" stroke="#fff" stroke-opacity=".16"><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="20.5"/><circle cx="32" cy="32" r="16"/></g><circle cx="32" cy="32" r="10" fill="#e8a23a"/><circle cx="32" cy="32" r="2" fill="#222"/></svg><span class="idle-off">Music is off</span><span class="idle-sig">NO SIGNAL</span></div>';
     }
@@ -5262,6 +5265,9 @@ input, select, textarea { background: #fffdf6; border: .08em solid var(--line); 
   function youtubeId(link) {
     var m = String(link).match(/(?:youtu\.be\/|[?&]v=|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})(?![\w-])/);
     if (m) return m[1];
+    // No video in the link: a playlist (youtube.com or music.youtube.com) plays as a whole.
+    var l = String(link).match(/[?&]list=([\w-]{10,})/);
+    if (l) return 'list:' + l[1];
     return /^[\w-]{11}$/.test(link) ? link : '';
   }
   function pruneOld() {
